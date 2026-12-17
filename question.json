@@ -1,0 +1,2467 @@
+{
+  "game": "Đường Lên Đỉnh Công Nghệ 3D",
+  "version": "2.0",
+  "updatedAt": "2026-12-17T11:50:29+07:00",
+  "stages": [
+    {
+      "id": 1,
+      "name": "Làng Phần Cứng",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Bộ phận nào được ví như 'bộ não' của máy tính, thực hiện tính toán và điều khiển mọi hoạt động?",
+          "options": [
+            "Bộ xử lý trung tâm (CPU)",
+            "Ổ cứng (HDD/SSD)",
+            "Bộ nhớ tạm (RAM)",
+            "Bộ nguồn (PSU)"
+          ],
+          "answer": 0,
+          "exp": "CPU (Central Processing Unit) thực thi các lệnh và điều phối hoạt động của toàn hệ thống."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Dữ liệu trong bộ nhớ nào sau đây sẽ bị mất khi tắt máy tính hoặc mất điện đột ngột?",
+          "options": [
+            "Thẻ nhớ SD",
+            "Ổ đĩa DVD",
+            "Ổ cứng SSD",
+            "RAM"
+          ],
+          "answer": 3,
+          "exp": "RAM là bộ nhớ khả biến (volatile), chỉ lưu dữ liệu tạm thời khi máy đang bật."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thiết bị nào sau đây là thiết bị nhập (Input Device)?",
+          "options": [
+            "Máy in (Printer)",
+            "Loa (Speaker)",
+            "Màn hình (Monitor)",
+            "Bàn phím (Keyboard)"
+          ],
+          "answer": 3,
+          "exp": "Bàn phím dùng để nhập ký tự và lệnh từ người dùng vào máy tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thiết bị nào sau đây là thiết bị xuất âm thanh?",
+          "options": [
+            "Máy quét (Scanner)",
+            "Chuột máy tính",
+            "Micro",
+            "Loa (Speaker)"
+          ],
+          "answer": 3,
+          "exp": "Loa chuyển tín hiệu điện từ máy tính thành âm thanh phát ra ngoài."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ổ cứng SSD có ưu điểm nổi bật nào so với ổ cứng cơ học HDD truyền thống?",
+          "options": [
+            "Chỉ dùng được cho máy in",
+            "Tốc độ đọc/ghi nhanh hơn và chống sốc tốt hơn",
+            "Không lưu được dữ liệu khi tắt máy",
+            "Dung lượng luôn rẻ hơn trên mỗi GB"
+          ],
+          "answer": 1,
+          "exp": "SSD dùng chip nhớ flash không có bộ phận chuyển động cơ học nên truy xuất rất nhanh và bền bỉ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bo mạch chủ (Mainboard) có chức năng chính là gì?",
+          "options": [
+            "Chỉ dùng để phát Wi-Fi",
+            "Thay thế hoàn toàn màn hình",
+            "Làm mát phòng máy",
+            "Kết nối và truyền tín hiệu giữa CPU, RAM, ổ cứng và các thiết bị khác"
+          ],
+          "answer": 3,
+          "exp": "Mainboard là nền tảng kết nối toàn bộ linh kiện phần cứng của máy tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Đơn vị nhỏ nhất dùng để biểu diễn thông tin trong máy tính là gì?",
+          "options": [
+            "Kilobyte (KB)",
+            "Megabyte (MB)",
+            "Bit",
+            "Byte"
+          ],
+          "answer": 2,
+          "exp": "1 Bit chỉ nhận một trong hai giá trị nhị phân 0 hoặc 1."
+        },
+        {
+          "level": "CHUNG",
+          "q": "1 Byte bằng bao nhiêu Bit?",
+          "options": [
+            "10 Bit",
+            "16 Bit",
+            "8 Bit",
+            "4 Bit"
+          ],
+          "answer": 2,
+          "exp": "Theo chuẩn tin học hiện đại, 1 Byte = 8 Bit."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thành phần nào chịu trách nhiệm xử lý hình ảnh và đồ họa chuyên dụng cho máy tính?",
+          "options": [
+            "Ổ đĩa quang",
+            "Card âm thanh",
+            "Cáp mạng LAN",
+            "Card đồ họa (GPU)"
+          ],
+          "answer": 3,
+          "exp": "GPU (Graphics Processing Unit) chuyên xử lý dựng hình 2D/3D, game và video."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bộ phận nào giúp tản nhiệt cho CPU để máy tính không bị quá nóng?",
+          "options": [
+            "Quạt và khối tản nhiệt (Heatsink)",
+            "Bàn di chuột",
+            "Chuột quang",
+            "Webcam"
+          ],
+          "answer": 0,
+          "exp": "Quạt và tản nhiệt dẫn nhiệt ra khỏi CPU để duy trì hiệu năng ổn định."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thiết bị nào biến tài liệu giấy thành hình ảnh kỹ thuật số đưa vào máy tính?",
+          "options": [
+            "Tai nghe",
+            "Máy in phun",
+            "Máy chiếu",
+            "Máy quét (Scanner)"
+          ],
+          "answer": 3,
+          "exp": "Scanner quét bề mặt giấy và số hóa thành tệp ảnh/PDF lưu trên máy tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cổng kết nối phổ biến hiện nay dùng để truyền cả hình ảnh độ phân giải cao và âm thanh sang màn hình/TV là?",
+          "options": [
+            "Audio 3.5mm",
+            "PS/2",
+            "HDMI",
+            "RJ45"
+          ],
+          "answer": 2,
+          "exp": "HDMI truyền đồng thời tín hiệu hình ảnh số và âm thanh qua một sợi cáp duy nhất."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thiết bị lưu trữ di động nhỏ gọn kết nối qua cổng USB được gọi là gì?",
+          "options": [
+            "CPU",
+            "RAM",
+            "USB Flash Drive",
+            "Router"
+          ],
+          "answer": 2,
+          "exp": "USB Flash Drive dùng bộ nhớ flash gọn nhẹ để mang theo dữ liệu."
+        },
+        {
+          "level": "CHUNG",
+          "q": "ROM (Read-Only Memory) khác RAM ở điểm nào quan trọng nhất?",
+          "options": [
+            "ROM dùng để hiển thị hình ảnh 3D",
+            "ROM chỉ ghi được khi tắt máy",
+            "ROM giữ nguyên dữ liệu ngay cả khi mất điện",
+            "ROM luôn có dung lượng lớn hơn ổ cứng"
+          ],
+          "answer": 2,
+          "exp": "ROM là bộ nhớ không khả biến, thường lưu chương trình khởi động BIOS/UEFI."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bộ nguồn máy tính (PSU) làm nhiệm vụ gì?",
+          "options": [
+            "Chuyển đổi điện xoay chiều thành điện một chiều phù hợp cho linh kiện",
+            "Đọc thẻ nhớ SD",
+            "Lưu trữ ảnh chụp màn hình",
+            "Tăng tốc độ Internet"
+          ],
+          "answer": 0,
+          "exp": "PSU (Power Supply Unit) cung cấp điện áp ổn định cho mainboard, CPU, ổ cứng và GPU."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Màn hình cảm ứng trên máy tính bảng vừa là thiết bị nhập vừa là thiết bị gì?",
+          "options": [
+            "Thiết bị xuất (Output)",
+            "Bộ nguồn",
+            "Thiết bị lưu trữ",
+            "Bộ xử lý trung tâm"
+          ],
+          "answer": 0,
+          "exp": "Màn hình cảm ứng vừa hiển thị thông tin (xuất) vừa nhận thao tác chạm (nhập)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cổng kết nối nào thường dùng để cắm dây mạng có dây (Ethernet) vào máy tính để bàn?",
+          "options": [
+            "VGA",
+            "USB-C",
+            "RJ45",
+            "HDMI"
+          ],
+          "answer": 2,
+          "exp": "Cổng RJ45 là chuẩn đầu cắm tiêu chuẩn cho dây mạng Ethernet."
+        },
+        {
+          "level": "CHUNG",
+          "q": "1 Kilobyte (KB) theo hệ nhị phân bằng bao nhiêu Byte?",
+          "options": [
+            "2048 Byte",
+            "512 Byte",
+            "1024 Byte",
+            "1000 Byte"
+          ],
+          "answer": 2,
+          "exp": "Trong hệ nhị phân máy tính, 1 KB = 2^10 = 1024 Byte."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chuột quang học di chuyển con trỏ trên màn hình dựa vào bộ phận nào bên dưới?",
+          "options": [
+            "Cảm biến ánh sáng LED/Laser",
+            "Ăng-ten vệ tinh",
+            "Bánh xe sắt nặng",
+            "Mực in"
+          ],
+          "answer": 0,
+          "exp": "Cảm biến quang học chụp bề mặt liên tục để xác định hướng và tốc độ di chuyển."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi lắp thêm RAM đúng chuẩn và tương thích cho máy tính, lợi ích rõ rệt nhất là gì?",
+          "options": [
+            "Ổ cứng tự tăng dung lượng",
+            "Máy chạy đa nhiệm mượt hơn, mở được nhiều ứng dụng cùng lúc",
+            "Tốc độ loa lớn hơn",
+            "Màn hình tự to hơn"
+          ],
+          "answer": 1,
+          "exp": "Nhiều RAM giúp máy chứa nhiều dữ liệu ứng dụng đang chạy mà không phải đọc/ghi ổ cứng liên tục."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Thung Lũng Hệ Điều Hành",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Hệ điều hành (Operating System) có vai trò chính nào sau đây?",
+          "options": [
+            "Chỉ dùng để vẽ tranh",
+            "Thay thế bộ nguồn PSU",
+            "Quản lý phần cứng, tài nguyên và làm cầu nối giữa người dùng với máy tính",
+            "Chỉ dùng để nghe nhạc MP3"
+          ],
+          "answer": 2,
+          "exp": "Hệ điều hành điều phối CPU, bộ nhớ, thiết bị ngoại vi và cung cấp giao diện cho người dùng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mềm nào sau đây KHÔNG phải là hệ điều hành?",
+          "options": [
+            "Microsoft Excel",
+            "macOS",
+            "Linux",
+            "Windows"
+          ],
+          "answer": 0,
+          "exp": "Microsoft Excel là phần mềm ứng dụng bảng tính, chạy trên nền hệ điều hành."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím tắt nào trên Windows dùng để sao chép (Copy) mục đang chọn?",
+          "options": [
+            "Ctrl + V",
+            "Ctrl + Z",
+            "Ctrl + C",
+            "Ctrl + X"
+          ],
+          "answer": 2,
+          "exp": "Ctrl + C sao chép đối tượng vào bộ nhớ tạm (Clipboard)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím tắt nào trên Windows dùng để hoàn tác (Undo) thao tác vừa làm?",
+          "options": [
+            "Ctrl + S",
+            "Ctrl + Y",
+            "Ctrl + A",
+            "Ctrl + Z"
+          ],
+          "answer": 3,
+          "exp": "Ctrl + Z quay lại trạng thái trước thao tác gần nhất."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mở rộng (đuôi tệp) nào thường là tệp thực thi chương trình trên Windows?",
+          "options": [
+            ".exe",
+            ".jpg",
+            ".txt",
+            ".mp3"
+          ],
+          "answer": 0,
+          "exp": "Tệp .exe (Executable) chứa chương trình có thể chạy trực tiếp trên Windows."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong hệ điều hành Windows, công cụ nào giúp xem các tệp, thư mục và ổ đĩa?",
+          "options": [
+            "File Explorer",
+            "Notepad",
+            "Calculator",
+            "Paint"
+          ],
+          "answer": 0,
+          "exp": "File Explorer là trình quản lý tệp và thư mục mặc định của Windows."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ điều hành mã nguồn mở nổi tiếng miễn phí, thường dùng trên máy chủ và học tập là?",
+          "options": [
+            "Windows 11",
+            "Linux",
+            "iOS",
+            "macOS"
+          ],
+          "answer": 1,
+          "exp": "Linux có nhân mã nguồn mở với nhiều bản phân phối phổ biến như Ubuntu, Fedora."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thao tác xóa tệp bằng phím Delete thông thường trên Windows sẽ đưa tệp vào đâu?",
+          "options": [
+            "Màn hình khóa",
+            "Thùng rác (Recycle Bin)",
+            "Xóa vĩnh viễn ngay lập tức",
+            "Ổ đĩa D"
+          ],
+          "answer": 1,
+          "exp": "Tệp trong Recycle Bin vẫn có thể khôi phục lại nếu bạn chưa làm trống thùng rác."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím tắt nào giúp cắt (Cut) một đoạn văn bản hoặc tệp để di chuyển sang nơi khác?",
+          "options": [
+            "Ctrl + X",
+            "Ctrl + F",
+            "Ctrl + C",
+            "Ctrl + P"
+          ],
+          "answer": 0,
+          "exp": "Ctrl + X cắt đối tượng để dán (Ctrl + V) vào vị trí mới."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Task Manager trên Windows thường được mở nhanh bằng tổ hợp phím nào?",
+          "options": [
+            "Ctrl + Shift + Esc",
+            "Ctrl + N",
+            "Alt + F4",
+            "Win + L"
+          ],
+          "answer": 0,
+          "exp": "Ctrl + Shift + Esc mở trực tiếp Task Manager để theo dõi CPU, RAM và tắt ứng dụng bị treo."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ điều hành phổ biến trên phần lớn điện thoại thông minh Samsung, Oppo, Xiaomi là?",
+          "options": [
+            "DOS",
+            "BIOS",
+            "Android",
+            "Ubuntu Server"
+          ],
+          "answer": 2,
+          "exp": "Android do Google phát triển là hệ điều hành di động phổ biến nhất thế giới."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chức năng nào trên hệ điều hành cho phép nhiều chương trình chạy đồng thời trên máy?",
+          "options": [
+            "Định dạng đĩa (Format)",
+            "Đa nhiệm (Multitasking)",
+            "Quét virus",
+            "Nén tệp (Zip)"
+          ],
+          "answer": 1,
+          "exp": "Đa nhiệm cho phép CPU chuyển đổi nhanh giữa nhiều tiến trình đang mở."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím Win + L trên Windows thực hiện tác vụ gì?",
+          "options": [
+            "Tắt nguồn ngay lập tức",
+            "Mở trình duyệt web",
+            "In tài liệu",
+            "Khóa nhanh màn hình máy tính"
+          ],
+          "answer": 3,
+          "exp": "Win + L khóa phiên làm việc để bảo vệ máy khi bạn rời khỏi chỗ ngồi."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Đơn vị dùng để tổ chức, gom nhóm các tệp tin liên quan trên ổ đĩa gọi là gì?",
+          "options": [
+            "Thư mục (Folder)",
+            "Thanh tác vụ",
+            "Con trỏ chuột",
+            "Bàn phím ảo"
+          ],
+          "answer": 0,
+          "exp": "Thư mục giúp phân loại tệp gọn gàng theo cấu trúc cây."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để đóng nhanh cửa sổ ứng dụng đang hoạt động trên Windows, ta nhấn tổ hợp phím nào?",
+          "options": [
+            "Shift + Tab",
+            "F5",
+            "Ctrl + A",
+            "Alt + F4"
+          ],
+          "answer": 3,
+          "exp": "Alt + F4 gửi lệnh đóng cửa sổ hiện tại."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phím tắt F5 trên trình duyệt hoặc File Explorer thường có tác dụng gì?",
+          "options": [
+            "Lưu tệp",
+            "Làm mới / Tải lại (Refresh)",
+            "Xóa tệp",
+            "Chụp màn hình"
+          ],
+          "answer": 1,
+          "exp": "F5 cập nhật lại nội dung trang hoặc thư mục."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mở rộng nào thường thuộc về tệp hình ảnh?",
+          "options": [
+            ".png",
+            ".xlsx",
+            ".pptx",
+            ".docx"
+          ],
+          "answer": 0,
+          "exp": ".png là định dạng ảnh phổ biến hỗ trợ nền trong suốt."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím Ctrl + A có chức năng gì?",
+          "options": [
+            "Đóng tất cả cửa sổ",
+            "Tắt âm lượng",
+            "Chọn tất cả (Select All)",
+            "Lưu tất cả"
+          ],
+          "answer": 2,
+          "exp": "Ctrl + A đánh dấu toàn bộ văn bản hoặc tệp trong thư mục hiện tại."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ điều hành iOS được phát triển độc quyền cho thiết bị nào?",
+          "options": [
+            "Điện thoại iPhone",
+            "Máy in Canon",
+            "Laptop Windows",
+            "Router Wi-Fi"
+          ],
+          "answer": 0,
+          "exp": "iOS là hệ điều hành di động do Apple thiết kế riêng cho iPhone."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Driver (trình điều khiển thiết bị) giúp hệ điều hành làm gì?",
+          "options": [
+            "Trang trí hình nền",
+            "Hiểu và giao tiếp đúng cách với từng linh kiện phần cứng cụ thể",
+            "Tăng thời lượng pin vô hạn",
+            "Xóa quảng cáo trên web"
+          ],
+          "answer": 1,
+          "exp": "Mỗi thiết bị như máy in, card đồ họa cần driver để hệ điều hành điều khiển hiệu quả."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Cầu Mạng & Internet",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Mạng máy tính toàn cầu lớn nhất kết nối hàng tỷ thiết bị hiện nay là gì?",
+          "options": [
+            "USB",
+            "Internet",
+            "Bluetooth",
+            "LAN"
+          ],
+          "answer": 1,
+          "exp": "Internet là mạng của các mạng trên toàn thế giới."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Mạng LAN (Local Area Network) thường dùng trong phạm vi nào?",
+          "options": [
+            "Trên vệ tinh ngoài vũ trụ",
+            "Trong một phòng học, ngôi nhà hoặc tòa nhà",
+            "Giữa các châu lục",
+            "Chỉ trong một chiếc chuột không dây"
+          ],
+          "answer": 1,
+          "exp": "LAN kết nối các thiết bị trong phạm vi địa lý hẹp như trường học, văn phòng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thiết bị nào giúp chia sẻ kết nối Internet không dây (Wi-Fi) cho điện thoại và laptop trong nhà?",
+          "options": [
+            "Ổ cứng HDD",
+            "Máy quét",
+            "Bộ định tuyến không dây (Wi-Fi Router)",
+            "CPU"
+          ],
+          "answer": 2,
+          "exp": "Router định tuyến dữ liệu mạng và phát sóng Wi-Fi cho nhiều thiết bị."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Giao thức nào giúp truy cập trang web an toàn có mã hóa dữ liệu?",
+          "options": [
+            "HTTP",
+            "SMTP",
+            "HTTPS",
+            "FTP"
+          ],
+          "answer": 2,
+          "exp": "HTTPS bổ sung lớp bảo mật TLS/SSL (biểu tượng ổ khóa trên trình duyệt)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Địa chỉ IP dùng để làm gì trong mạng máy tính?",
+          "options": [
+            "Xác định danh tính/địa chỉ của từng thiết bị trên mạng",
+            "Điều chỉnh độ sáng màn hình",
+            "Thay thế mật khẩu email",
+            "Đo dung lượng pin"
+          ],
+          "answer": 0,
+          "exp": "Mỗi thiết bị kết nối mạng cần địa chỉ IP để gửi và nhận gói tin chính xác."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ thống nào có nhiệm vụ chuyển tên miền dễ nhớ (như google.com) thành địa chỉ IP?",
+          "options": [
+            "BIOS",
+            "USB",
+            "DNS",
+            "RAM"
+          ],
+          "answer": 2,
+          "exp": "DNS (Domain Name System) hoạt động như 'danh bạ điện thoại' của Internet."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mềm nào sau đây là trình duyệt web (Web Browser)?",
+          "options": [
+            "Windows Explorer",
+            "Google Chrome",
+            "Adobe Photoshop",
+            "Microsoft Word"
+          ],
+          "answer": 1,
+          "exp": "Google Chrome, Edge, Firefox, Safari là các trình duyệt web phổ biến."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kết nối Bluetooth thường thích hợp nhất cho trường hợp nào?",
+          "options": [
+            "Kết nối tai nghe, loa hoặc bàn phím ở khoảng cách ngắn",
+            "Truyền dữ liệu xuyên lục địa",
+            "Tạo website",
+            "Thay thế đường cáp quang biển"
+          ],
+          "answer": 0,
+          "exp": "Bluetooth là công nghệ không dây tầm ngắn, tiết kiệm năng lượng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Đơn vị đo tốc độ đường truyền Internet phổ biến hiện nay là gì?",
+          "options": [
+            "Pixel",
+            "GHz",
+            "Mbps / Gbps",
+            "KB / GB"
+          ],
+          "answer": 2,
+          "exp": "Mbps (Megabit mỗi giây) đo lượng dữ liệu truyền tải qua mạng mỗi giây."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cáp mạng truyền dữ liệu bằng ánh sáng với tốc độ rất cao gọi là gì?",
+          "options": [
+            "Dây điện nguồn",
+            "Cáp đồng trục",
+            "Cáp quang (Fiber Optic)",
+            "Cáp VGA"
+          ],
+          "answer": 2,
+          "exp": "Cáp quang truyền xung ánh sáng nên ít nhiễu và đạt băng thông rất lớn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "URL là viết tắt của cụm từ mang ý nghĩa gì?",
+          "options": [
+            "Chuẩn màn hình",
+            "Địa chỉ tài nguyên/trang web trên Internet",
+            "Tên một loại CPU",
+            "Phần mềm diệt virus"
+          ],
+          "answer": 1,
+          "exp": "URL (Uniform Resource Locator) là đường dẫn đầy đủ đến một trang web hoặc tệp trực tuyến."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tải một tệp từ Internet về máy tính cá nhân gọi là thao tác gì?",
+          "options": [
+            "Download",
+            "Upload",
+            "Restart",
+            "Format"
+          ],
+          "answer": 0,
+          "exp": "Download là tải xuống; Upload là tải lên máy chủ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thư điện tử (Email) có ưu điểm lớn nào so với thư giấy truyền thống?",
+          "options": [
+            "Chỉ gửi được ban ngày",
+            "Không cần địa chỉ người nhận",
+            "Gửi gần như tức thì, đính kèm được tệp và tiết kiệm chi phí",
+            "Chỉ gửi tối đa 1 câu"
+          ],
+          "answer": 2,
+          "exp": "Email truyền qua Internet nhanh chóng, lưu trữ và tìm kiếm dễ dàng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong địa chỉ email `hocsinh@truong.edu.vn`, phần `truong.edu.vn` gọi là gì?",
+          "options": [
+            "Tên người dùng",
+            "Đuôi tệp",
+            "Tên miền (Domain)",
+            "Mật khẩu"
+          ],
+          "answer": 2,
+          "exp": "Phần sau dấu @ là tên miền máy chủ dịch vụ thư điện tử."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Điện toán đám mây (Cloud Computing) như Google Drive giúp người dùng làm gì?",
+          "options": [
+            "Lưu trữ và truy cập dữ liệu mọi lúc, mọi nơi qua Internet",
+            "Tăng tốc độ quạt CPU",
+            "Không cần kết nối mạng vẫn tải tệp mới từ bạn bè",
+            "In ảnh không cần máy in"
+          ],
+          "answer": 0,
+          "exp": "Cloud lưu dữ liệu trên máy chủ từ xa, tiện đồng bộ và chia sẻ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Mã lỗi web `404 Not Found` có nghĩa là gì?",
+          "options": [
+            "Mạng quá nhanh",
+            "Máy tính hết pin",
+            "Email đã gửi xong",
+            "Không tìm thấy trang web theo đường dẫn đó"
+          ],
+          "answer": 3,
+          "exp": "Lỗi 404 báo hiệu máy chủ không tìm thấy nội dung tại URL được yêu cầu."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Từ khóa nào dưới đây giúp tìm kiếm chính xác cụm từ trên Google?",
+          "options": [
+            "Gõ ngược từ phải sang trái",
+            "Viết in hoa toàn bộ",
+            "Đặt cụm từ trong dấu ngoặc kép \"...\"",
+            "Thêm dấu chấm than cuối câu"
+          ],
+          "answer": 2,
+          "exp": "Dấu ngoặc kép yêu cầu máy tìm kiếm khớp đúng thứ tự cụm từ bên trong."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Công nghệ nào giúp hai thiết bị gửi nhận dữ liệu nhanh qua kết nối không dây trong phạm vi vài cm (chạm thanh toán)?",
+          "options": [
+            "SATA",
+            "HDMI",
+            "VGA",
+            "NFC"
+          ],
+          "answer": 3,
+          "exp": "NFC (Near Field Communication) được dùng trong thanh toán không chạm và thẻ thông minh."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi Wi-Fi hiển thị 'Connected, no internet', nguyên nhân thường gặp nhất là gì?",
+          "options": [
+            "Chuột hết pin",
+            "Thiết bị kết nối được Router nhưng đường truyền Internet ra ngoài đang gián đoạn",
+            "Chưa cài Word",
+            "Màn hình bị bẩn"
+          ],
+          "answer": 1,
+          "exp": "Mạng nội bộ vẫn kết nối nhưng tín hiệu từ nhà mạng ISP chưa thông."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phép đo độ trễ truyền gói tin từ máy bạn đến máy chủ (ms) thường được gọi là gì?",
+          "options": [
+            "RPM",
+            "RAM",
+            "DPI",
+            "Ping"
+          ],
+          "answer": 3,
+          "exp": "Ping càng thấp (tính bằng ms) thì kết nối phản hồi càng nhanh và ít giật lag."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Xưởng Soạn Thảo & Trình Chiếu",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Trong soạn thảo văn bản (Word/Google Docs), phím tắt nào dùng để in đậm chữ?",
+          "options": [
+            "Ctrl + P",
+            "Ctrl + I",
+            "Ctrl + B",
+            "Ctrl + U"
+          ],
+          "answer": 2,
+          "exp": "Ctrl + B (Bold) làm đậm đoạn văn bản đang chọn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phím tắt nào dùng để in nghiêng đoạn văn bản?",
+          "options": [
+            "Ctrl + I",
+            "Ctrl + E",
+            "Ctrl + B",
+            "Ctrl + L"
+          ],
+          "answer": 0,
+          "exp": "Ctrl + I (Italic) chuyển chữ sang kiểu in nghiêng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phím tắt nào dùng để gạch chân văn bản?",
+          "options": [
+            "Ctrl + K",
+            "Ctrl + D",
+            "Ctrl + H",
+            "Ctrl + U"
+          ],
+          "answer": 3,
+          "exp": "Ctrl + U (Underline) gạch chân dòng chữ đã bôi đen."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để căn đều hai bên cho một đoạn văn bản hành chính đẹp mắt, ta chọn kiểu căn lề nào?",
+          "options": [
+            "Căn giữa (Center)",
+            "Căn đều hai bên (Justify)",
+            "Căn trái (Left)",
+            "Căn phải (Right)"
+          ],
+          "answer": 1,
+          "exp": "Justify giãn chữ vừa khít cả lề trái và lề phải."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phím tắt nào dùng để lưu tài liệu nhanh trong hầu hết phần mềm soạn thảo?",
+          "options": [
+            "Ctrl + O",
+            "Ctrl + S",
+            "Ctrl + N",
+            "Ctrl + P"
+          ],
+          "answer": 1,
+          "exp": "Ctrl + S (Save) lưu những thay đổi mới nhất của tệp."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tính năng nào giúp tự động tạo Mục lục dựa trên các tiêu đề lớn nhỏ trong Word?",
+          "options": [
+            "Table of Contents (kết hợp Heading Styles)",
+            "Header & Footer",
+            "Drop Cap",
+            "WordArt"
+          ],
+          "answer": 0,
+          "exp": "Định dạng Heading 1, Heading 2 giúp Word tạo và cập nhật mục lục tự động."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần nào xuất hiện lặp lại ở mép trên của mọi trang tài liệu?",
+          "options": [
+            "Header",
+            "Footer",
+            "Watermark",
+            "Footnote"
+          ],
+          "answer": 0,
+          "exp": "Header (đầu trang) thường chứa tên bài, chương hoặc logo lặp lại ở từng trang."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong PowerPoint / Google Slides, hiệu ứng chuyển từ trang chiếu này sang trang chiếu khác gọi là gì?",
+          "options": [
+            "Animations",
+            "Charts",
+            "Transitions",
+            "SmartArt"
+          ],
+          "answer": 2,
+          "exp": "Transitions là hiệu ứng chuyển trang chiếu; Animations là hiệu ứng cho từng đối tượng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để trình chiếu bài thuyết trình từ đầu (trang 1) trên PowerPoint, ta nhấn phím nào?",
+          "options": [
+            "Esc",
+            "F12",
+            "F1",
+            "F5"
+          ],
+          "answer": 3,
+          "exp": "F5 bắt đầu trình chiếu từ slide đầu tiên; Shift + F5 bắt đầu từ slide hiện tại."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Nguyên tắc vàng khi thiết kế slide thuyết trình chuyên nghiệp là gì?",
+          "options": [
+            "Chép nguyên cả trang sách lên slide",
+            "Dùng 10 kiểu chữ và màu sắc sặc sỡ trên 1 slide",
+            "Đặt cỡ chữ thật nhỏ để nhét nhiều dòng",
+            "Ngắn gọn ý chính, chữ dễ đọc, tương phản tốt và dùng hình minh họa phù hợp"
+          ],
+          "answer": 3,
+          "exp": "Slide hỗ trợ người nói chứ không thay thế tài liệu đọc dài."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phím tắt nào mở hộp thoại Tìm kiếm và Thay thế (Find & Replace) trong Word?",
+          "options": [
+            "Ctrl + H",
+            "Ctrl + G",
+            "Ctrl + R",
+            "Ctrl + Q"
+          ],
+          "answer": 0,
+          "exp": "Ctrl + H giúp tìm nhanh một từ và thay hàng loạt bằng từ khác."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Định dạng nào giữ nguyên bố cục, phông chữ và rất phù hợp để gửi bài nộp không bị xô lệch?",
+          "options": [
+            ".txt",
+            ".bmp",
+            ".tmp",
+            ".pdf"
+          ],
+          "answer": 3,
+          "exp": "PDF hiển thị đồng nhất trên hầu hết máy tính và điện thoại."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để chèn số trang tự động cho văn bản trong Word, ta vào thẻ (tab) nào?",
+          "options": [
+            "Review → Spelling",
+            "Insert → Page Number",
+            "View → Zoom",
+            "Mailings → Envelopes"
+          ],
+          "answer": 1,
+          "exp": "Thẻ Insert chứa công cụ Page Number ở nhóm Header & Footer."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chức năng Trộn thư (Mail Merge) trong Word hữu ích nhất khi nào?",
+          "options": [
+            "Tạo hàng loạt giấy mời/giấy chứng nhận cùng mẫu từ danh sách Excel",
+            "Chỉnh sửa ảnh RAW",
+            "Tăng tốc độ Wi-Fi",
+            "Lập trình game 3D"
+          ],
+          "answer": 0,
+          "exp": "Mail Merge tự động điền tên, lớp, thông tin cá nhân vào từng bản in."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tổ hợp phím nào dùng để in tài liệu?",
+          "options": [
+            "Ctrl + E",
+            "Ctrl + S",
+            "Ctrl + P",
+            "Ctrl + Z"
+          ],
+          "answer": 2,
+          "exp": "Ctrl + P (Print) mở màn hình xem trước và thiết lập máy in."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong PowerPoint, muốn kết thúc buổi trình chiếu đang chạy thì nhấn phím nào?",
+          "options": [
+            "Esc",
+            "Shift",
+            "Tab",
+            "Ctrl"
+          ],
+          "answer": 0,
+          "exp": "Phím Esc thoát khỏi chế độ trình chiếu toàn màn hình."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chữ cái đầu đoạn văn được phóng to chiếm nhiều dòng (như trên báo/tạp chí) gọi là gì?",
+          "options": [
+            "Superscript",
+            "Subscript",
+            "Strikethrough",
+            "Drop Cap"
+          ],
+          "answer": 3,
+          "exp": "Drop Cap tạo điểm nhấn thẩm mỹ ở đầu chương hoặc bài viết."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để gõ chỉ số trên như $x^2$ trong soạn thảo, ta dùng định dạng nào?",
+          "options": [
+            "Superscript",
+            "Italic",
+            "Bullet",
+            "Subscript"
+          ],
+          "answer": 0,
+          "exp": "Superscript đẩy ký tự nhỏ lên phía trên dòng chuẩn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi gõ tiếng Việt bằng Telex, muốn gõ chữ 'đ' thì ta gõ cặp phím nào?",
+          "options": [
+            "da",
+            "dz",
+            "dd",
+            "dw"
+          ],
+          "answer": 2,
+          "exp": "Trong kiểu gõ Telex, 'dd' tạo thành chữ 'đ'."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để căn giữa dòng tiêu đề nhanh trong Word, ta dùng tổ hợp phím nào?",
+          "options": [
+            "Ctrl + E",
+            "Ctrl + R",
+            "Ctrl + L",
+            "Ctrl + J"
+          ],
+          "answer": 0,
+          "exp": "Ctrl + E căn giữa; Ctrl + L căn trái; Ctrl + R căn phải; Ctrl + J căn đều."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Đồi Bảng Tính & Dữ Liệu",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Trong Microsoft Excel / Google Sheets, mọi công thức tính toán đều phải bắt đầu bằng dấu gì?",
+          "options": [
+            "Dấu hai chấm (:)",
+            "Dấu thăng (#)",
+            "Dấu bằng (=)",
+            "Dấu cộng (+)"
+          ],
+          "answer": 2,
+          "exp": "Ký tự = báo cho bảng tính biết phía sau là một công thức cần tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm nào dùng để tính tổng các giá trị số trong một vùng ô?",
+          "options": [
+            "MAX()",
+            "COUNT()",
+            "SUM()",
+            "AVERAGE()"
+          ],
+          "answer": 2,
+          "exp": "SUM(vùng_ô) cộng tất cả các số trong vùng được chọn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm nào dùng để tính giá trị trung bình cộng?",
+          "options": [
+            "LEN()",
+            "SUM()",
+            "MIN()",
+            "AVERAGE()"
+          ],
+          "answer": 3,
+          "exp": "AVERAGE() tính tổng rồi chia cho số lượng giá trị số."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm nào trả về giá trị LỚN NHẤT trong một dãy số?",
+          "options": [
+            "IF()",
+            "MIN()",
+            "COUNT()",
+            "MAX()"
+          ],
+          "answer": 3,
+          "exp": "MAX() giúp nhanh chóng tìm điểm cao nhất hoặc doanh số lớn nhất."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm nào trả về giá trị NHỎ NHẤT trong một dãy số?",
+          "options": [
+            "ROUND()",
+            "MAX()",
+            "SUM()",
+            "MIN()"
+          ],
+          "answer": 3,
+          "exp": "MIN() tìm số nhỏ nhất trong vùng ô."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Địa chỉ ô tuyệt đối trong Excel được đánh dấu bằng ký tự nào?",
+          "options": [
+            "Dấu đô la ($), ví dụ $A$1",
+            "Dấu phần trăm (%)",
+            "Dấu sao (*)",
+            "Dấu ngoặc kép (\")"
+          ],
+          "answer": 0,
+          "exp": "Ký tự $ giữ cố định cột hoặc hàng khi sao chép công thức."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Giao điểm giữa một cột và một hàng trong bảng tính gọi là gì?",
+          "options": [
+            "Thư mục (Folder)",
+            "Ô tính (Cell)",
+            "Biểu đồ (Chart)",
+            "Trang chiếu (Slide)"
+          ],
+          "answer": 1,
+          "exp": "Mỗi ô được định danh bằng tên cột + số hàng, ví dụ B3."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm `IF(điều_kiện, giá_trị_đúng, giá_trị_sai)` dùng để làm gì?",
+          "options": [
+            "Sắp xếp bảng chữ cái",
+            "Gộp ô tính",
+            "Kiểm tra điều kiện và trả về một trong hai kết quả",
+            "Tô màu nền tự động"
+          ],
+          "answer": 2,
+          "exp": "Hàm IF thực hiện rẽ nhánh logic rất hữu ích khi xếp loại học lực."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để đếm số ô có chứa DỮ LIỆU SỐ trong vùng A1:A20, ta dùng hàm nào?",
+          "options": [
+            "COUNT(A1:A20)",
+            "CONCAT(A1:A20)",
+            "SUM(A1:A20)",
+            "MAX(A1:A20)"
+          ],
+          "answer": 0,
+          "exp": "COUNT chỉ đếm các ô chứa giá trị số."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để đếm số ô không rỗng (bao gồm cả chữ và số), ta dùng hàm nào?",
+          "options": [
+            "AVERAGE()",
+            "COUNTA()",
+            "COUNT()",
+            "MIN()"
+          ],
+          "answer": 1,
+          "exp": "COUNTA đếm tất cả ô có chứa nội dung."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Biểu đồ nào thích hợp nhất để so sánh tỷ trọng phần trăm của các phần trong một tổng thể?",
+          "options": [
+            "Sơ đồ tổ chức",
+            "Biểu đồ tán xạ",
+            "Biểu đồ nến",
+            "Biểu đồ tròn (Pie Chart)"
+          ],
+          "answer": 3,
+          "exp": "Biểu đồ tròn thể hiện rõ từng miếng phần trăm trên tổng 100%."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Biểu đồ nào thích hợp nhất để theo dõi xu hướng tăng giảm của dữ liệu theo thời gian?",
+          "options": [
+            "Biểu đồ tròn (Pie Chart)",
+            "Biểu đồ đường (Line Chart)",
+            "Bảng chữ",
+            "Biểu tượng cảm xúc"
+          ],
+          "answer": 1,
+          "exp": "Biểu đồ đường cho thấy rõ độ dốc tăng/giảm qua các mốc ngày, tháng, năm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tính năng Sắp xếp (Sort) từ A đến Z giúp làm gì?",
+          "options": [
+            "Đóng băng tiêu đề",
+            "Xóa dữ liệu trùng lặp",
+            "In đậm tự động",
+            "Sắp xếp danh sách theo thứ tự tăng dần bảng chữ cái"
+          ],
+          "answer": 3,
+          "exp": "Sort hỗ trợ sắp xếp văn bản A–Z, Z–A hoặc số từ nhỏ đến lớn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tính năng Lọc dữ liệu (Filter) mang lại lợi ích gì?",
+          "options": [
+            "Mã hóa máy tính",
+            "Đổi đuôi tệp sang PDF",
+            "Xóa vĩnh viễn các dòng không khớp",
+            "Tạm thời chỉ hiển thị các dòng thỏa mãn điều kiện mà không xóa dữ liệu khác"
+          ],
+          "answer": 3,
+          "exp": "Filter rất tiện khi xem riêng một lớp hoặc một nhóm điểm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Lỗi `#DIV/0!` trong Excel xuất hiện khi nào?",
+          "options": [
+            "Viết sai tên hàm",
+            "Công thức thực hiện phép chia cho số 0 hoặc ô rỗng",
+            "Độ rộng cột quá nhỏ",
+            "Thiếu bản quyền"
+          ],
+          "answer": 1,
+          "exp": "Trong toán học và Excel, không thể chia một số cho 0."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi ô tính hiển thị dãy `#####`, nguyên nhân thường là gì?",
+          "options": [
+            "Công thức sai dấu bằng",
+            "Máy tính bị nhiễm virus",
+            "Độ rộng cột quá hẹp không đủ hiển thị toàn bộ con số",
+            "Mất kết nối mạng"
+          ],
+          "answer": 2,
+          "exp": "Chỉ cần kéo rộng cột ra là giá trị số sẽ hiện lại bình thường."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm `COUNTIF(A1:A10, \">=8\")` trả về kết quả gì?",
+          "options": [
+            "Tổng điểm các bạn từ 8 trở lên",
+            "Điểm cao nhất",
+            "Điểm trung bình",
+            "Số lượng ô trong vùng A1:A10 có giá trị lớn hơn hoặc bằng 8"
+          ],
+          "answer": 3,
+          "exp": "COUNTIF đếm số ô thỏa mãn điều kiện cho trước."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hàm `SUMIF(range, criteria, sum_range)` dùng để?",
+          "options": [
+            "Tính tổng có điều kiện",
+            "Đếm có điều kiện",
+            "Làm tròn số",
+            "Sắp xếp nhiều cột"
+          ],
+          "answer": 0,
+          "exp": "SUMIF chỉ cộng những giá trị tương ứng với các dòng đạt tiêu chí."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tính năng Freeze Panes (Cố định dòng/cột) giúp gì khi xem bảng dữ liệu lớn?",
+          "options": [
+            "Khóa mật khẩu máy tính",
+            "Giữ cố định dòng tiêu đề luôn hiển thị khi cuộn xuống dưới",
+            "Ẩn tất cả công thức",
+            "Tự động dịch ngôn ngữ"
+          ],
+          "answer": 1,
+          "exp": "Freeze Panes giúp không bị nhầm cột khi cuộn qua hàng trăm dòng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Định dạng tệp mặc định của Microsoft Excel hiện đại là gì?",
+          "options": [
+            ".docx",
+            ".pdf",
+            ".xlsx",
+            ".pptx"
+          ],
+          "answer": 2,
+          "exp": ".xlsx là chuẩn tệp bảng tính XML của Excel."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Hẻm Núi An Toàn Thông Tin",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Mật khẩu mạnh nên đáp ứng yếu tố nào sau đây?",
+          "options": [
+            "Dài từ 8–12+ ký tự, kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt",
+            "Đặt là 12345678",
+            "Dùng chính tên đăng nhập",
+            "Chỉ gồm ngày sinh cho dễ nhớ"
+          ],
+          "answer": 0,
+          "exp": "Mật khẩu phức tạp làm giảm đáng kể nguy cơ bị dò đoán tự động."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Xác thực hai yếu tố (2FA / MFA) giúp bảo vệ tài khoản như thế nào?",
+          "options": [
+            "Yêu cầu thêm một bước xác minh (mã OTP, ứng dụng xác thực...) ngoài mật khẩu",
+            "Chia sẻ tài khoản cho bạn bè dễ hơn",
+            "Giúp máy tính chạy nhanh gấp đôi",
+            "Không cần dùng mật khẩu nữa"
+          ],
+          "answer": 0,
+          "exp": "Ngay cả khi lộ mật khẩu, kẻ gian vẫn khó đăng nhập nếu không có yếu tố thứ hai."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hành vi lừa đảo qua email/tin nhắn giả mạo ngân hàng hoặc trường học để đánh cắp mật khẩu gọi là gì?",
+          "options": [
+            "Coding",
+            "Caching",
+            "Phishing",
+            "Streaming"
+          ],
+          "answer": 2,
+          "exp": "Phishing dụ nạn nhân bấm liên kết giả mạo và nhập thông tin nhạy cảm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi nhận được tin nhắn từ người lạ báo 'Trúng thưởng lớn, hãy bấm link và nhập mã OTP', bạn nên làm gì?",
+          "options": [
+            "Gửi lại cho tất cả bạn bè",
+            "Nhập ngay để nhận quà",
+            "Gửi ảnh căn cước để xác minh",
+            "Tuyệt đối không bấm link, không chia sẻ OTP và xóa/báo cáo tin nhắn"
+          ],
+          "answer": 3,
+          "exp": "Mã OTP là bí mật cá nhân, không tổ chức uy tín nào yêu cầu bạn đọc OTP."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mềm độc hại mã hóa toàn bộ dữ liệu trên máy rồi đòi tiền chuộc gọi là gì?",
+          "options": [
+            "Compiler",
+            "Driver",
+            "Ransomware",
+            "Browser"
+          ],
+          "answer": 2,
+          "exp": "Ransomware (mã độc tống tiền) khóa tệp của người dùng và yêu cầu trả tiền để giải mã."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tường lửa (Firewall) có tác dụng chính là gì?",
+          "options": [
+            "Tăng độ phân giải màn hình",
+            "Tăng dung lượng ổ cứng",
+            "Kiểm soát, lọc lưu lượng mạng ra/vào để ngăn truy cập trái phép",
+            "Làm mát CPU"
+          ],
+          "answer": 2,
+          "exp": "Firewall hoạt động như người gác cổng giữa máy tính/mạng nội bộ và Internet."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thói quen nào giúp giảm thiệt hại nặng nề nhất nếu chẳng may máy tính bị hỏng ổ cứng hoặc nhiễm mã độc?",
+          "options": [
+            "Sao lưu dữ liệu định kỳ (Backup) theo quy tắc an toàn",
+            "Không bao giờ tắt máy",
+            "Ghi mật khẩu dán lên màn hình",
+            "Tắt hoàn toàn phần mềm bảo mật"
+          ],
+          "answer": 0,
+          "exp": "Backup định kỳ lên ổ ngoài hoặc đám mây giúp khôi phục tệp quan trọng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Vì sao KHÔNG nên nhập mật khẩu ngân hàng khi dùng Wi-Fi công cộng miễn phí không có mật khẩu?",
+          "options": [
+            "Vì lưu lượng không mã hóa có thể bị kẻ xấu nghe lén trên cùng mạng",
+            "Vì bàn phím sẽ bị khóa",
+            "Vì màn hình sẽ mờ đi",
+            "Vì tốn dung lượng pin"
+          ],
+          "answer": 0,
+          "exp": "Mạng công cộng mở tiềm ẩn nguy cơ tấn công nghe lén (Man-in-the-Middle)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cập nhật phần mềm và hệ điều hành thường xuyên giúp ích gì về mặt bảo mật?",
+          "options": [
+            "Vá các lỗ hổng bảo mật mới được phát hiện",
+            "Xóa hết ảnh cá nhân",
+            "Chỉ làm đổi màu biểu tượng",
+            "Làm mất kết nối Wi-Fi"
+          ],
+          "answer": 0,
+          "exp": "Các bản vá bảo mật ngăn chặn tin tặc khai thác lỗi cũ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Dấu hiệu nào giúp bạn nghi ngờ một trang web là giả mạo?",
+          "options": [
+            "Có logo sắc nét",
+            "Màu chữ rõ ràng",
+            "Tên miền sai chính tả tinh vi (ví dụ `faceboook.com`) và không có HTTPS",
+            "Tải nhanh"
+          ],
+          "answer": 2,
+          "exp": "Luôn kiểm tra kỹ từng ký tự trên thanh địa chỉ URL trước khi đăng nhập."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hành động nào sau đây vi phạm bản quyền phần mềm?",
+          "options": [
+            "Dùng phần mềm mã nguồn mở miễn phí",
+            "Mua bản quyền chính hãng",
+            "Sử dụng bản dùng thử hợp lệ",
+            "Cài đặt và phát tán bản bẻ khóa (crack) lậu"
+          ],
+          "answer": 3,
+          "exp": "Bản crack vừa vi phạm pháp luật bản quyền vừa thường chứa mã độc nguy hiểm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi rời khỏi máy tính ở phòng tin học hoặc nơi công cộng, bạn nên làm gì?",
+          "options": [
+            "Chia sẻ mật khẩu cho người ngồi kế bên",
+            "Đăng xuất tài khoản hoặc khóa màn hình (Win + L)",
+            "Để nguyên tài khoản đang đăng nhập",
+            "Rút dây màn hình"
+          ],
+          "answer": 1,
+          "exp": "Khóa màn hình/đăng xuất ngăn người khác truy cập dữ liệu cá nhân của bạn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Nguyên tắc ứng xử văn minh trên mạng xã hội là gì?",
+          "options": [
+            "Lan truyền tin giả cho vui",
+            "Tôn trọng người khác, kiểm chứng thông tin trước khi chia sẻ",
+            "Bình luận xúc phạm khi bất đồng ý kiến",
+            "Đăng thông tin riêng tư của bạn bè khi chưa xin phép"
+          ],
+          "answer": 1,
+          "exp": "Văn hóa số an toàn bắt đầu từ sự tôn trọng và tư duy kiểm chứng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Mã hóa dữ liệu (Encryption) giúp bảo vệ thông tin bằng cách nào?",
+          "options": [
+            "Tăng cỡ chữ văn bản",
+            "Xóa sạch tệp",
+            "Chuyển nội dung gốc thành dạng mật mã mà chỉ người có khóa giải mã mới đọc được",
+            "Gửi email không cần mạng"
+          ],
+          "answer": 2,
+          "exp": "Mã hóa đảm bảo tính bí mật cho dữ liệu khi lưu trữ hoặc truyền trên mạng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bắt nạt qua mạng (Cyberbullying) là hành vi như thế nào?",
+          "options": [
+            "Dùng Internet/mạng xã hội để đe dọa, bôi nhọ hoặc cô lập người khác",
+            "Tham gia câu lạc bộ lập trình",
+            "Khen ngợi bạn bè học giỏi",
+            "Gửi bài tập qua email"
+          ],
+          "answer": 0,
+          "exp": "Nếu gặp hoặc chứng kiến bắt nạt mạng, nên lưu bằng chứng và báo cho người lớn/thầy cô."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thông tin cá nhân nhạy cảm nào KHÔNG nên đăng công khai lên mạng xã hội?",
+          "options": [
+            "Số CCCD, địa chỉ nhà chi tiết, mật khẩu và mã OTP",
+            "Ảnh phong cảnh thiên nhiên",
+            "Sở thích đọc sách",
+            "Tên môn học yêu thích"
+          ],
+          "answer": 0,
+          "exp": "Lộ thông tin định danh dễ bị kẻ gian lợi dụng để giả mạo hoặc lừa đảo."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Dấu chân số (Digital Footprint) là gì?",
+          "options": [
+            "Kích thước ổ cứng",
+            "Tất cả dấu vết dữ liệu bạn để lại khi sử dụng Internet và mạng xã hội",
+            "Dấu giày trên nền nhà",
+            "Tốc độ gõ bàn phím"
+          ],
+          "answer": 1,
+          "exp": "Mọi bài đăng, bình luận và lượt thích đều có thể tồn tại lâu dài trên mạng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Nếu phát hiện tài khoản mạng xã hội có dấu hiệu bị người lạ đăng nhập, việc đầu tiên nên làm là?",
+          "options": [
+            "Xóa trình duyệt",
+            "Đăng mật khẩu cũ lên tường để hỏi",
+            "Bỏ qua chờ vài ngày",
+            "Đổi mật khẩu ngay lập tức và bật xác thực hai yếu tố (2FA)"
+          ],
+          "answer": 3,
+          "exp": "Đổi mật khẩu giúp cắt quyền truy cập trái phép càng sớm càng tốt."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phần mềm diệt virus (Antivirus) hoạt động hiệu quả nhất khi nào?",
+          "options": [
+            "Dùng đồng thời 5 phần mềm crack",
+            "Luôn bật bảo vệ thời gian thực và cập nhật mẫu nhận diện mới",
+            "Không bao giờ cập nhật cơ sở dữ liệu virus",
+            "Chỉ cài 2 năm một lần rồi gỡ"
+          ],
+          "answer": 1,
+          "exp": "Mã độc mới xuất hiện liên tục nên antivirus cần cập nhật định nghĩa thường xuyên."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi bạn bè nhắn tin mượn tiền gấp qua Messenger/Zalo với giọng điệu khác thường, bạn nên làm gì?",
+          "options": [
+            "Bỏ qua cảnh báo của ngân hàng",
+            "Gửi thêm mã OTP cho bạn",
+            "Gọi điện thoại trực tiếp hoặc xác minh qua kênh khác để chắc chắn không bị hack nick",
+            "Chuyển tiền ngay không hỏi"
+          ],
+          "answer": 2,
+          "exp": "Xác minh trực tiếp bằng cuộc gọi là cách hiệu quả nhất chống lừa đảo chiếm tài khoản."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Mê Cung Thuật Toán",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Thuật toán (Algorithm) được hiểu đúng nhất là gì?",
+          "options": [
+            "Một loại màn hình cảm ứng",
+            "Một trình duyệt web",
+            "Một linh kiện phần cứng",
+            "Một dãy hữu hạn các bước hướng dẫn rõ ràng để giải quyết một bài toán"
+          ],
+          "answer": 3,
+          "exp": "Thuật toán giúp máy tính và con người giải quyết vấn đề từng bước chính xác."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong lưu đồ (Flowchart), hình thoi (Diamond) thường biểu diễn bước nào?",
+          "options": [
+            "Điều kiện rẽ nhánh (Đúng / Sai)",
+            "Bắt đầu / Kết thúc",
+            "Xử lý tính toán",
+            "Nhập / Xuất dữ liệu"
+          ],
+          "answer": 0,
+          "exp": "Hình thoi chứa câu hỏi điều kiện với hai nhánh ra Đúng/Sai."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong lưu đồ, hình chữ nhật biểu diễn gì?",
+          "options": [
+            "Thao tác xử lý / gán giá trị / tính toán",
+            "Chú thích hình ảnh",
+            "Quyết định điều kiện",
+            "Bắt đầu / Kết thúc"
+          ],
+          "answer": 0,
+          "exp": "Hình chữ nhật thể hiện một hành động hoặc phép tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ba cấu trúc điều khiển cơ bản nhất trong lập trình có cấu trúc là gì?",
+          "options": [
+            "Tuần tự, Rẽ nhánh (Lựa chọn) và Lặp",
+            "Sao chép, Dán, Xóa",
+            "Trái, Phải, Giữa",
+            "Mở, Đóng, Lưu"
+          ],
+          "answer": 0,
+          "exp": "Mọi thuật toán đều có thể xây dựng từ 3 cấu trúc: tuần tự, rẽ nhánh và lặp."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cấu trúc lặp (Loop) được dùng khi nào?",
+          "options": [
+            "Khi chỉ chạy lệnh 1 lần duy nhất",
+            "Khi cần thực hiện lặp đi lặp lại một nhóm lệnh theo số lần hoặc điều kiện",
+            "Khi muốn xóa chương trình",
+            "Khi tắt máy tính"
+          ],
+          "answer": 1,
+          "exp": "Vòng lặp giúp chương trình ngắn gọn và xử lý được lượng dữ liệu lớn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thuật toán tìm kiếm nhị phân (Binary Search) chỉ áp dụng được khi danh sách dữ liệu thỏa điều kiện gì?",
+          "options": [
+            "Dữ liệu toàn số âm",
+            "Dữ liệu đã được sắp xếp theo thứ tự",
+            "Dữ liệu không quá 3 phần tử",
+            "Dữ liệu là hình ảnh"
+          ],
+          "answer": 1,
+          "exp": "Tìm kiếm nhị phân liên tục chia đôi khoảng tìm kiếm nên bắt buộc dãy phải có thứ tự."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tìm kiếm tuần tự (Linear Search) kiểm tra phần tử theo cách nào?",
+          "options": [
+            "Chọn ngẫu nhiên",
+            "Chỉ xem phần tử cuối",
+            "Chỉ xem phần tử ở giữa",
+            "Kiểm tra lần lượt từng phần tử từ đầu đến cuối cho tới khi tìm thấy hoặc hết dãy"
+          ],
+          "answer": 3,
+          "exp": "Tìm kiếm tuần tự không yêu cầu dãy sắp xếp trước nhưng chậm hơn với dữ liệu lớn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong bài toán tìm số lớn nhất của một dãy số, bước khởi tạo thông thường là gì?",
+          "options": [
+            "Xóa hết dãy số",
+            "Gán `max` bằng phần tử đầu tiên của dãy",
+            "Gán `max` bằng tổng dãy",
+            "Gán `max` bằng 0 bất kể dãy toàn số âm"
+          ],
+          "answer": 1,
+          "exp": "Gán `max = a[0]` luôn đúng kể cả khi dãy chỉ gồm các số âm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kỹ thuật chia một bài toán lớn thành nhiều bài toán nhỏ dễ giải hơn gọi là gì?",
+          "options": [
+            "Mã hóa văn bản",
+            "Nén ảnh",
+            "Phân rã bài toán (Decomposition)",
+            "Duyệt web"
+          ],
+          "answer": 2,
+          "exp": "Decomposition là trụ cột quan trọng của tư duy máy tính."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Giá trị trả về của biểu thức logic `(5 > 3) AND (2 > 4)` là gì?",
+          "options": [
+            "Đúng (True)",
+            "Không xác định",
+            "Bằng 5",
+            "Sai (False)"
+          ],
+          "answer": 3,
+          "exp": "Toán tử AND chỉ đúng khi cả hai vế đều đúng; vế `2 > 4` sai nên kết quả là Sai."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Giá trị trả về của biểu thức logic `(5 > 3) OR (2 > 4)` là gì?",
+          "options": [
+            "Sai (False)",
+            "Bằng 3",
+            "Lỗi cú pháp",
+            "Đúng (True)"
+          ],
+          "answer": 3,
+          "exp": "Toán tử OR chỉ cần ít nhất một vế đúng là kết quả Đúng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cấu trúc dữ liệu Ngăn xếp (Stack) hoạt động theo nguyên tắc nào?",
+          "options": [
+            "FIFO (Vào trước ra trước)",
+            "Ngẫu nhiên",
+            "Ưu tiên số lớn",
+            "LIFO (Vào sau ra trước)"
+          ],
+          "answer": 3,
+          "exp": "Giống chồng đĩa: chiếc đĩa đặt vào sau cùng sẽ được lấy ra đầu tiên."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Cấu trúc dữ liệu Hàng đợi (Queue) hoạt động theo nguyên tắc nào?",
+          "options": [
+            "Ngẫu nhiên",
+            "FIFO (Vào trước ra trước)",
+            "Xóa ở giữa trước",
+            "LIFO (Vào sau ra trước)"
+          ],
+          "answer": 1,
+          "exp": "Giống xếp hàng mua vé: ai đến trước được phục vụ trước."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong thuật toán sắp xếp nổi bọt (Bubble Sort), mỗi lượt duyệt ta thực hiện thao tác chính nào?",
+          "options": [
+            "Xóa phần tử giữa",
+            "So sánh và đổi chỗ các cặp phần tử liền kề sai thứ tự",
+            "Tính trung bình cộng",
+            "Chia dãy thành 10 phần"
+          ],
+          "answer": 1,
+          "exp": "Các phần tử lớn (hoặc nhỏ) dần 'nổi' về đúng vị trí cuối dãy."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để hoán đổi giá trị của hai biến `a` và `b` không bị mất dữ liệu, ta thường dùng thêm gì?",
+          "options": [
+            "Không thể hoán đổi",
+            "Một biến tạm `temp`",
+            "Một vòng lặp vô hạn",
+            "Một tệp hình ảnh"
+          ],
+          "answer": 1,
+          "exp": "Gán `temp = a; a = b; b = temp` giúp giữ nguyên giá trị cũ của `a`."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Mã giả (Pseudocode) được viết nhằm mục đích gì?",
+          "options": [
+            "Tăng tốc độ Internet",
+            "Thay thế RAM",
+            "Thiết kế logo",
+            "Diễn đạt ý tưởng thuật toán gần với ngôn ngữ tự nhiên để dễ đọc và chuyển sang code"
+          ],
+          "answer": 3,
+          "exp": "Pseudocode không ràng buộc cú pháp chặt chẽ của một ngôn ngữ lập trình cụ thể."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Phép toán chia lấy phần dư của `17 % 5` cho kết quả bằng bao nhiêu?",
+          "options": [
+            "12",
+            "5",
+            "2",
+            "3"
+          ],
+          "answer": 2,
+          "exp": "17 chia 5 được 3 dư 2."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kiểm tra một số nguyên `n` là số chẵn hay lẻ bằng biểu thức nào?",
+          "options": [
+            "n + 2 == 0",
+            "n % 2 == 0",
+            "n / 2 == 0",
+            "n * 2 == 0"
+          ],
+          "answer": 1,
+          "exp": "Số chẵn là số chia hết cho 2 (dư 0)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Một vòng lặp không bao giờ dừng vì điều kiện kết thúc luôn đúng gọi là gì?",
+          "options": [
+            "Vòng lặp vô hạn (Infinite Loop)",
+            "Mảng một chiều",
+            "Biến cục bộ",
+            "Hàm đệ quy"
+          ],
+          "answer": 0,
+          "exp": "Vòng lặp vô hạn khiến chương trình treo hoặc tốn tài nguyên liên tục."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi đánh giá một thuật toán tốt, hai tiêu chí quan trọng nhất là gì?",
+          "options": [
+            "Độ dài code càng nhiều càng tốt",
+            "Chỉ chạy được trên máy tính đắt tiền",
+            "Màu chữ và phông chữ",
+            "Tính đúng đắn và hiệu quả (thời gian chạy, bộ nhớ sử dụng)"
+          ],
+          "answer": 3,
+          "exp": "Thuật toán tốt phải giải đúng bài toán và tối ưu về thời gian lẫn bộ nhớ."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Thành Phố Lập Trình",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, hàm nào dùng để in thông tin ra màn hình?",
+          "options": [
+            "print()",
+            "display()",
+            "echo()",
+            "show()"
+          ],
+          "answer": 0,
+          "exp": "Hàm `print()` xuất chuỗi hoặc giá trị ra cửa sổ console."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, từ khóa nào dùng để định nghĩa một hàm mới?",
+          "options": [
+            "func",
+            "def",
+            "create",
+            "function"
+          ],
+          "answer": 1,
+          "exp": "Ví dụ: `def tinh_tong(a, b):`."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong HTML, thẻ nào tạo ra một liên kết (hyperlink) có thể nhấn vào?",
+          "options": [
+            "<p>",
+            "<div>",
+            "<a>",
+            "<img>"
+          ],
+          "answer": 2,
+          "exp": "Thẻ `<a href='...'>...</a>` dùng để điều hướng sang trang khác."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ngôn ngữ nào chịu trách nhiệm chính về bố cục, màu sắc và làm đẹp giao diện trang web?",
+          "options": [
+            "C++",
+            "CSS",
+            "SQL",
+            "Python"
+          ],
+          "answer": 1,
+          "exp": "CSS (Cascading Style Sheets) định dạng giao diện cho các phần tử HTML."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ngôn ngữ nào chạy trực tiếp trên trình duyệt để tạo tính tương tác động cho trang web?",
+          "options": [
+            "CSV",
+            "XML",
+            "JavaScript",
+            "HTML"
+          ],
+          "answer": 2,
+          "exp": "JavaScript xử lý sự kiện bấm nút, hoạt ảnh và logic phía trình duyệt."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, kiểu dữ liệu của giá trị `3.14` là gì?",
+          "options": [
+            "str",
+            "bool",
+            "float",
+            "int"
+          ],
+          "answer": 2,
+          "exp": "`float` đại diện cho số thực có phần thập phân."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, ký hiệu nào dùng để viết chú thích (comment) trên một dòng?",
+          "options": [
+            "<!-- -->",
+            "#",
+            "//",
+            "/* */"
+          ],
+          "answer": 1,
+          "exp": "Dấu `#` đánh dấu phần ghi chú để Python bỏ qua khi thực thi."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong lập trình, 'Bug' có nghĩa là gì?",
+          "options": [
+            "Một loại bộ nhớ",
+            "Màn hình phụ",
+            "Lỗi hoặc sai sót trong chương trình khiến kết quả không đúng mong muốn",
+            "Tên một trình duyệt"
+          ],
+          "answer": 2,
+          "exp": "Tìm và sửa lỗi trong code gọi là Debugging."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, đoạn lệnh `for i in range(5):` sẽ lặp bao nhiêu lần?",
+          "options": [
+            "Vô hạn",
+            "4 lần",
+            "5 lần (i từ 0 đến 4)",
+            "6 lần"
+          ],
+          "answer": 2,
+          "exp": "`range(5)` sinh ra dãy 0, 1, 2, 3, 4 gồm đúng 5 giá trị."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Scratch, khối lệnh màu nào thường thuộc nhóm Sự kiện (Events) như 'Khi bấm vào lá cờ xanh'?",
+          "options": [
+            "Xanh dương",
+            "Vàng cam",
+            "Xanh lá",
+            "Tím"
+          ],
+          "answer": 1,
+          "exp": "Khối Sự kiện có màu vàng cam, kích hoạt kịch bản chạy."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ quản trị cơ sở dữ liệu quan hệ thường dùng ngôn ngữ truy vấn nào?",
+          "options": [
+            "CSS",
+            "SQL",
+            "MP3",
+            "HTML"
+          ],
+          "answer": 1,
+          "exp": "SQL (Structured Query Language) dùng để truy vấn, thêm, sửa, xóa dữ liệu bảng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong hầu hết ngôn ngữ lập trình (Python, JS, C++), chỉ số (index) của phần tử đầu tiên trong mảng/danh sách bắt đầu từ số mấy?",
+          "options": [
+            "2",
+            "-1",
+            "0",
+            "1"
+          ],
+          "answer": 2,
+          "exp": "Mảng theo quy ước zero-based indexing bắt đầu từ chỉ số 0."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Biến (Variable) trong lập trình dùng để làm gì?",
+          "options": [
+            "Phát âm thanh",
+            "Vẽ hình nền máy tính",
+            "Lưu trữ giá trị tạm thời có tên để sử dụng lại và thay đổi khi chạy",
+            "Thay thế bàn phím"
+          ],
+          "answer": 2,
+          "exp": "Biến giúp mã nguồn linh hoạt và dễ tái sử dụng dữ liệu."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong HTML, thẻ `<img>` dùng để làm gì?",
+          "options": [
+            "Tạo bảng",
+            "Chèn hình ảnh vào trang web",
+            "Đổi màu nền",
+            "Tạo danh sách gạch đầu dòng"
+          ],
+          "answer": 1,
+          "exp": "Thẻ `<img src='...' alt='...'>` hiển thị ảnh trên trang web."
+        },
+        {
+          "level": "CHUNG",
+          "q": "IDE (Môi trường phát triển tích hợp) như VS Code giúp lập trình viên làm gì?",
+          "options": [
+            "In ảnh màu",
+            "Thay thế hệ điều hành",
+            "Sửa chữa phần cứng vật lý",
+            "Viết, tô màu cú pháp, chạy thử và gỡ lỗi code thuận tiện"
+          ],
+          "answer": 3,
+          "exp": "VS Code, PyCharm, Code::Blocks hỗ trợ lập trình nhanh và ít lỗi hơn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kiểu dữ liệu Boolean chỉ nhận hai giá trị nào?",
+          "options": [
+            "Chữ hoa hoặc chữ thường",
+            "Số âm hoặc số thập phân",
+            "Màu đỏ hoặc xanh",
+            "Đúng (True) hoặc Sai (False)"
+          ],
+          "answer": 3,
+          "exp": "Boolean là nền tảng cho các biểu thức điều kiện if/else và vòng lặp while."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, kết quả của `'Hi' * 3` là gì?",
+          "options": [
+            "'Hi3'",
+            "'HiHiHi'",
+            "3",
+            "Lỗi chương trình"
+          ],
+          "answer": 1,
+          "exp": "Nhân một chuỗi với số nguyên n sẽ lặp lại chuỗi đó n lần."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Git và GitHub hỗ trợ lập trình viên tốt nhất ở điểm nào?",
+          "options": [
+            "Thay thế CPU",
+            "Chỉnh sửa video 4K",
+            "Lọc thư rác",
+            "Quản lý phiên bản mã nguồn và làm việc nhóm trực tuyến"
+          ],
+          "answer": 3,
+          "exp": "Git lưu lịch sử thay đổi để có thể quay lại bất cứ phiên bản nào trước đó."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong CSS, thuộc tính nào dùng để đổi màu chữ?",
+          "options": [
+            "font-size",
+            "color",
+            "background-color",
+            "margin"
+          ],
+          "answer": 1,
+          "exp": "`color` quy định màu chữ, còn `background-color` quy định màu nền."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong Python, hàm `len([10, 20, 30, 40])` trả về giá trị nào?",
+          "options": [
+            "4",
+            "3",
+            "100",
+            "40"
+          ],
+          "answer": 0,
+          "exp": "`len()` trả về số lượng phần tử có trong danh sách/chuỗi."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Đài Quan Sát Trí Tuệ Nhân Tạo (AI)",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Trí tuệ nhân tạo (AI) là gì?",
+          "options": [
+            "Một loại cáp mạng mới",
+            "Một linh kiện nguồn máy tính",
+            "Tên một phần mềm bảng tính",
+            "Công nghệ giúp máy tính mô phỏng các khả năng thông minh của con người như học, suy luận và nhận diện"
+          ],
+          "answer": 3,
+          "exp": "AI giúp máy xử lý ngôn ngữ, hình ảnh, dự đoán và ra quyết định."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Học máy (Machine Learning) là gì trong lĩnh vực AI?",
+          "options": [
+            "Kỹ thuật sửa ổ cứng",
+            "Việc tải game từ mạng",
+            "Máy tự lắp ráp bàn phím",
+            "Máy tính tự rút ra quy luật từ dữ liệu mẫu để dự đoán hoặc phân loại"
+          ],
+          "answer": 3,
+          "exp": "Thay vì lập trình mọi luật cứng, mô hình học máy học trực tiếp từ dữ liệu."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ứng dụng nào sau đây sử dụng công nghệ AI?",
+          "options": [
+            "Bóng đèn dây tóc thông thường",
+            "Mở khóa khuôn mặt (Face ID) trên điện thoại",
+            "Bảng viết phấn",
+            "Thước kẻ gỗ"
+          ],
+          "answer": 1,
+          "exp": "Nhận diện khuôn mặt sử dụng thị giác máy tính (Computer Vision)."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Lĩnh vực AI giúp máy tính hiểu, phân tích và tạo ra văn bản ngôn ngữ con người gọi là?",
+          "options": [
+            "Trình chiếu slide",
+            "Xử lý ngôn ngữ tự nhiên (NLP)",
+            "Định dạng đĩa cứng",
+            "Kết nối Bluetooth"
+          ],
+          "answer": 1,
+          "exp": "NLP (Natural Language Processing) là nền tảng của chatbot và dịch máy."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trợ lý ảo như Google Assistant hoặc Siri sử dụng công nghệ nào để nghe hiểu lệnh nói?",
+          "options": [
+            "Nhận dạng giọng nói (Speech Recognition)",
+            "Nén tệp ZIP",
+            "In phun màu",
+            "Đo nhiệt độ CPU"
+          ],
+          "answer": 0,
+          "exp": "Speech Recognition chuyển âm thanh lời nói thành văn bản và ý định."
+        },
+        {
+          "level": "CHUNG",
+          "q": "AI tạo sinh (Generative AI) có khả năng nổi bật nào?",
+          "options": [
+            "Chỉ sao chép tệp",
+            "Tạo ra nội dung mới như văn bản, hình ảnh, âm nhạc, mã lệnh theo yêu cầu",
+            "Chỉ cộng trừ số nguyên",
+            "Thay thế điện lưới quốc gia"
+          ],
+          "answer": 1,
+          "exp": "Các mô hình tạo sinh học cấu trúc dữ liệu để sáng tạo nội dung mới."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Câu lệnh mô tả yêu cầu mà người dùng gửi cho AI gọi là gì?",
+          "options": [
+            "Prompt",
+            "Driver",
+            "Firewall",
+            "Pixel"
+          ],
+          "answer": 0,
+          "exp": "Prompt rõ ràng, cụ thể giúp AI trả lời chính xác và hữu ích hơn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Vì sao người dùng cần KIỂM CHỨNG thông tin do AI trả lời?",
+          "options": [
+            "Vì AI có thể sinh ra thông tin sai lệch nghe rất thuyết phục (ảo giác AI / hallucination)",
+            "Vì màn hình sẽ bị tối",
+            "Vì tốn giấy in",
+            "Vì AI không dùng được bàn phím"
+          ],
+          "answer": 0,
+          "exp": "Luôn đối chiếu dữ liệu quan trọng với nguồn tin cậy trước khi sử dụng."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Mạng nơ-ron nhân tạo (Neural Network) được lấy cảm hứng từ cấu trúc nào?",
+          "options": [
+            "Ống kính máy ảnh",
+            "Hình dạng bàn phím cơ",
+            "Mạng lưới tế bào thần kinh trong não bộ sinh học",
+            "Sơ đồ mạch nước sinh hoạt"
+          ],
+          "answer": 2,
+          "exp": "Các nút (neuron) kết nối theo nhiều tầng giúp học các mẫu phức tạp."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Học sâu (Deep Learning) khác học máy cơ bản chủ yếu ở điểm nào?",
+          "options": [
+            "Sử dụng mạng nơ-ron nhân tạo nhiều tầng sâu",
+            "Chỉ chạy bằng pin tiểu",
+            "Không cần bất kỳ dữ liệu nào",
+            "Chỉ dùng được với phép cộng"
+          ],
+          "answer": 0,
+          "exp": "Deep Learning đạt bước đột phá lớn trong nhận diện ảnh, âm thanh và ngôn ngữ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thị giác máy tính (Computer Vision) giúp hệ thống làm được việc gì?",
+          "options": [
+            "Soạn thảo hợp đồng giấy",
+            "Tăng dung lượng RAM",
+            "Nhận diện vật thể, khuôn mặt, biển báo giao thông từ hình ảnh/video",
+            "Tạo kết nối LAN"
+          ],
+          "answer": 2,
+          "exp": "Computer Vision ứng dụng mạnh trong xe tự lái, y tế và camera thông minh."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Khi AI được huấn luyện bằng dữ liệu thiếu công bằng hoặc thiên lệch, hiện tượng nào dễ xảy ra?",
+          "options": [
+            "Ảnh sắc nét hơn",
+            "Thiên vị thuật toán (AI Bias)",
+            "Pin đầy tự động",
+            "Tốc độ mạng nhanh hơn"
+          ],
+          "answer": 1,
+          "exp": "Chất lượng và sự đa dạng của dữ liệu huấn luyện quyết định tính công bằng của AI."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Nguyên tắc sử dụng AI có trách nhiệm trong học tập là gì?",
+          "options": [
+            "Dùng AI để gợi ý, giải thích và kiểm tra hiểu biết; không gian lận nộp bài của AI làm bài mình",
+            "Nhờ AI làm hết bài kiểm tra rồi chép nguyên",
+            "Dùng AI tạo tin giả về bạn bè",
+            "Đưa mật khẩu cá nhân vào chatbot công cộng"
+          ],
+          "answer": 0,
+          "exp": "AI nên là trợ lý hỗ trợ tư duy chứ không thay thế việc học thật."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kỹ thuật tạo video/hình ảnh giả mạo gương mặt và giọng nói người thật bằng AI gọi là gì?",
+          "options": [
+            "Backup",
+            "Defrag",
+            "Cloudflare",
+            "Deepfake"
+          ],
+          "answer": 3,
+          "exp": "Deepfake có thể bị lợi dụng để lừa đảo nên cần tỉnh táo xác minh nguồn tin."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Ví dụ nào là ứng dụng hệ thống gợi ý (Recommendation System) của AI?",
+          "options": [
+            "Công tắc đèn cơ",
+            "Đồng hồ cát chảy đều",
+            "Quạt máy quay 3 số",
+            "YouTube/TikTok đề xuất video phù hợp sở thích người xem"
+          ],
+          "answer": 3,
+          "exp": "Hệ thống phân tích lịch sử tương tác để dự đoán nội dung bạn quan tâm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Dữ liệu nào sau đây TUYỆT ĐỐI KHÔNG nên dán vào các công cụ AI trực tuyến công cộng?",
+          "options": [
+            "Ý tưởng viết truyện cổ tích",
+            "Mật khẩu, số CCCD, thông tin bí mật cá nhân",
+            "Câu hỏi ôn tập toán học",
+            "Định nghĩa vật lý cơ bản"
+          ],
+          "answer": 1,
+          "exp": "Bảo vệ quyền riêng tư khi tương tác với dịch vụ đám mây."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chatbot AI sử dụng loại mô hình ngôn ngữ lớn nào hiện nay?",
+          "options": [
+            "BIOS",
+            "LLM (Large Language Model)",
+            "HDD",
+            "HDMI"
+          ],
+          "answer": 1,
+          "exp": "LLM được huấn luyện trên lượng văn bản khổng lồ để hiểu và sinh ngôn ngữ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong xe tự lái, AI kết hợp cảm biến (camera, radar, LiDAR) để làm gì?",
+          "options": [
+            "Tự bơm lốp xe",
+            "Phát hiện chướng ngại vật, làn đường và đưa ra quyết định di chuyển an toàn",
+            "Tắt đèn đường",
+            "Chơi nhạc cổ điển"
+          ],
+          "answer": 1,
+          "exp": "Nhận thức môi trường thời gian thực là điều kiện sống còn của xe tự lái."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong y tế hiện đại, AI hỗ trợ bác sĩ hiệu quả nhất ở công việc nào?",
+          "options": [
+            "Xóa bệnh án",
+            "Tự kê đơn không cần kiểm tra",
+            "Thay thế hoàn toàn sự đồng cảm của bác sĩ",
+            "Phân tích ảnh chụp X-quang/MRI để gợi ý phát hiện sớm bất thường"
+          ],
+          "answer": 3,
+          "exp": "AI là công cụ hỗ trợ chẩn đoán chính xác và nhanh hơn cho chuyên gia."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Quy trình nào mô tả đúng cách học của một mô hình Học máy có giám sát (Supervised Learning)?",
+          "options": [
+            "Chạy ngẫu nhiên không cần dữ liệu",
+            "Học từ dữ liệu đã được gán nhãn sẵn để dự đoán nhãn cho dữ liệu mới",
+            "Xóa toàn bộ nhãn trước khi học",
+            "Chỉ dùng 1 tấm ảnh duy nhất"
+          ],
+          "answer": 1,
+          "exp": "Ví dụ: huấn luyện với hàng nghìn ảnh có nhãn 'mèo' / 'chó' để phân biệt ảnh mới."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Đỉnh Công Nghệ Vinh Danh",
+      "questions": [
+        {
+          "level": "CHUNG",
+          "q": "Công dân số (Digital Citizen) có trách nhiệm cần kết hợp yếu tố nào?",
+          "options": [
+            "Chỉ cần biết chơi game nhanh",
+            "Không cần quan tâm đến quyền riêng tư",
+            "Chỉ cần có điện thoại đắt tiền",
+            "Kỹ năng sử dụng công nghệ an toàn, hiệu quả và đạo đức ứng xử văn minh trên mạng"
+          ],
+          "answer": 3,
+          "exp": "Năng lực số bao gồm cả kỹ thuật lẫn đạo đức và an toàn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chuyển đổi số (Digital Transformation) mang lại lợi ích nào cho nhà trường?",
+          "options": [
+            "Làm tăng lượng giấy in gấp đôi",
+            "Ngăn học sinh dùng Internet",
+            "Loại bỏ hoàn toàn vai trò của giáo viên",
+            "Giảng dạy trực quan, quản lý học tập hiệu quả và mở rộng nguồn học liệu mở"
+          ],
+          "answer": 3,
+          "exp": "Công nghệ giúp cá nhân hóa việc học và nâng cao chất lượng giáo dục."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Internet vạn vật (IoT - Internet of Things) là gì?",
+          "options": [
+            "Mạng lưới thiết bị vật lý gắn cảm biến kết nối Internet để trao đổi dữ liệu",
+            "Một loại cáp HDMI",
+            "Một trang mạng xã hội",
+            "Một ngôn ngữ lập trình"
+          ],
+          "answer": 0,
+          "exp": "Nhà thông minh, đồng hồ thông minh, cảm biến nông nghiệp đều thuộc IoT."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thực tế ảo (VR - Virtual Reality) khác Thực tế tăng cường (AR - Augmented Reality) ở điểm nào?",
+          "options": [
+            "Hai công nghệ hoàn toàn giống nhau",
+            "VR chỉ có âm thanh",
+            "AR không dùng màn hình",
+            "VR đưa người dùng vào không gian ảo hoàn toàn, còn AR chồng thông tin ảo lên thế giới thật"
+          ],
+          "answer": 3,
+          "exp": "AR hiển thị vật thể 3D ngay qua camera môi trường thật xung quanh bạn."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Robot hiện đại kết hợp giữa ba lĩnh vực cốt lõi nào?",
+          "options": [
+            "Chỉ có âm thanh",
+            "Cơ khí, Điện tử – Điều khiển và Tin học/AI",
+            "Chỉ có gỗ và sơn",
+            "Chỉ có giấy và mực"
+          ],
+          "answer": 1,
+          "exp": "Robot cần phần cứng cơ điện kết hợp phần mềm thông minh để cảm nhận và hành động."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Kỹ năng nào quan trọng nhất giúp bạn thích nghi với công nghệ thay đổi nhanh trong tương lai?",
+          "options": [
+            "Ngại thử công cụ mới",
+            "Phụ thuộc hoàn toàn vào người khác",
+            "Học tập suốt đời, tư duy phản biện và khả năng tự giải quyết vấn đề",
+            "Chỉ học thuộc lòng một phiên bản phần mềm duy nhất"
+          ],
+          "answer": 2,
+          "exp": "Công nghệ thay đổi liên tục nên tư duy học hỏi là lợi thế bền vững."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Công nghệ in 3D hoạt động theo nguyên lý nào?",
+          "options": [
+            "Cắt giấy bằng kéo tay",
+            "Đắp từng lớp vật liệu mỏng chồng lên nhau theo mô hình kỹ thuật số",
+            "Rửa ảnh phim truyền thống",
+            "Đục đá thủ công"
+          ],
+          "answer": 1,
+          "exp": "In 3D tạo mẫu nhanh trong y học, giáo dục và kỹ thuật."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Nguồn học liệu mở (Open Educational Resources) giúp ích gì cho học sinh?",
+          "options": [
+            "Tiếp cận kiến thức chất lượng miễn phí để tự học và nghiên cứu",
+            "Bắt buộc đóng phí cao mới xem được",
+            "Chỉ dùng được trên máy chủ trường",
+            "Không có bài tập thực hành"
+          ],
+          "answer": 0,
+          "exp": "Các nền tảng học liệu mở thúc đẩy bình đẳng và tự học."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Chuỗi khối (Blockchain) nổi bật nhờ đặc tính kỹ thuật nào?",
+          "options": [
+            "Tăng tốc độ quạt CPU",
+            "Sổ cái phân tán minh bạch, rất khó sửa đổi ngược dữ liệu đã ghi",
+            "Làm màn hình sáng hơn",
+            "Chỉ dùng để vẽ ảnh"
+          ],
+          "answer": 1,
+          "exp": "Blockchain được ứng dụng trong truy xuất nguồn gốc, xác thực và tài chính số."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bản quyền giấy phép Creative Commons (CC) dùng để làm gì?",
+          "options": [
+            "Cấm toàn bộ Internet",
+            "Xóa tệp tự động",
+            "Thay thế mật khẩu máy tính",
+            "Cho phép tác giả quy định rõ quyền chia sẻ và sử dụng lại tác phẩm hợp pháp"
+          ],
+          "answer": 3,
+          "exp": "Creative Commons giúp cộng đồng chia sẻ tài nguyên minh bạch và tôn trọng tác giả."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Để làm việc nhóm hiệu quả trên một dự án số, công cụ nào hữu ích nhất?",
+          "options": [
+            "Chỉ ghi ra giấy nháp riêng lẻ",
+            "Giấu kín tiến độ cho đến ngày nộp",
+            "Tài liệu cộng tác đám mây (Google Docs/Slides) và phân công rõ nhiệm vụ",
+            "Mỗi người làm một kiểu không trao đổi"
+          ],
+          "answer": 2,
+          "exp": "Làm việc đồng bộ thời gian thực giúp tiết kiệm thời gian và hạn chế nhầm lẫn phiên bản."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Thành phố thông minh (Smart City) ứng dụng công nghệ nhằm mục tiêu cuối cùng là gì?",
+          "options": [
+            "Làm phức tạp thủ tục hành chính",
+            "Chỉ để lắp thật nhiều đèn nhấp nháy",
+            "Nâng cao chất lượng sống, tiết kiệm năng lượng và quản lý giao thông, môi trường hiệu quả",
+            "Thay thế hết cây xanh bằng bê tông"
+          ],
+          "answer": 2,
+          "exp": "Smart City đặt con người và sự bền vững làm trung tâm."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong kỷ nguyên số, 'Tin học xanh' (Green Computing) hướng đến điều gì?",
+          "options": [
+            "Sử dụng năng lượng hiệu quả, kéo dài tuổi thọ thiết bị và tái chế rác thải điện tử đúng cách",
+            "Vứt pin hỏng vào thùng rác thường",
+            "Sơn màu xanh cho vỏ máy tính",
+            "Bật máy tính 24/7 suốt năm"
+          ],
+          "answer": 0,
+          "exp": "Giảm tác động môi trường từ việc sản xuất và vận hành công nghệ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Vì sao cần nghỉ giải lao mắt theo quy tắc 20-20-20 khi học với máy tính?",
+          "options": [
+            "Để màn hình không bị bụi",
+            "Để sạc đầy pin chuột",
+            "Để tăng tốc độ CPU",
+            "Mỗi 20 phút nhìn xa 20 feet (~6m) trong 20 giây để giảm mỏi mắt"
+          ],
+          "answer": 3,
+          "exp": "Bảo vệ thị lực và tư thế ngồi đúng rất quan trọng khi sử dụng thiết bị số."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Tư thế ngồi đúng khi sử dụng máy tính trong thời gian dài là?",
+          "options": [
+            "Gác chân lên bàn phím",
+            "Nằm sấp khi gõ phím",
+            "Lưng thẳng, màn hình ngang tầm mắt hoặc thấp hơn nhẹ, khoảng cách mắt hợp lý",
+            "Cúi sát mặt vào màn hình"
+          ],
+          "answer": 2,
+          "exp": "Tư thế công thái học giúp phòng ngừa đau cổ, vai gáy và cận thị."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Bằng sáng chế (Patent) bảo hộ đối tượng nào?",
+          "options": [
+            "Bảng cửu chương",
+            "Một bức ảnh chụp cảnh ngẫu nhiên",
+            "Thời tiết hằng ngày",
+            "Các giải pháp kỹ thuật, sáng chế mới mang tính sáng tạo"
+          ],
+          "answer": 3,
+          "exp": "Bằng sáng chế khuyến khích đổi mới sáng tạo trong khoa học và công nghệ."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Công nghệ 5G mang lại cải tiến nổi bật nào so với 4G?",
+          "options": [
+            "Không cần dùng điện cho điện thoại",
+            "Chỉ dùng để nghe radio AM",
+            "Làm màn hình tự to lên",
+            "Tốc độ truyền tải nhanh hơn, độ trễ rất thấp và kết nối nhiều thiết bị hơn"
+          ],
+          "answer": 3,
+          "exp": "5G thúc đẩy mạnh mẽ IoT, y tế từ xa và xe tự lái."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Hệ thống thanh toán không tiền mặt (QR Code) giúp ích gì trong đời sống?",
+          "options": [
+            "Giao dịch nhanh chóng, tiện lợi và dễ lưu lịch sử chi tiêu",
+            "Làm mất tiền tự động",
+            "Không cần kiểm tra số tiền trước khi bấm xác nhận",
+            "Chỉ dùng được ở nước ngoài"
+          ],
+          "answer": 0,
+          "exp": "Luôn kiểm tra kỹ tên người nhận và số tiền trước khi xác nhận chuyển khoản."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Trong sản xuất hiện đại, 'Song sinh số' (Digital Twin) là gì?",
+          "options": [
+            "Hai tài khoản mạng xã hội",
+            "Chế độ nhân đôi màn hình",
+            "Bản sao mô phỏng kỹ thuật số thời gian thực của một hệ thống hoặc thiết bị vật lý",
+            "Hai chiếc chuột giống nhau"
+          ],
+          "answer": 2,
+          "exp": "Digital Twin giúp thử nghiệm, tối ưu và bảo trì trước khi thay đổi ngoài thực tế."
+        },
+        {
+          "level": "CHUNG",
+          "q": "Yếu tố nào biến kiến thức công nghệ thành giá trị tích cực nhất cho cộng đồng?",
+          "options": [
+            "Sử dụng công nghệ để trục lợi trái phép",
+            "Lạm dụng thiết bị số suốt ngày đêm",
+            "Giữ riêng kiến thức không chia sẻ",
+            "Sáng tạo giải pháp hữu ích đi kèm tinh thần nhân văn và trách nhiệm xã hội"
+          ],
+          "answer": 3,
+          "exp": "Đỉnh cao của công nghệ luôn là phục vụ con người và cuộc sống tốt đẹp hơn."
+        }
+      ]
+    }
+  ]
+}
