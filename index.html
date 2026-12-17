@@ -103,10 +103,10 @@
     /* HUD */
     #hud {
       position: fixed;
-      top: 12px;
+      top: 10px;
       left: 12px;
       right: 12px;
-      z-index: 20;
+      z-index: 55;
       display: none;
       flex-direction: column;
       gap: 8px;
@@ -120,6 +120,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      pointer-events: auto;
     }
 
     .hud-group {
@@ -405,7 +406,7 @@
       --stage-accent: #38bdf8;
       align-items: flex-start;
       justify-content: center;
-      padding: clamp(68px, 10vh, 92px) 14px 12px;
+      padding: clamp(82px, 11.5vh, 106px) 14px 12px;
       background: linear-gradient(180deg, rgba(2, 6, 23, 0.24) 0%, rgba(2, 6, 23, 0.04) 58%, rgba(2, 6, 23, 0.0) 100%);
       backdrop-filter: none;
       perspective: 1100px;
@@ -1547,6 +1548,7 @@
         <span class="combo-badge" id="hud-combo">🔥 Combo x2</span>
         <div class="hud-pill"><span class="coin-icon">₫</span><span id="hud-coins">0</span></div>
         <button class="hud-btn" id="btn-map-hud" title="Bản đồ các ngôi làng & nhiệm vụ" aria-label="Bản đồ các ngôi làng">🗺️</button>
+        <button class="hud-btn" id="btn-lb-hud" title="Bảng xếp hạng người chơi" aria-label="Bảng xếp hạng">🏆</button>
         <button class="btn-help-3d" id="btn-help-hud" title="Hướng dẫn cách chơi" aria-label="Hướng dẫn cách chơi">?</button>
         <button class="hud-btn" id="btn-mute" title="Bật/tắt âm thanh (M)" aria-label="Bật/tắt âm thanh">🔊</button>
         <button class="hud-btn" id="btn-pause" title="Tạm dừng / Tiếp tục (Esc / P)" aria-label="Tạm dừng">⏸</button>
@@ -1612,7 +1614,6 @@
           <span class="badge badge-thcs" id="quiz-level-badge" style="display:none;"></span>
         </div>
         <div class="quiz-tools">
-          <button type="button" class="hint-btn" id="btn-read-q" title="Nghe già làng đọc lại câu hỏi" style="border-color:rgba(56,189,248,0.65); background:rgba(56,189,248,0.18); color:#bae6fd;">🔊 Đọc lại</button>
           <button type="button" class="hint-btn" id="btn-skip-q" title="Bỏ qua câu hỏi, không nhận xu (Phím Space)" style="border-color:rgba(148,163,184,0.6); background:rgba(148,163,184,0.18); color:#e2e8f0;">⏭ Bỏ qua (Space)</button>
           <button type="button" class="hint-btn" id="btn-hint" title="Loại bỏ 2 đáp án sai (Phím H)">💡 50/50 (<span id="hint-cost">Miễn phí</span>)</button>
           <div class="timer-pill" id="quiz-timer">⏱ 25s</div>
@@ -2743,13 +2744,7 @@
       playVoiceClipOrTTS(clip, text, stageIdx, 0.85, false);
     }
 
-    function readCurrentQuestionAloud() {
-      const qObj = state.stageQuizQueue[state.stageQIdx];
-      if (!qObj) return;
-      const letters = ['A', 'B', 'C', 'D'];
-      const optText = (qObj.options || []).map((o, i) => `Đáp án ${letters[i]}: ${o}.`).join(' ');
-      speakElderTTS(`${qObj.q}. ${optText}`, state.stageIdx || 0);
-    }
+
 
     /* =========================================================================
        TRẠNG THÁI TRÒ CHƠI
@@ -4210,10 +4205,7 @@
       }, 1000);
 
       document.getElementById('question-overlay').classList.add('active');
-      // Già làng đọc câu hỏi và các đáp án bằng giọng riêng của từng ngôi làng
-      setTimeout(() => {
-        if (state.phase === 'question' && !state.isAnswered) readCurrentQuestionAloud();
-      }, 280);
+
     }
 
     function updateTimerUI() {
@@ -5778,8 +5770,26 @@
       // Leaderboard & Sync modal
       const openLb = () => { loadGitHubCfg(); loadGSheetCfg(); loadGSheetCfg(); renderLeaderboard(); if (getGSheetUrl()) pullFromGSheet(true); document.getElementById('lb-overlay').classList.add('active'); };
       document.getElementById('btn-open-lb-start').addEventListener('click', openLb);
+      const btnLbHud = document.getElementById('btn-lb-hud');
+      if (btnLbHud) {
+        btnLbHud.addEventListener('click', () => {
+          if (['running', 'gate_approach', 'question', 'running_summit'].includes(state.phase)) {
+            state.prevPhaseBeforeLb = state.phase;
+            state.phase = 'paused';
+            sfx.setPaused(true);
+          } else state.prevPhaseBeforeLb = null;
+          openLb();
+        });
+      }
       document.getElementById('btn-open-lb-vic').addEventListener('click', openLb);
-      document.getElementById('btn-lb-close').addEventListener('click', () => document.getElementById('lb-overlay').classList.remove('active'));
+      document.getElementById('btn-lb-close').addEventListener('click', () => {
+        document.getElementById('lb-overlay').classList.remove('active');
+        if (state.prevPhaseBeforeLb) {
+          state.phase = state.prevPhaseBeforeLb;
+          state.prevPhaseBeforeLb = null;
+          sfx.setPaused(false);
+        }
+      });
       document.getElementById('btn-export-json').addEventListener('click', exportDataJson);
       document.getElementById('input-import-json').addEventListener('change', e => {
         const f = e.target.files && e.target.files[0];
@@ -5826,7 +5836,6 @@
 
       document.getElementById('btn-start').addEventListener('click', startGame);
       document.getElementById('btn-hint').addEventListener('click', useHint);
-      document.getElementById('btn-read-q').addEventListener('click', () => { sfx.unlock(); readCurrentQuestionAloud(); });
             document.getElementById('btn-skip-q').addEventListener('click', skipQuestion);
       document.getElementById('btn-next-q').addEventListener('click', continueAfterQuestion);
 
