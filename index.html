@@ -1872,7 +1872,23 @@
         </div>
 
         <div class="sync-box">
-          <div class="sync-title">🔄 Đồng bộ hai chiều với GitHub</div>
+          <div class="sync-title">📊 Bảng xếp hạng tự động qua Google Sheets (khuyên dùng cho học sinh)</div>
+          <div style="margin-bottom:8px;">
+            <label class="field-label" for="gsheet-url">URL Web App Google Apps Script</label>
+            <input type="url" id="gsheet-url" class="admin-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn-secondary" id="btn-gsheet-save" style="font-size:0.82rem; padding:7px 12px;">💾 Lưu URL</button>
+            <button type="button" class="btn-secondary" id="btn-gsheet-pull" style="font-size:0.82rem; padding:7px 12px;">🔄 Đọc từ Sheets</button>
+            <button type="button" class="btn-primary" id="btn-gsheet-push" style="width:auto; margin-top:0; font-size:0.82rem; padding:7px 14px;">📤 Đồng bộ lên Sheets</button>
+          </div>
+          <div style="font-size:0.74rem; color:#94a3b8; margin-top:6px; line-height:1.45;">
+            Khi đã dán URL Web App (hoặc điền vào biến <code>DEFAULT_GSHEET_WEBAPP_URL</code> trong mã nguồn), <strong>mọi học sinh chơi xong đều tự động gửi tên &amp; điểm lên Google Sheets</strong> và xem chung bảng xếp hạng mà <strong>không cần GitHub PAT</strong>.
+          </div>
+          <div id="gsheet-status" class="sync-status"></div>
+        </div>
+        <div class="sync-box">
+                    <div class="sync-title">🔄 Đồng bộ hai chiều với GitHub</div>
           <div class="admin-grid-2" style="margin-bottom:8px;">
             <div>
               <label class="field-label" for="gh-repo">Kho GitHub (owner/repo)</label>
@@ -4400,6 +4416,16 @@
       };
       const pos = addLeaderboardEntry(entry);
       document.getElementById('vic-rank-pos').textContent = `🏅 Xếp hạng hiện tại: Hạng #${pos} / ${leaderboardData.players.length} người chơi`;
+      if (getGSheetUrl() && !String(state.playerName || '').includes('Admin (Kiểm tra)')) {
+        submitEntryToGSheet(entry, true).then(ok => {
+          if (ok) {
+            pullFromGSheet(true).then(() => {
+              const rp = document.getElementById('vic-rank-pos');
+              if (rp) rp.textContent = `🏅 Đã lưu lên bảng xếp hạng trực tuyến! Tổng: ${leaderboardData.players.length} người chơi`;
+            });
+          }
+        });
+      }
 
       document.getElementById('progress-fill').style.width = '100%';
       document.getElementById('victory-overlay').classList.add('active');
@@ -4865,6 +4891,108 @@
        ========================================================================= */
     const STORAGE_KEY_LB = 'dldcn_3d_leaderboard_v1';
     const STORAGE_KEY_GH = 'dldcn_3d_github_cfg_v1';
+    const STORAGE_KEY_GSHEET = 'dldcn_3d_gsheet_url_v1';
+    // Dán URL Web App Apps Script của bạn vào giữa cặp dấu nháy bên dưới (nếu muốn mọi học sinh dùng ngay mà không cần mở Admin):
+    const DEFAULT_GSHEET_WEBAPP_URL = '';
+
+    function getGSheetUrl() {
+      try {
+        const saved = (localStorage.getItem(STORAGE_KEY_GSHEET) || '').trim();
+        if (saved) return saved;
+      } catch (e) {}
+      return (DEFAULT_GSHEET_WEBAPP_URL || '').trim();
+    }
+
+    function saveGSheetCfg() {
+      const inp = document.getElementById('gsheet-url');
+      const val = (inp ? inp.value : '').trim();
+      try {
+        if (val) localStorage.setItem(STORAGE_KEY_GSHEET, val);
+        else localStorage.removeItem(STORAGE_KEY_GSHEET);
+      } catch (e) {}
+      const stEl = document.getElementById('gsheet-status');
+      if (stEl) stEl.textContent = val ? '✅ Đã lưu URL Google Sheets Web App!' : 'Đã xóa URL Google Sheets.';
+      return val;
+    }
+
+    function loadGSheetCfg() {
+      const inp = document.getElementById('gsheet-url');
+      if (inp) inp.value = getGSheetUrl();
+    }
+
+    async function submitEntryToGSheet(entry, silent = false) {
+      const url = getGSheetUrl();
+      if (!url || !url.startsWith('https://script.google.com/')) return false;
+      const stEl = document.getElementById('gsheet-status');
+      try {
+        // Use text/plain to avoid CORS preflight OPTIONS on Google Apps Script Web App
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'add', entry })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!silent && stEl) stEl.textContent = '✅ Đã gửi điểm lên Google Sheets!';
+        return true;
+      } catch (err) {
+        if (!silent && stEl) stEl.textContent = '❌ Không gửi được lên Google Sheets: ' + (err.message || err);
+        return false;
+      }
+    }
+
+    async function pullFromGSheet(silent = false) {
+      const url = getGSheetUrl();
+      const stEl = document.getElementById('gsheet-status');
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        if (!silent && stEl) stEl.textContent = '⚠️ Vui lòng nhập URL Web App Google Apps Script hợp lệ.';
+        return false;
+      }
+      if (!silent && stEl) stEl.textContent = 'Đang đọc bảng xếp hạng từ Google Sheets...';
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=list&t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json && Array.isArray(json.players)) {
+          mergePlayers(json.players);
+          renderLeaderboard();
+          if (!silent && stEl) stEl.textContent = `✅ Đã đọc ${json.players.length} lượt chơi từ Google Sheets (Tổng: ${leaderboardData.players.length}).`;
+          if (!silent) showToast('Đã đồng bộ bảng xếp hạng từ Google Sheets!');
+          return true;
+        }
+        throw new Error('Dữ liệu trả về không đúng định dạng { players: [...] }.');
+      } catch (err) {
+        if (!silent && stEl) stEl.textContent = '❌ Không đọc được từ Google Sheets: ' + (err.message || err);
+        return false;
+      }
+    }
+
+    async function pushAllToGSheet() {
+      const url = saveGSheetCfg();
+      const stEl = document.getElementById('gsheet-status');
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        if (stEl) stEl.textContent = '⚠️ Vui lòng nhập URL Web App Google Apps Script hợp lệ.';
+        return;
+      }
+      const list = Array.isArray(leaderboardData.players) ? leaderboardData.players : [];
+      if (!list.length) {
+        if (stEl) stEl.textContent = 'Chưa có dữ liệu người chơi cục bộ để đẩy.';
+        return;
+      }
+      if (stEl) stEl.textContent = `Đang đẩy ${list.length} bản ghi lên Google Sheets...`;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'bulk', players: list })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (stEl) stEl.textContent = `✅ Đã đồng bộ ${list.length} bản ghi lên Google Sheets!`;
+        showToast('Đã đồng bộ bảng xếp hạng lên Google Sheets!');
+      } catch (err) {
+        if (stEl) stEl.textContent = '❌ Lỗi đẩy lên Google Sheets: ' + (err.message || err);
+      }
+    }
     let leaderboardData = {
       game: 'Đường Lên Đỉnh Công Nghệ 3D',
       version: '1.0',
@@ -5648,7 +5776,7 @@
       });
 
       // Leaderboard & Sync modal
-      const openLb = () => { loadGitHubCfg(); renderLeaderboard(); document.getElementById('lb-overlay').classList.add('active'); };
+      const openLb = () => { loadGitHubCfg(); loadGSheetCfg(); loadGSheetCfg(); renderLeaderboard(); if (getGSheetUrl()) pullFromGSheet(true); document.getElementById('lb-overlay').classList.add('active'); };
       document.getElementById('btn-open-lb-start').addEventListener('click', openLb);
       document.getElementById('btn-open-lb-vic').addEventListener('click', openLb);
       document.getElementById('btn-lb-close').addEventListener('click', () => document.getElementById('lb-overlay').classList.remove('active'));
@@ -5689,6 +5817,12 @@
       });
       document.getElementById('btn-gh-pull').addEventListener('click', pullFromGitHub);
       document.getElementById('btn-gh-push').addEventListener('click', pushToGitHub);
+      document.getElementById('btn-gsheet-save').addEventListener('click', () => {
+        saveGSheetCfg();
+        showToast('Đã lưu cấu hình Google Sheets!');
+      });
+      document.getElementById('btn-gsheet-pull').addEventListener('click', () => pullFromGSheet(false));
+      document.getElementById('btn-gsheet-push').addEventListener('click', pushAllToGSheet);
 
       document.getElementById('btn-start').addEventListener('click', startGame);
       document.getElementById('btn-hint').addEventListener('click', useHint);
