@@ -1529,6 +1529,164 @@
       line-height: 1.55;
     }
     .map-mission-list li { margin-bottom: 4px; }
+
+    /* === CHỌN GIỚI TÍNH & GƯƠNG MẶT NAM / NỮ === */
+    .gender-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .gender-tab {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .gender-tab.active[data-gender="male"] {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #7dd3fc;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+    .gender-tab.active[data-gender="female"] {
+      background: linear-gradient(135deg, #db2777, #ec4899);
+      color: #fff;
+      border-color: #fbcfe8;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.35);
+    }
+    .face-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .face-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    }
+    .face-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 3px;
+      border-radius: 12px;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .face-card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .face-card.selected {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45), 0 4px 12px rgba(250, 204, 21, 0.25);
+      background: rgba(30, 41, 59, 0.95);
+    }
+    .face-card svg {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #fef9c3, #e0f2fe);
+      display: block;
+    }
+    .face-card-name {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .face-card-price {
+      font-size: 0.64rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+    .face-card-price.owned { color: #6ee7b7; }
+    .overlay .panel, .overlay .glass-card, .overlay .admin-panel, .overlay .map-card {
+      position: relative;
+    }
+    .modal-close-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(239, 68, 68, 0.85);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 25;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .modal-close-x:hover {
+      background: #dc2626;
+      transform: scale(1.08);
+    }
+    .avatar-upload-bar {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 8px; padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+    }
+    .avatar-preview-3x3 {
+      width: 56px; height: 56px; flex: 0 0 56px;
+      border-radius: 10px; overflow: hidden;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; color: #94a3b8;
+    }
+    .avatar-preview-3x3 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-upload-meta { flex: 1; min-width: 0; font-size: 0.74rem; color: #cbd5e1; line-height: 1.35; }
+    .avatar-upload-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .btn-upload-avatar {
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.65);
+      background: rgba(14, 165, 233, 0.2); color: #bae6fd; font-weight: 700; font-size: 0.75rem;
+    }
+    .btn-upload-avatar:hover { background: rgba(14, 165, 233, 0.34); }
+    .btn-remove-avatar {
+      cursor: pointer; padding: 5px 8px; border-radius: 8px;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(239, 68, 68, 0.16); color: #fecaca; font-weight: 700; font-size: 0.73rem;
+      display: none;
+    }
+    .hud-avatar-mini {
+      width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid #fde047; vertical-align: middle; margin-right: 5px;
+    }
+    .lb-avatar-mini {
+      width: 26px; height: 26px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(253, 224, 71, 0.6); vertical-align: middle; margin-right: 6px;
+    }
+    #hud-player {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(37, 99, 235, 0.85));
+      border-color: rgba(186, 230, 253, 0.7);
+      color: #fff;
+      font-weight: 900;
+      max-width: 170px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body>
@@ -1540,12 +1698,14 @@
   <div id="hud">
     <div class="hud-top">
       <div class="hud-group">
+        <div class="hud-pill" id="hud-player" title="Tên người chơi">👤 Thí sinh</div>
         <div class="hud-pill" id="hud-stage">Chặng 1/10 · Làng Phần Cứng</div>
         <div class="hud-pill" id="hud-stage-timer" title="Thời gian còn lại của chặng" style="color:#7dd3fc; font-variant-numeric:tabular-nums;">⏳ 03:00</div>
         <div class="hud-pill" id="hud-lives" title="Năng lượng">❤️❤️❤️❤️</div>
       </div>
       <div class="hud-group">
         <span class="combo-badge" id="hud-combo">🔥 Combo x2</span>
+        <div class="hud-pill" id="hud-shield" title="Số lần tránh va chạm còn lại của trang bị" style="display:none; color:#6ee7b7; border-color:rgba(16,185,129,0.55);">🛡️ 0</div>
         <div class="hud-pill"><span class="coin-icon">₫</span><span id="hud-coins">0</span></div>
         <button class="hud-btn" id="btn-save-hud" title="Lưu chặng đang chơi để lần sau chơi tiếp" aria-label="Lưu tiến độ" style="background:rgba(16,185,129,0.85); border-color:rgba(110,231,183,0.75); color:#fff;">💾</button>
         <button class="hud-btn" id="btn-custom-hud" title="Chọn trang phục & trang bị" aria-label="Chọn trang phục">🎒</button>
@@ -1593,6 +1753,26 @@
         <input type="password" id="player-pin-input" class="text-input" maxlength="24" placeholder="Nhập mật khẩu bất kỳ để lưu riêng dữ liệu..." autocomplete="new-password" />
       </div>
       <div id="save-status-hint" style="font-size:0.78rem; color:#6ee7b7; font-weight:700; min-height:1.1em; margin: -4px 0 8px;"></div>
+
+      <div class="field-group" style="margin-bottom: 10px; text-align:left;">
+        <span class="field-label">Chọn gương mặt nhân vật (Nam / Nữ)</span>
+        <div class="gender-tabs" id="start-gender-tabs">
+          <button type="button" class="gender-tab active" data-gender="male">👦 Nam (5 mẫu)</button>
+          <button type="button" class="gender-tab" data-gender="female">👧 Nữ (5 mẫu)</button>
+        </div>
+        <div class="face-grid" id="start-face-grid"></div>
+        <div class="avatar-upload-bar">
+          <div class="avatar-preview-3x3" id="start-avatar-preview">📷</div>
+          <div class="avatar-upload-meta">
+            <strong>Tải ảnh avatar từ máy</strong> (tối đa <strong>1MB</strong>, tự cắt vuông <strong>3×3 cm</strong>)
+            <div class="avatar-upload-actions">
+              <label class="btn-upload-avatar" for="start-avatar-file">📤 Chọn ảnh</label>
+              <input type="file" id="start-avatar-file" accept="image/*" style="display:none;" />
+              <button type="button" class="btn-remove-avatar" id="start-avatar-clear">✕ Gỡ ảnh</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div id="journey-summary" style="font-size:0.84rem; color:#93c5fd; font-weight:700; margin-bottom:12px;">
         Hành trình gồm 10 chặng đường · 30 câu hỏi chinh phục
@@ -2007,6 +2187,26 @@
       </div>
 
       <div class="field-group" style="margin-bottom:10px;">
+        <span class="field-label">Giới tính &amp; Gương mặt (1–5 xu)</span>
+        <div class="gender-tabs" id="custom-gender-tabs">
+          <button type="button" class="gender-tab active" data-gender="male">👦 Nam (5 mẫu)</button>
+          <button type="button" class="gender-tab" data-gender="female">👧 Nữ (5 mẫu)</button>
+        </div>
+        <div class="face-grid" id="custom-face-grid"></div>
+        <div class="avatar-upload-bar">
+          <div class="avatar-preview-3x3" id="custom-avatar-preview">📷</div>
+          <div class="avatar-upload-meta">
+            <strong>Tải ảnh avatar từ máy</strong> (tối đa <strong>1MB</strong>, tự cắt vuông <strong>3×3 cm</strong>)
+            <div class="avatar-upload-actions">
+              <label class="btn-upload-avatar" for="custom-avatar-file">📤 Chọn ảnh</label>
+              <input type="file" id="custom-avatar-file" accept="image/*" style="display:none;" />
+              <button type="button" class="btn-remove-avatar" id="custom-avatar-clear">✕ Gỡ ảnh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:10px;">
         <span class="field-label">Màu áo đồng phục</span>
         <div class="swatch-row" id="swatch-shirt"></div>
       </div>
@@ -2025,9 +2225,9 @@
         <span class="field-label">Trang bị cầm tay hỗ trợ</span>
         <div class="equip-grid" id="equip-grid">
           <button type="button" class="equip-btn" data-equip="none">✋ Không cầm</button>
-          <button type="button" class="equip-btn" data-equip="pen">✏️ Bút viết</button>
-          <button type="button" class="equip-btn" data-equip="ruler">📏 Thước kẻ</button>
-          <button type="button" class="equip-btn" data-equip="briefcase">💼 Cặp sách tay</button>
+          <button type="button" class="equip-btn" data-equip="pen">✏️ Bút viết (2 xu · đỡ 3)</button>
+          <button type="button" class="equip-btn" data-equip="ruler">📏 Thước kẻ (3 xu · đỡ 4)</button>
+          <button type="button" class="equip-btn" data-equip="briefcase">💼 Cặp sách (5 xu · đỡ 8)</button>
         </div>
       </div>
     </div>
@@ -2072,6 +2272,22 @@
 
       <div style="text-align:center; font-size:0.88rem; font-weight:800; color:#fde047; margin:12px 0 10px; letter-spacing:0.02em;">Tác giả: Nguyễn Thế Phương</div>
       <button type="button" class="btn-primary" id="btn-help-close" style="margin-top:0;">Đã hiểu, chơi ngay! 🚀</button>
+    </div>
+  </div>
+
+  <!-- 60-minute Healthy Play-Time Reminder Overlay -->
+  <div id="rest-warn-overlay" class="overlay" style="z-index: 80;">
+    <div class="panel" style="max-width: 520px; text-align:center; border: 2px solid rgba(251,191,36,0.75);">
+      <div style="font-size:2.8rem; margin-bottom:6px;">⏰💛</div>
+      <h2 class="panel-title" style="font-size:1.45rem; color:#fde047; margin-bottom:10px;">Đã đến giờ nghỉ ngơi rồi bạn ơi!</h2>
+      <p id="rest-warn-msg" style="font-size:1.02rem; line-height:1.6; color:#f8fafc; margin:0 0 18px;">
+        Bạn ơi! Game để giải trí và học tập nhưng sử dụng game nhiều sẽ tốn tiền điện, hại cho mắt và mất thời gian học tập các môn khác. Hãy rời máy tính và hẹn gặp lại sau bạn nhé!
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn-primary" id="btn-rest-save-exit" style="margin-top:0;">💾 Lưu tiến trình &amp; Nghỉ ngơi</button>
+        <button type="button" class="btn-secondary" id="btn-rest-replay-voice" style="padding:8px 14px; font-size:0.86rem;">🔊 Nghe lại lời nhắc</button>
+        <button type="button" class="btn-secondary" id="btn-rest-dismiss" style="padding:8px 14px; font-size:0.84rem; color:#cbd5e1;">Để sau 15 phút nữa (hoặc nhấn phím Space)</button>
+      </div>
     </div>
   </div>
 
@@ -3083,7 +3299,14 @@
       const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 0.7), capMat); capTop.position.set(0, 0.34, 0);
       const visor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.34), capMat); visor.position.set(0, 0.28, -0.44);
 
-      head.add(skull, hair, hairBack, capTop, visor);
+      const faceCanvas = document.createElement('canvas');
+      faceCanvas.width = 256; faceCanvas.height = 256;
+      const faceTex = new THREE.CanvasTexture(faceCanvas);
+      const faceMat = new THREE.MeshBasicMaterial({ map: faceTex, transparent: true });
+      const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.58), faceMat);
+      facePlane.position.set(0, -0.02, -0.326);
+      facePlane.rotation.y = Math.PI;
+      head.add(skull, facePlane, hair, hairBack, capTop, visor);
 
       // Hand-held accessories attached to rightArm
       const propPen = new THREE.Group();
@@ -4035,6 +4258,14 @@
     function updateHUD() {
       const st = state.stages[state.stageIdx] || state.stages[0];
       if (st) {
+        const plEl = document.getElementById('hud-player');
+        if (plEl) {
+          const safeName = (typeof escapeHtml === 'function') ? escapeHtml(state.playerName || 'Thí sinh') : (state.playerName || 'Thí sinh');
+          const pic = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '';
+          plEl.innerHTML = pic
+            ? `<img class="hud-avatar-mini" src="${pic}" alt="avatar" />${safeName}`
+            : `👤 ${safeName}`;
+        }
         document.getElementById('hud-stage').textContent = `${st.icon} Chặng ${st.id}/${state.stages.length} · ${st.name}`;
       }
       const timerEl = document.getElementById('hud-stage-timer');
@@ -4068,6 +4299,7 @@
 
       const hintEl = document.getElementById('steer-hint');
       if (hintEl) hintEl.style.display = state.phase === 'running' ? 'inline-block' : 'none';
+      if (typeof updateShieldHUD === 'function') updateShieldHUD();
     }
 
     /* =========================================================================
@@ -4172,25 +4404,29 @@
         return false;
       }
       const key = getPlayerProfileHash(name, pin);
-      const all = readAllSaves();
-      all[key] = {
+      const saveObj = {
+        profileKey: key,
         name,
         pinHash: getPlayerPinHash(name, pin),
         stageIdx: state.stageIdx || 0,
-        stageTimeLeft: Math.max(0, Number(state.stageTimeLeft) || STAGE_DURATION_SEC),
+        stageTimeLeft: Math.max(15, Number(state.stageTimeLeft) || STAGE_DURATION_SEC),
         coins: state.coins || 0,
         lives: Math.max(1, state.lives || state.maxLives),
         combo: state.combo || 0,
+        equipShield: Math.max(0, Number(state.equipShield) || 0),
         correctCount: state.correctCount || 0,
         answeredCount: state.answeredCount || 0,
         elapsedSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
         avatar: (typeof avatarCfg === 'object' && avatarCfg) ? { ...avatarCfg } : null,
+        your_pic: (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '',
         savedAt: new Date().toISOString()
       };
+      const all = readAllSaves();
+      all[key] = saveObj;
       if (writeAllSaves(all)) {
         const stNum = (state.stageIdx || 0) + 1;
+        const stName = (STAGES_DATA[state.stageIdx] && STAGES_DATA[state.stageIdx].name) || ('Làng ' + stNum);
         showFloatText(`💾 Đã lưu Chặng ${stNum}!`, 'combo');
-        showToast(`Đã lưu tiến độ của ${name}: Chặng ${stNum} (${state.coins} xu)!`);
         if (getGSheetUrl() && !String(name).includes('Admin (Kiểm tra)')) {
           const saveSnap = {
             name,
@@ -4198,12 +4434,20 @@
             correct: state.correctCount,
             totalQuestions: state.answeredCount,
             accuracy: state.answeredCount ? Math.round((state.correctCount / state.answeredCount) * 100) : 0,
-            durationSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
-            rankTitle: `Đã lưu Chặng ${stNum}`,
-            playedAt: new Date().toISOString()
+            durationSec: saveObj.elapsedSec,
+            rankTitle: `Đã lưu Chặng ${stNum} (${stName})`,
+            stageIdx: saveObj.stageIdx,
+            profileKey: key,
+            your_pic: (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '',
+            playedAt: saveObj.savedAt
           };
           addLeaderboardEntry(saveSnap);
-          submitEntryToGSheet(saveSnap, true);
+          submitSaveToGSheet(key, saveObj, true, saveSnap).then(ok => {
+            if (ok) showToast(`☁️ Đã lưu ${name}: Chặng ${stNum} (${state.coins} xu) lên máy & Google Sheets!`);
+            else showToast(`💾 Đã lưu trên máy: Chặng ${stNum} (${state.coins} xu).`);
+          });
+        } else {
+          showToast(`💾 Đã lưu tiến độ của ${name}: Chặng ${stNum} (${state.coins} xu)!`);
         }
         sfx.sparkle();
         return true;
@@ -4212,16 +4456,38 @@
       return false;
     }
 
-    function loadSavedProgressAndResume() {
+    let _cloudSaveTimer = null;
+    function scheduleCloudSaveCheck() {
+      clearTimeout(_cloudSaveTimer);
       const nameVal = (document.getElementById('player-name-input').value || '').trim();
       const pinVal = (document.getElementById('player-pin-input').value || '').trim();
-      if (!nameVal) { showToast('Hãy nhập tên người chơi!', true); return; }
-      const res = findSaveByNameAndPin(nameVal, pinVal);
-      if (!res || !res.save) {
+      if (!nameVal || !pinVal || !getGSheetUrl()) return;
+      _cloudSaveTimer = setTimeout(async () => {
+        const localRes = findSaveByNameAndPin(nameVal, pinVal);
+        const cloudSave = await fetchSaveFromGSheet(nameVal, pinVal);
+        if (cloudSave && (!localRes || !localRes.save || (cloudSave.savedAt || '') >= (localRes.save.savedAt || ''))) {
+          updateStartSaveHint();
+        }
+      }, 550);
+    }
+
+    async function loadSavedProgressAndResume(preloadedSave) {
+      const nameVal = (document.getElementById('player-name-input').value || '').trim();
+      const pinVal = (document.getElementById('player-pin-input').value || '').trim();
+      if (!nameVal && !preloadedSave) { showToast('Hãy nhập tên người chơi!', true); return; }
+      let s = (preloadedSave && typeof preloadedSave === 'object' && typeof preloadedSave.stageIdx !== 'undefined') ? preloadedSave : null;
+      if (!s) {
+        const res = findSaveByNameAndPin(nameVal, pinVal);
+        s = res && res.save ? res.save : null;
+        if (getGSheetUrl() && pinVal) {
+          const cloud = await fetchSaveFromGSheet(nameVal, pinVal);
+          if (cloud && (!s || (cloud.savedAt || '') >= (s.savedAt || ''))) s = cloud;
+        }
+      }
+      if (!s) {
         showToast('Không tìm thấy bản lưu khớp với tên và mật khẩu này!', true);
         return;
       }
-      const s = res.save;
       sfx.unlock();
       state.playerName = s.name || nameVal;
       state.playerPin = pinVal;
@@ -4234,14 +4500,19 @@
       state.coins = Math.max(0, Number(s.coins) || 0);
       state.lives = Math.max(1, Math.min(state.maxLives, Number(s.lives) || state.maxLives));
       state.combo = Math.max(0, Number(s.combo) || 0);
+      state.equipShield = Math.max(0, Number(s.equipShield) || 0);
       state.correctCount = Math.max(0, Number(s.correctCount) || 0);
       state.answeredCount = Math.max(0, Number(s.answeredCount) || 0);
       state.savedElapsedOffset = Math.max(0, Number(s.elapsedSec) || 0);
       state.startTimeMs = Date.now();
       state.isAnswered = false;
-      if (s.avatar && typeof avatarCfg === 'object') {
-        Object.assign(avatarCfg, s.avatar);
-        if (typeof applyAvatarToStudent === 'function') applyAvatarToStudent();
+      if ((s.avatar || s.your_pic) && typeof avatarCfg === 'object') {
+        if (s.avatar) Object.assign(avatarCfg, s.avatar);
+        if (s.your_pic) avatarCfg.customPhoto = s.your_pic;
+        if (typeof applyAvatarCfg === 'function') applyAvatarCfg();
+        if (typeof saveAvatarCfg === 'function') saveAvatarCfg();
+        if (typeof renderAvatarUI === 'function') renderAvatarUI();
+        if (typeof renderAvatarUploadPreviews === 'function') renderAvatarUploadPreviews();
       }
       steerKeys.left = false;
       steerKeys.right = false;
@@ -4260,14 +4531,33 @@
       sfx.playStageMusic(curSt.id);
       updateHUD();
       showStageBanner(curSt.id, state.stages.length, curSt.name, curSt.icon);
-      showToast(`Chào mừng ${state.playerName} quay lại Chặng ${curSt.id} (${state.coins} xu)!`);
+      showToast(`Chào mừng ${state.playerName} quay lại Chặng ${curSt.id} — ${curSt.name} (${state.coins} xu)!`);
     }
 
-    function startGame() {
+    async function startGame(forceRestart = false) {
       sfx.unlock();
       const nameInput = document.getElementById('player-name-input').value.trim();
+      const pinInput = (document.getElementById('player-pin-input').value || '').trim();
+      const isForce = (forceRestart === true);
+
+      // Khi đăng nhập lại bằng nút BẮT ĐẦU (không phải nút Chơi lại từ đầu), tự động nạp đúng ngôi làng & điểm số đã lưu
+      if (!isForce && nameInput && pinInput) {
+        const localRes = findSaveByNameAndPin(nameInput, pinInput);
+        let bestSave = localRes && localRes.save ? localRes.save : null;
+        if (getGSheetUrl()) {
+          const cloudSave = await fetchSaveFromGSheet(nameInput, pinInput);
+          if (cloudSave && (!bestSave || (cloudSave.savedAt || '') >= (bestSave.savedAt || ''))) {
+            bestSave = cloudSave;
+          }
+        }
+        if (bestSave) {
+          await loadSavedProgressAndResume(bestSave);
+          return;
+        }
+      }
+
       state.playerName = nameInput || 'Thí sinh Công nghệ';
-      state.playerPin = (document.getElementById('player-pin-input').value || '').trim();
+      state.playerPin = pinInput;
       state.savedElapsedOffset = 0;
 
       state.stages = buildActiveStages();
@@ -4277,6 +4567,7 @@
       state.stageQIdx = 0;
       state.questionSource = 'gate';
       state.coins = 0;
+      state.equipShield = 0;
       state.lives = state.maxLives;
       state.combo = 0;
       state.correctCount = 0;
@@ -4851,6 +5142,25 @@
               playerPos.invuln = 1.4;
               stumbleTimer = 0.65;
               cameraShake = 0.55;
+              // Check protective hand-held accessory (Bút=3, Thước=4, Cặp sách=8)
+              const eqKey = avatarCfg.equip || 'none';
+              if (eqKey !== 'none' && (state.equipShield || 0) > 0) {
+                const rule = EQUIP_RULES[eqKey] || EQUIP_RULES.none;
+                state.equipShield--;
+                playerPos.invuln = 1.25;
+                sfx.sparkle();
+                spawnParticleBurst(ob.x, 1.1, ob.mesh.position.z, 0x38bdf8, 14);
+                if (state.equipShield > 0) {
+                  showFloatText(`${rule.icon} Đỡ va chạm! Còn ${state.equipShield} lần`, 'combo');
+                } else {
+                  avatarCfg.equip = 'none';
+                  applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI();
+                  showFloatText(`${rule.icon} ${rule.label} đã hết lượt!`, 'error');
+                  showToast(`${rule.label} đã đỡ đủ ${rule.blocks} lần và biến mất!`);
+                }
+                updateHUD();
+                continue;
+              }
               state.combo = 0;
               state.lives = Math.max(0, state.lives - 1);
               state.coins = Math.max(0, state.coins - 5);
@@ -5189,38 +5499,96 @@
       if (inp) inp.value = getGSheetUrl();
     }
 
-    async function submitEntryToGSheet(entry, silent = false) {
+    async function postGSheetWithRetry(payloadObj, maxRetries = 3) {
       const url = getGSheetUrl();
       if (!url || !url.startsWith('https://script.google.com/')) return false;
-      const stEl = document.getElementById('gsheet-status');
-      const payloadStr = JSON.stringify({ action: 'add', entry });
-      try {
-        // Try standard CORS POST first (text/plain avoids OPTIONS preflight)
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          redirect: 'follow',
-          body: payloadStr
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (!silent && stEl) stEl.textContent = '✅ Đã gửi điểm lên Google Sheets!';
-        return true;
-      } catch (err) {
-        // Fallback: Apps Script 302 redirect sometimes triggers CORS read block even though write succeeds
+      const payloadStr = JSON.stringify(payloadObj);
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
-          await fetch(url, {
+          const res = await fetch(url, {
             method: 'POST',
-            mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            redirect: 'follow',
             body: payloadStr
           });
-          if (!silent && stEl) stEl.textContent = '✅ Đã gửi điểm lên Google Sheets (chế độ nền).';
-          return true;
-        } catch (err2) {
-          if (!silent && stEl) stEl.textContent = '❌ Không gửi được lên Google Sheets: ' + (err2.message || err2);
-          return false;
+          if (res.ok) {
+            try {
+              const j = await res.json();
+              if (j && j.busy && attempt < maxRetries) {
+                await new Promise(r => setTimeout(r, 350 * Math.pow(2, attempt) + Math.floor(Math.random() * 250)));
+                continue;
+              }
+            } catch (_) {}
+            return true;
+          }
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 350 * Math.pow(2, attempt) + Math.floor(Math.random() * 250)));
+            continue;
+          }
+        } catch (err) {
+          if (attempt === 0) {
+            // Fallback: Apps Script 302 redirect có thể chặn đọc CORS nhưng vẫn ghi thành công
+            try {
+              await fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: payloadStr
+              });
+              return true;
+            } catch (_) {}
+          }
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 350 * Math.pow(2, attempt) + Math.floor(Math.random() * 250)));
+            continue;
+          }
         }
       }
+      return false;
+    }
+
+    async function submitEntryToGSheet(entry, silent = false) {
+      const stEl = document.getElementById('gsheet-status');
+      const pic = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '';
+      const entryWithPic = pic && !entry.your_pic ? { ...entry, your_pic: pic } : entry;
+      const ok = await postGSheetWithRetry({ action: 'upsert', entry: entryWithPic, your_pic: entryWithPic.your_pic || '' });
+      if (!silent && stEl) {
+        stEl.textContent = ok
+          ? '✅ Đã cập nhật kết quả mới nhất lên Google Sheets (1 dòng/người chơi)!'
+          : '❌ Không gửi được lên Google Sheets (máy chủ đang bận).';
+      }
+      return ok;
+    }
+
+    async function submitSaveToGSheet(profileKey, saveObj, silent = true, entryOpt = null) {
+      if (!profileKey || !saveObj) return false;
+      const yourPic = (saveObj && saveObj.your_pic) || (entryOpt && entryOpt.your_pic) || '';
+      const ok = await postGSheetWithRetry({ action: 'upsert', profileKey, entry: entryOpt, save: saveObj, your_pic: yourPic });
+      if (!ok && !silent) showToast('Không đồng bộ được bản lưu lên Google Sheets.', true);
+      return ok;
+    }
+
+    async function fetchSaveFromGSheet(name, pin) {
+      const url = getGSheetUrl();
+      if (!url || !url.startsWith('https://script.google.com/') || !name || !pin) return null;
+      const key = getPlayerProfileHash(name, pin);
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=load_save&profileKey=${encodeURIComponent(key)}&t=${Date.now()}`);
+        if (!res.ok) return null;
+        const json = await res.json();
+        if (json && json.ok && json.save && typeof json.save.stageIdx !== 'undefined') {
+          if (json.your_pic && !json.save.your_pic) json.save.your_pic = json.your_pic;
+          const all = readAllSaves();
+          const cur = all[key];
+          if (!cur || (json.save.savedAt || '') >= (cur.savedAt || '')) {
+            all[key] = json.save;
+            writeAllSaves(all);
+          }
+          return json.save;
+        }
+      } catch (e) {}
+      return null;
     }
 
     async function pullFromGSheet(silent = false) {
@@ -5330,24 +5698,54 @@
       }
     }
 
+    function getPlayerDedupeKey(p) {
+      if (!p) return '';
+      const pk = String(p.profileKey || '').trim();
+      if (pk) return 'k:' + pk;
+      return 'n:' + String(p.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function upsertPlayerLatest(list, entry) {
+      const key = getPlayerDedupeKey(entry);
+      if (!key) return list;
+      const idx = list.findIndex(x => getPlayerDedupeKey(x) === key);
+      if (idx === -1) {
+        list.push(entry);
+        return list;
+      }
+      const prevTs = Date.parse(list[idx].playedAt || '') || 0;
+      const nextTs = Date.parse(entry.playedAt || '') || 0;
+      if (nextTs >= prevTs) {
+        list[idx] = { ...list[idx], ...entry };
+      }
+      return list;
+    }
+
     function mergePlayers(incoming) {
-      const seen = new Set(leaderboardData.players.map(p => `${p.name}|${p.coins}|${p.durationSec}|${p.playedAt}`));
-      incoming.forEach(p => {
-        const k = `${p.name}|${p.coins}|${p.durationSec}|${p.playedAt}`;
-        if (!seen.has(k) && p && p.name) {
-          seen.add(k);
-          leaderboardData.players.push(p);
-        }
+      const deduped = [];
+      (Array.isArray(leaderboardData.players) ? leaderboardData.players : []).forEach(p => {
+        if (p && p.name) upsertPlayerLatest(deduped, p);
       });
+      (Array.isArray(incoming) ? incoming : []).forEach(p => {
+        if (p && p.name) upsertPlayerLatest(deduped, p);
+      });
+      leaderboardData.players = deduped;
       sortPlayers(leaderboardData.players);
       saveLeaderboardLocal();
     }
 
     function addLeaderboardEntry(entry) {
-      leaderboardData.players.push(entry);
+      if (!entry || !entry.name) return 0;
+      const deduped = [];
+      (Array.isArray(leaderboardData.players) ? leaderboardData.players : []).forEach(p => {
+        if (p && p.name) upsertPlayerLatest(deduped, p);
+      });
+      upsertPlayerLatest(deduped, entry);
+      leaderboardData.players = deduped;
       sortPlayers(leaderboardData.players);
       saveLeaderboardLocal();
-      return leaderboardData.players.indexOf(entry) + 1;
+      const k = getPlayerDedupeKey(entry);
+      return leaderboardData.players.findIndex(x => getPlayerDedupeKey(x) === k) + 1;
     }
 
     function renderLeaderboard() {
@@ -5363,7 +5761,7 @@
         const dateStr = p.playedAt ? new Date(p.playedAt).toLocaleDateString('vi-VN') : '';
         return `<tr>
           <td><strong>${medal}</strong></td>
-          <td>${escapeHtml(p.name || 'Ẩn danh')}</td>
+          <td>${p.your_pic ? `<img class="lb-avatar-mini" src="${p.your_pic}" alt="" />` : ''}${escapeHtml(p.name || 'Ẩn danh')}</td>
           <td class="num" style="color:#fde047; font-weight:800;">${p.coins || 0}</td>
           <td class="num">${p.correct || 0}/${p.totalQuestions || 0}</td>
           <td class="num">${formatMMSS(p.durationSec || 0)}</td>
@@ -5620,8 +6018,155 @@
       return '#' + Number(n).toString(16).padStart(6, '0');
     }
 
+    const FACE_CATALOG = {
+      male: [
+        { id: 'm1', name: 'Năng Động',  cost: 1, hair: '#1e1b2e', eye: '#1e293b', blush: '#fda4af', skin: '#fcd5b5', acc: 'none',   bg: '#e0f2fe' },
+        { id: 'm2', name: 'Thông Thái', cost: 2, hair: '#451a03', eye: '#0f172a', blush: '#fecdd3', skin: '#fce1c5', acc: 'glass',  bg: '#dbeafe' },
+        { id: 'm3', name: 'Cá Tính',    cost: 3, hair: '#1e3a8a', eye: '#0f172a', blush: '#fda4af', skin: '#f9cfa9', acc: 'brow',   bg: '#cffafe' },
+        { id: 'm4', name: 'Hoàng Tử',   cost: 4, hair: '#713f12', eye: '#0284c7', blush: '#fda4af', skin: '#fde2cc', acc: 'star',   bg: '#fef9c3' },
+        { id: 'm5', name: 'Siêu Sao',   cost: 5, hair: '#ca8a04', eye: '#0f172a', blush: '#fda4af', skin: '#fde6ce', acc: 'visor',  bg: '#ede9fe' }
+      ],
+      female: [
+        { id: 'f1', name: 'Dễ Thương',  cost: 1, hair: '#27272a', eye: '#1e293b', blush: '#fb7185', skin: '#fde2cc', acc: 'blush',  bg: '#fce7f3' },
+        { id: 'f2', name: 'Tri Thức',   cost: 2, hair: '#581c87', eye: '#312e81', blush: '#f9a8d4', skin: '#fee6d5', acc: 'glass',  bg: '#ede9fe' },
+        { id: 'f3', name: 'Tươi Tắn',   cost: 3, hair: '#78350f', eye: '#0f172a', blush: '#fb7185', skin: '#fde2cc', acc: 'ribbon', bg: '#fef3c7' },
+        { id: 'f4', name: 'Công Chúa',  cost: 4, hair: '#9f1239', eye: '#be185d', blush: '#fda4af', skin: '#ffebd9', acc: 'pin',    bg: '#ffe4e6' },
+        { id: 'f5', name: 'Ngôi Sao',   cost: 5, hair: '#4c1d95', eye: '#0284c7', blush: '#f472b6', skin: '#ffebd9', acc: 'crown',  bg: '#fef9c3' }
+      ]
+    };
+
+    function getFaceById(gender, id) {
+      const list = FACE_CATALOG[gender] || FACE_CATALOG.male;
+      return list.find(f => f.id === id) || list[0];
+    }
+
+    function buildFaceSvg(f, gender) {
+      const isGirl = gender === 'female';
+      const hairBack = isGirl
+        ? `<path d="M12 24 C10 44, 10 56, 18 58 L46 58 C54 56, 54 44, 52 24 Z" fill="${f.hair}"/>`
+        : '';
+      const bangs = isGirl
+        ? `<path d="M14 25 C14 11, 50 11, 50 25 C46 19, 39 20, 32 23 C25 19, 18 20, 14 25 Z" fill="${f.hair}"/>`
+        : `<path d="M14 26 C12 10, 52 10, 50 26 C44 18, 36 18, 32 22 C26 16, 20 18, 14 26 Z" fill="${f.hair}"/>`;
+      const extra =
+        f.acc === 'glass' ? `<circle cx="24" cy="34" r="6" fill="none" stroke="#334155" stroke-width="2"/><circle cx="40" cy="34" r="6" fill="none" stroke="#334155" stroke-width="2"/><line x1="30" y1="34" x2="34" y2="34" stroke="#334155" stroke-width="2"/>` :
+        f.acc === 'visor' ? `<rect x="16" y="30" width="32" height="7" rx="3.5" fill="rgba(56,189,248,0.6)" stroke="#0284c7" stroke-width="1.5"/>` :
+        f.acc === 'ribbon' ? `<circle cx="15" cy="20" r="4" fill="#ec4899"/><circle cx="49" cy="20" r="4" fill="#ec4899"/>` :
+        f.acc === 'pin' ? `<path d="M43 17 l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#fde047"/>` :
+        f.acc === 'crown' ? `<path d="M22 14 L25 7 L32 12 L39 7 L42 14 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>` :
+        f.acc === 'star' ? `<circle cx="24" cy="34" r="1.8" fill="#fef08a"/><circle cx="40" cy="34" r="1.8" fill="#fef08a"/>` : '';
+      return `<svg viewBox="0 0 64 64" style="background:${f.bg}">
+        ${hairBack}
+        <circle cx="32" cy="34" r="18" fill="${f.skin}"/>
+        ${bangs}
+        <ellipse cx="21" cy="40" rx="3.5" ry="2" fill="${f.blush}" opacity="0.55"/>
+        <ellipse cx="43" cy="40" rx="3.5" ry="2" fill="${f.blush}" opacity="0.55"/>
+        <circle cx="24" cy="34" r="3.4" fill="${f.eye}"/><circle cx="25" cy="32.8" r="1.2" fill="#fff"/>
+        <circle cx="40" cy="34" r="3.4" fill="${f.eye}"/><circle cx="41" cy="32.8" r="1.2" fill="#fff"/>
+        ${isGirl ? `<path d="M20 31 L22 29 M44 31 L42 29" stroke="${f.eye}" stroke-width="1.3" stroke-linecap="round"/>` : `<path d="M20 29 Q24 27 28 29 M36 29 Q40 27 44 29" stroke="${f.hair}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}
+        <path d="M27 42 Q32 47 37 42" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/>
+        ${extra}
+      </svg>`;
+    }
+
+    let _cachedPhotoSrc = '';
+    let _cachedPhotoImg = null;
+    function paint3DFaceTexture(gender, faceId) {
+      if (!studentParts.faceCanvas || !studentParts.faceTex) return;
+      const f = getFaceById(gender, faceId);
+      const ctx = studentParts.faceCanvas.getContext('2d');
+      ctx.clearRect(0, 0, 256, 256);
+      if (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) {
+        const srcUrl = avatarCfg.customPhoto;
+        const drawPhoto = (img) => {
+          ctx.save();
+          ctx.clearRect(0, 0, 256, 256);
+          ctx.beginPath();
+          ctx.arc(128, 128, 118, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(img, 8, 8, 240, 240);
+          ctx.restore();
+          studentParts.faceTex.needsUpdate = true;
+        };
+        if (_cachedPhotoImg && _cachedPhotoSrc === srcUrl && _cachedPhotoImg.complete) {
+          drawPhoto(_cachedPhotoImg);
+        } else {
+          const im = new Image();
+          im.onload = () => { _cachedPhotoImg = im; _cachedPhotoSrc = srcUrl; drawPhoto(im); };
+          im.src = srcUrl;
+        }
+        if (studentParts.hairMat) studentParts.hairMat.color.set(f.hair);
+        if (studentParts.hairBack) {
+          studentParts.hairBack.scale.y = gender === 'female' ? 1.55 : 1.0;
+          studentParts.hairBack.position.y = gender === 'female' ? -0.1 : 0.04;
+        }
+        return;
+      }
+      ctx.fillStyle = f.blush;
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.ellipse(58, 162, 22, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(198, 162, 22, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      [82, 174].forEach(ex => {
+        ctx.fillStyle = f.eye;
+        ctx.beginPath(); ctx.arc(ex, 128, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(ex + 7, 120, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex - 6, 135, 3.5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.strokeStyle = gender === 'female' ? f.eye : f.hair;
+      ctx.lineWidth = gender === 'female' ? 6 : 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(56, 96); ctx.quadraticCurveTo(82, 82, 108, 96); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(148, 96); ctx.quadraticCurveTo(174, 82, 200, 96); ctx.stroke();
+      ctx.strokeStyle = '#be123c';
+      ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(100, 176); ctx.quadraticCurveTo(128, 208, 156, 176); ctx.stroke();
+      if (f.acc === 'glass') {
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.arc(82, 128, 36, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(174, 128, 36, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(118, 128); ctx.lineTo(138, 128); ctx.stroke();
+      } else if (f.acc === 'visor') {
+        ctx.fillStyle = 'rgba(56,189,248,0.58)';
+        ctx.fillRect(36, 104, 184, 48);
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 5;
+        ctx.strokeRect(36, 104, 184, 48);
+      }
+      studentParts.faceTex.needsUpdate = true;
+      if (studentParts.hairMat) studentParts.hairMat.color.set(f.hair);
+      if (studentParts.hairBack) {
+        studentParts.hairBack.scale.y = gender === 'female' ? 1.55 : 1.0;
+        studentParts.hairBack.position.y = gender === 'female' ? -0.1 : 0.04;
+      }
+    }
+
+    const EQUIP_RULES = {
+      none:      { cost: 0, blocks: 0, label: 'Không cầm', icon: '✋' },
+      pen:       { cost: 2, blocks: 3, label: 'Bút viết',  icon: '✏️' },
+      ruler:     { cost: 3, blocks: 4, label: 'Thước kẻ',  icon: '📏' },
+      briefcase: { cost: 5, blocks: 8, label: 'Cặp sách',  icon: '💼' }
+    };
+
+    function updateShieldHUD() {
+      const shEl = document.getElementById('hud-shield');
+      if (!shEl) return;
+      const rule = EQUIP_RULES[avatarCfg.equip] || EQUIP_RULES.none;
+      const left = Math.max(0, Number(state.equipShield) || 0);
+      if (avatarCfg.equip !== 'none' && left > 0) {
+        shEl.style.display = 'inline-flex';
+        shEl.textContent = `${rule.icon} 🛡️ ${left}`;
+      } else {
+        shEl.style.display = 'none';
+      }
+    }
+
     function applyAvatarCfg() {
       if (!studentParts || !studentParts.shirtMat) return;
+      if (!avatarCfg.gender) avatarCfg.gender = 'male';
+      if (!avatarCfg.faceId) avatarCfg.faceId = avatarCfg.gender === 'female' ? 'f1' : 'm1';
+      if (!Array.isArray(avatarCfg.unlockedFaces)) avatarCfg.unlockedFaces = ['m1', 'f1'];
+      paint3DFaceTexture(avatarCfg.gender, avatarCfg.faceId);
       studentParts.shirtMat.color.setHex(avatarCfg.shirt);
       studentParts.bagMat.color.setHex(avatarCfg.bag);
       if (avatarCfg.hat === 'none') {
@@ -5649,10 +6194,15 @@
           if (p.shirt) avatarCfg.shirt = p.shirt;
           if (p.hat !== undefined) avatarCfg.hat = p.hat;
           if (p.bag) avatarCfg.bag = p.bag;
+          if (p.gender === 'male' || p.gender === 'female') avatarCfg.gender = p.gender;
+          if (typeof p.faceId === 'string') avatarCfg.faceId = p.faceId;
+          if (Array.isArray(p.unlockedFaces)) avatarCfg.unlockedFaces = p.unlockedFaces;
           if (p.equip) avatarCfg.equip = p.equip;
+          if (typeof p.customPhoto === 'string' && p.customPhoto.startsWith('data:image/')) avatarCfg.customPhoto = p.customPhoto;
         }
       } catch (e) {}
       applyAvatarCfg();
+      if (typeof renderAvatarUploadPreviews === 'function') renderAvatarUploadPreviews();
     }
 
     function renderAvatarUI() {
@@ -5679,6 +6229,121 @@
       }
       document.querySelectorAll('#equip-grid .equip-btn').forEach(b => {
         b.classList.toggle('selected', b.dataset.equip === avatarCfg.equip);
+      });
+      renderFacePickers();
+    }
+
+    function renderAvatarUploadPreviews() {
+      const pic = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '';
+      ['start-avatar-preview', 'custom-avatar-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = pic ? `<img src="${pic}" alt="avatar 3x3" />` : '📷';
+      });
+      ['start-avatar-clear', 'custom-avatar-clear'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.style.display = pic ? 'inline-flex' : 'none';
+      });
+    }
+
+    function cropImageTo3x3DataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('Vui lòng chọn đúng tệp hình ảnh (JPG, PNG, WebP...).'));
+          return;
+        }
+        if (file.size > 1024 * 1024) {
+          reject(new Error('Ảnh vượt quá 1MB! Vui lòng chọn ảnh nhẹ hơn hoặc nén bớt.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Không đọc được tệp ảnh.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Không giải mã được hình ảnh.'));
+          img.onload = () => {
+            // Cắt vuông chính giữa tỷ lệ 3x3 cm (1:1). 114x114px tương đương ~3x3cm ở 96 DPI.
+            const sw = img.naturalWidth || img.width;
+            const sh = img.naturalHeight || img.height;
+            const side = Math.min(sw, sh);
+            const sx = Math.floor((sw - side) / 2);
+            const sy = Math.floor((sh - side) / 2);
+            const canvas = document.createElement('canvas');
+            const sizes = [114, 96, 80];
+            for (const sz of sizes) {
+              canvas.width = sz;
+              canvas.height = sz;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, sz, sz);
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, sz, sz);
+              for (const q of [0.80, 0.65, 0.50, 0.38]) {
+                const dataUrl = canvas.toDataURL('image/jpeg', q);
+                // Đảm bảo nằm gọn dưới giới hạn 50.000 ký tự/ô của Google Sheets
+                if (dataUrl.length <= 45000) {
+                  resolve(dataUrl);
+                  return;
+                }
+              }
+            }
+            resolve(canvas.toDataURL('image/jpeg', 0.35));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAvatarFileChange(e) {
+      const file = e && e.target && e.target.files ? e.target.files[0] : null;
+      if (!file) return;
+      try {
+        const dataUrl = await cropImageTo3x3DataUrl(file);
+        avatarCfg.customPhoto = dataUrl;
+        saveAvatarCfg();
+        applyAvatarCfg();
+        renderAvatarUploadPreviews();
+        updateHUD();
+        showToast('✅ Đã cắt ảnh 3×3 cm & cập nhật avatar!');
+      } catch (err) {
+        showToast('⚠️ ' + (err && err.message ? err.message : 'Lỗi tải ảnh avatar'), true);
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    function clearCustomAvatarPhoto() {
+      avatarCfg.customPhoto = '';
+      _cachedPhotoSrc = '';
+      _cachedPhotoImg = null;
+      saveAvatarCfg();
+      applyAvatarCfg();
+      renderAvatarUploadPreviews();
+      updateHUD();
+      showToast('Đã gỡ ảnh avatar tải lên.');
+    }
+
+    function renderFacePickers() {
+      const gender = avatarCfg.gender || 'male';
+      const unlocked = Array.isArray(avatarCfg.unlockedFaces) ? avatarCfg.unlockedFaces : ['m1', 'f1'];
+      const list = FACE_CATALOG[gender] || FACE_CATALOG.male;
+      ['start-gender-tabs', 'custom-gender-tabs'].forEach(tabId => {
+        document.querySelectorAll('#' + tabId + ' .gender-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.gender === gender);
+        });
+      });
+      const html = list.map(f => {
+        const isOwned = unlocked.includes(f.id) || f.cost <= 1;
+        const isSel = avatarCfg.faceId === f.id;
+        return `<button type="button" class="face-card ${isSel ? 'selected' : ''}" data-face="${f.id}">
+          ${buildFaceSvg(f, gender)}
+          <span class="face-card-name">${f.name}</span>
+          <span class="face-card-price ${isOwned ? 'owned' : ''}">${isOwned ? '✓ Đã có' : f.cost + ' xu'}</span>
+        </button>`;
+      }).join('');
+      ['start-face-grid', 'custom-face-grid'].forEach(gridId => {
+        const el = document.getElementById(gridId);
+        if (el) el.innerHTML = html;
       });
     }
 
@@ -6053,14 +6718,14 @@
       }
       const nameInpSave = document.getElementById('player-name-input');
       const pinInpSave = document.getElementById('player-pin-input');
-      if (nameInpSave) nameInpSave.addEventListener('input', updateStartSaveHint);
-      if (pinInpSave) pinInpSave.addEventListener('input', updateStartSaveHint);
+      if (nameInpSave) nameInpSave.addEventListener('input', () => { updateStartSaveHint(); scheduleCloudSaveCheck(); });
+      if (pinInpSave) pinInpSave.addEventListener('input', () => { updateStartSaveHint(); scheduleCloudSaveCheck(); });
             const btnCustomHud = document.getElementById('btn-custom-hud');
       if (btnCustomHud) {
         btnCustomHud.addEventListener('click', () => {
           if (['running', 'gate_approach', 'question', 'running_summit'].includes(state.phase)) {
-            if (state.coins < 10) {
-              showCoinWarning('Đổi trang phục', 10);
+            if (state.coins < 2) {
+              showCoinWarning('Mua trang bị / Đổi trang phục', 2);
               return;
             }
             state.prevPhaseBeforeCustom = state.phase;
@@ -6169,11 +6834,80 @@
       document.getElementById('equip-grid').addEventListener('click', e => {
         const b = e.target.closest('button[data-equip]');
         if (!b) return;
-        avatarCfg.equip = b.dataset.equip;
-        applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI();
+        const eq = b.dataset.equip;
+        const rule = EQUIP_RULES[eq] || EQUIP_RULES.none;
+        const inActiveGame = Boolean(state.prevPhaseBeforeCustom) || ['running', 'gate_approach', 'question', 'running_summit', 'paused'].includes(state.phase);
+        if (eq !== 'none' && inActiveGame) {
+          if (state.coins < rule.cost) {
+            showCoinWarning(rule.label, rule.cost);
+            return;
+          }
+          state.coins -= rule.cost;
+          state.equipShield = rule.blocks;
+          showFloatText(`-${rule.cost} xu · ${rule.icon} đỡ ${rule.blocks}`, 'combo');
+          showToast(`Đã mua ${rule.label} (-${rule.cost} xu) — tránh va chạm được ${rule.blocks} lần!`);
+          sfx.sparkle();
+        } else if (eq === 'none') {
+          state.equipShield = 0;
+        }
+        avatarCfg.equip = eq;
+        applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI(); updateHUD();
       });
 
-      // Leaderboard & Sync modal
+      // Gender & Face picker events (both Start screen & Outfit customizer)
+      const handleGenderClick = (e) => {
+        const btn = e.target.closest('button[data-gender]');
+        if (!btn) return;
+        const g = btn.dataset.gender;
+        avatarCfg.gender = g;
+        avatarCfg.faceId = g === 'female' ? 'f1' : 'm1';
+        applyAvatarCfg(); saveAvatarCfg(); renderFacePickers();
+      };
+      const handleFaceClick = (e) => {
+        const card = e.target.closest('button[data-face]');
+        if (!card) return;
+        const fId = card.dataset.face;
+        const gender = avatarCfg.gender || 'male';
+        const f = getFaceById(gender, fId);
+        if (!Array.isArray(avatarCfg.unlockedFaces)) avatarCfg.unlockedFaces = ['m1', 'f1'];
+        const owned = avatarCfg.unlockedFaces.includes(fId) || f.cost <= 1;
+        const inActiveGame = Boolean(state.prevPhaseBeforeCustom) || ['running', 'gate_approach', 'question', 'running_summit', 'paused'].includes(state.phase);
+        if (!owned) {
+          if (!inActiveGame) {
+            showToast(`Gương mặt "${f.name}" có giá ${f.cost} xu — hãy vào chơi nhặt xu rồi mở khóa nhé!`);
+            return;
+          }
+          if (state.coins < f.cost) {
+            showCoinWarning(`Gương mặt ${f.name}`, f.cost);
+            return;
+          }
+          state.coins -= f.cost;
+          avatarCfg.unlockedFaces.push(fId);
+          showFloatText(`-${f.cost} xu · ${f.name}!`, 'combo');
+          showToast(`Đã mở khóa gương mặt ${f.name} (-${f.cost} xu)!`);
+          sfx.sparkle();
+        }
+        avatarCfg.faceId = fId;
+        applyAvatarCfg(); saveAvatarCfg(); renderFacePickers(); updateHUD();
+      };
+      ['start-gender-tabs', 'custom-gender-tabs'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', handleGenderClick);
+      });
+      ['start-avatar-file', 'custom-avatar-file'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', handleAvatarFileChange);
+      });
+      ['start-avatar-clear', 'custom-avatar-clear'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', clearCustomAvatarPhoto);
+      });
+      renderAvatarUploadPreviews();
+      ['start-face-grid', 'custom-face-grid'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', handleFaceClick);
+      });
+      renderFacePickers();
+
+            // Leaderboard & Sync modal
       const openLb = () => { loadGitHubCfg(); loadGSheetCfg(); loadGSheetCfg(); renderLeaderboard(); if (getGSheetUrl()) pullFromGSheet(true); document.getElementById('lb-overlay').classList.add('active'); };
       document.getElementById('btn-open-lb-start').addEventListener('click', openLb);
       const btnLbHud = document.getElementById('btn-lb-hud');
@@ -6240,7 +6974,7 @@
       document.getElementById('btn-gsheet-pull').addEventListener('click', () => pullFromGSheet(false));
       document.getElementById('btn-gsheet-push').addEventListener('click', pushAllToGSheet);
 
-      document.getElementById('btn-start').addEventListener('click', startGame);
+      document.getElementById('btn-start').addEventListener('click', () => startGame(false));
       document.getElementById('btn-hint').addEventListener('click', useHint);
             document.getElementById('btn-skip-q').addEventListener('click', skipQuestion);
       document.getElementById('btn-next-q').addEventListener('click', continueAfterQuestion);
@@ -6268,11 +7002,11 @@
         sfx.setPaused(false);
       });
 
-      document.getElementById('btn-restart-pause').addEventListener('click', startGame);
-      document.getElementById('btn-restart-energy').addEventListener('click', startGame);
+      document.getElementById('btn-restart-pause').addEventListener('click', () => startGame(true));
+      document.getElementById('btn-restart-energy').addEventListener('click', () => startGame(true));
       document.getElementById('btn-play-again').addEventListener('click', () => {
         document.getElementById('victory-overlay').classList.remove('active');
-        startGame();
+        startGame(true);
       });
 
       document.getElementById('btn-recover').addEventListener('click', () => {
@@ -6298,7 +7032,7 @@
 
       window.addEventListener('keydown', e => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
-          if (e.key === 'Enter' && state.phase === 'start') startGame();
+          if (e.key === 'Enter' && state.phase === 'start') startGame(false);
           return;
         }
         const k = e.key.toLowerCase();
@@ -6986,6 +7720,7 @@
       updateStartModeLabels();
       bindEvents();
       bindAdminEvents();
+      attachModalCloseXButtons();
       state.stages = buildActiveStages();
       if (initThree()) {
         loadAvatarCfg();
@@ -6995,6 +7730,189 @@
         animFrameId = requestAnimationFrame(animate);
       }
     });
+    /* =========================================================================
+       NÚT ĐÓNG (X) GÓC TRÊN PHẢI CHO TẤT CẢ CÁC FORM + NHẮC NGHỈ NGƠI 60 PHÚT
+       ========================================================================= */
+    const SESSION_WARN_MS = 60 * 60 * 1000; // 60 phút
+    const SESSION_SNOOZE_MS = 15 * 60 * 1000; // Nhắc lại sau 15 phút nếu người chơi tạm đóng
+    const REST_MAX_REPEATS = 3; // Tự động đọc nhắc lại tối đa 3 lần nếu không thoát
+    let sessionStartMs = Date.now();
+    let nextRestWarnAt = sessionStartMs + SESSION_WARN_MS;
+    let restWarningAudio = null;
+    let restPlayCount = 0;
+    let restRepeatTimer = null;
+
+    function isRestModalOpen() {
+      const ov = document.getElementById('rest-warn-overlay');
+      return !!(ov && ov.classList.contains('active'));
+    }
+
+    function playRestWarningOnce() {
+      try {
+        if (!isRestModalOpen()) return;
+        if (typeof sfx === 'object' && sfx && sfx.muted) return;
+        if (!restWarningAudio) {
+          restWarningAudio = new Audio('warning.mp3');
+          restWarningAudio.preload = 'auto';
+          restWarningAudio.addEventListener('ended', () => {
+            if (!isRestModalOpen()) return;
+            if (restPlayCount < REST_MAX_REPEATS) {
+              clearTimeout(restRepeatTimer);
+              restRepeatTimer = setTimeout(() => {
+                if (isRestModalOpen() && restPlayCount < REST_MAX_REPEATS) {
+                  restPlayCount++;
+                  playRestWarningOnce();
+                }
+              }, 1600);
+            }
+          });
+        }
+        restWarningAudio.currentTime = 0;
+        const pr = restWarningAudio.play();
+        if (pr && typeof pr.catch === 'function') {
+          pr.catch(() => {
+            // Nếu trình duyệt chặn autoplay, tự phát ngay ở tương tác kế tiếp
+            const resumeAuto = () => {
+              document.removeEventListener('pointerdown', resumeAuto);
+              document.removeEventListener('keydown', resumeAuto);
+              if (isRestModalOpen()) {
+                restWarningAudio.currentTime = 0;
+                restWarningAudio.play().catch(() => {});
+              }
+            };
+            document.addEventListener('pointerdown', resumeAuto, { once: true });
+            document.addEventListener('keydown', resumeAuto, { once: true });
+          });
+        }
+      } catch (e) {}
+    }
+
+    function playRestWarningVoice() {
+      clearTimeout(restRepeatTimer);
+      restPlayCount = 1;
+      playRestWarningOnce();
+    }
+
+    function stopRestWarningVoice() {
+      clearTimeout(restRepeatTimer);
+      restRepeatTimer = null;
+      restPlayCount = REST_MAX_REPEATS;
+      try {
+        if (restWarningAudio) {
+          restWarningAudio.pause();
+          restWarningAudio.currentTime = 0;
+        }
+      } catch (e) {}
+    }
+
+    function showRestWarningModal() {
+      const ov = document.getElementById('rest-warn-overlay');
+      if (!ov || ov.classList.contains('active')) return;
+      if (['running', 'gate_approach', 'question', 'running_summit'].includes(state.phase)) {
+        state._prevPhaseBeforeRest = state.phase;
+        state.phase = 'paused';
+        if (typeof sfx === 'object' && sfx) sfx.setPaused(true);
+      } else {
+        state._prevPhaseBeforeRest = null;
+      }
+      ov.classList.add('active');
+      playRestWarningVoice(); // Tự động phát ngay & nhắc lại tối đa 3 lần
+    }
+
+    function closeRestWarningModal(snooze = true) {
+      const ov = document.getElementById('rest-warn-overlay');
+      if (ov) ov.classList.remove('active');
+      stopRestWarningVoice();
+      if (snooze) nextRestWarnAt = Date.now() + SESSION_SNOOZE_MS;
+      if (state._prevPhaseBeforeRest) {
+        state.phase = state._prevPhaseBeforeRest;
+        state._prevPhaseBeforeRest = null;
+        if (typeof sfx === 'object' && sfx) sfx.setPaused(false);
+      }
+    }
+
+    function attachModalCloseXButtons() {
+      const mapClose = [
+        ['lb-overlay', 'btn-lb-close'],
+        ['custom-overlay', 'btn-custom-close'],
+        ['help-overlay', 'btn-help-close'],
+        ['map-overlay', 'btn-map-close'],
+        ['pause-overlay', 'btn-resume'],
+        ['exit-overlay', 'btn-exit-cancel'],
+        ['coin-warn-overlay', 'btn-coin-warn-ok'],
+        ['victory-overlay', null],
+        ['energy-overlay', null],
+        ['admin-login-overlay', 'btn-admin-cancel'],
+        ['admin-panel-overlay', 'btn-admin-close'],
+        ['rest-warn-overlay', 'btn-rest-dismiss']
+      ];
+      mapClose.forEach(([ovId, btnId]) => {
+        const ov = document.getElementById(ovId);
+        if (!ov) return;
+        const card = ov.querySelector('.panel, .glass-card, .admin-panel, .map-card');
+        if (!card || card.querySelector('.modal-close-x')) return;
+        const xBtn = document.createElement('button');
+        xBtn.type = 'button';
+        xBtn.className = 'modal-close-x';
+        xBtn.setAttribute('aria-label', 'Đóng');
+        xBtn.setAttribute('title', 'Đóng (X)');
+        xBtn.textContent = '✕';
+        xBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (btnId) {
+            const target = document.getElementById(btnId);
+            if (target) { target.click(); return; }
+          }
+          ov.classList.remove('active');
+        });
+        card.appendChild(xBtn);
+      });
+
+      const restSaveBtn = document.getElementById('btn-rest-save-exit');
+      if (restSaveBtn) {
+        restSaveBtn.addEventListener('click', () => {
+          stopRestWarningVoice();
+          if (['running', 'paused', 'gate_approach', 'question', 'running_summit'].includes(state.phase) || state._prevPhaseBeforeRest) {
+            if (typeof saveCurrentProgress === 'function') saveCurrentProgress();
+          }
+          const ov = document.getElementById('rest-warn-overlay');
+          if (ov) ov.classList.remove('active');
+          state._prevPhaseBeforeRest = null;
+          nextRestWarnAt = Date.now() + SESSION_SNOOZE_MS;
+          if (typeof sfx === 'object' && sfx) { sfx.stopMusic && sfx.stopMusic(); sfx.setPaused(true); }
+          clearInterval(state.timerId);
+          state.phase = 'start';
+          document.getElementById('hud').classList.remove('active');
+          document.getElementById('start-screen').classList.add('active');
+          if (typeof updateStartSaveHint === 'function') updateStartSaveHint();
+          showToast('Hẹn gặp lại bạn sau nhé! Đừng quên nghỉ ngơi cho mắt!');
+        });
+      }
+      const restDismissBtn = document.getElementById('btn-rest-dismiss');
+      if (restDismissBtn) {
+        restDismissBtn.addEventListener('click', () => closeRestWarningModal(true));
+      }
+      const restReplayBtn = document.getElementById('btn-rest-replay-voice');
+      if (restReplayBtn) {
+        restReplayBtn.addEventListener('click', playRestWarningVoice);
+      }
+
+      // Nhấn phím Spacebar để bỏ qua nhắc nhở nghỉ ngơi
+      window.addEventListener('keydown', (e) => {
+        if (isRestModalOpen() && (e.code === 'Space' || e.key === ' ')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeRestWarningModal(true);
+        }
+      }, true);
+
+      // Kiểm tra mỗi 15 giây nếu người chơi đã sử dụng phần mềm quá 60 phút
+      setInterval(() => {
+        if (Date.now() >= nextRestWarnAt) {
+          showRestWarningModal();
+        }
+      }, 15000);
+    }
   </script>
 </body>
 </html>
