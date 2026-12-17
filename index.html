@@ -1547,6 +1547,7 @@
       <div class="hud-group">
         <span class="combo-badge" id="hud-combo">🔥 Combo x2</span>
         <div class="hud-pill"><span class="coin-icon">₫</span><span id="hud-coins">0</span></div>
+        <button class="hud-btn" id="btn-save-hud" title="Lưu chặng đang chơi để lần sau chơi tiếp" aria-label="Lưu tiến độ" style="background:rgba(16,185,129,0.85); border-color:rgba(110,231,183,0.75); color:#fff;">💾</button>
         <button class="hud-btn" id="btn-custom-hud" title="Chọn trang phục & trang bị" aria-label="Chọn trang phục">🎒</button>
         <button class="hud-btn" id="btn-map-hud" title="Bản đồ các ngôi làng & nhiệm vụ" aria-label="Bản đồ các ngôi làng">🗺️</button>
         <button class="hud-btn" id="btn-lb-hud" title="Bảng xếp hạng người chơi" aria-label="Bảng xếp hạng">🏆</button>
@@ -1587,11 +1588,18 @@
         <input type="text" id="player-name-input" class="text-input" maxlength="28" placeholder="Ví dụ: Nguyễn Thế Phương" />
       </div>
 
+      <div class="field-group" style="margin-top: 8px;">
+        <label class="field-label" for="player-pin-input">Mật khẩu / Mã PIN cá nhân (tránh trùng tên &amp; để lưu chặng)</label>
+        <input type="password" id="player-pin-input" class="text-input" maxlength="24" placeholder="Nhập mật khẩu bất kỳ để lưu riêng dữ liệu..." autocomplete="new-password" />
+      </div>
+      <div id="save-status-hint" style="font-size:0.78rem; color:#6ee7b7; font-weight:700; min-height:1.1em; margin: -4px 0 8px;"></div>
+
       <div id="journey-summary" style="font-size:0.84rem; color:#93c5fd; font-weight:700; margin-bottom:12px;">
         Hành trình gồm 10 chặng đường · 30 câu hỏi chinh phục
       </div>
 
       <button type="button" class="btn-primary" id="btn-start">Bắt Đầu Hành Trình 🚀</button>
+      <button type="button" class="btn-secondary" id="btn-continue-save" style="width:100%; margin-top:8px; display:none; border-color:rgba(16,185,129,0.7); color:#6ee7b7; font-weight:800;">▶️ Chơi tiếp bản đã lưu</button>
 
       <div class="start-meta">
         <span>⌨️ Phím 1–4 chọn đáp án</span>
@@ -2051,6 +2059,7 @@
         • <b>Esc / P</b>: Tạm dừng chơi, nhấn lần nữa để tiếp tục &nbsp;•&nbsp; <b>M</b>: Bật / tắt âm thanh
       </div>
 
+      <div style="text-align:center; font-size:0.88rem; font-weight:800; color:#fde047; margin:12px 0 10px; letter-spacing:0.02em;">Tác giả: Nguyễn Thế Phương</div>
       <button type="button" class="btn-primary" id="btn-help-close" style="margin-top:0;">Đã hiểu, chơi ngay! 🚀</button>
     </div>
   </div>
@@ -4050,10 +4059,191 @@
       if (hintEl) hintEl.style.display = state.phase === 'running' ? 'inline-block' : 'none';
     }
 
+    /* =========================================================================
+       LƯU & CHƠI TIẾP TIẾN ĐỘ (MẬT KHẨU RIÊNG BẰNG SALTED SHA-256 — TRÁNH TRÙNG TÊN)
+       ========================================================================= */
+    const STORAGE_KEY_SAVES = 'dldcn_3d_player_saves_v1';
+
+    function normalizePlayerName(name) {
+      return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function readAllSaves() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SAVES);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeAllSaves(map) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVES, JSON.stringify(map));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getPlayerProfileHash(name, pin) {
+      const n = normalizePlayerName(name);
+      const p = String(pin || '');
+      const hex = (typeof sha256Hex === 'function')
+        ? sha256Hex('DLDCN_PLAYER_v1$' + n + '|' + p)
+        : (n + '_' + p.length);
+      return hex.slice(0, 24);
+    }
+
+    function getPlayerPinHash(name, pin) {
+      const n = normalizePlayerName(name);
+      const p = String(pin || '');
+      return (typeof sha256Hex === 'function')
+        ? sha256Hex('DLDCN_PIN_v1$' + n + '$' + p)
+        : '';
+    }
+
+    function findSaveByNameAndPin(name, pin) {
+      const n = normalizePlayerName(name);
+      if (!n) return null;
+      const all = readAllSaves();
+      const key = getPlayerProfileHash(n, pin);
+      if (all[key]) return { key, save: all[key], sameNameOtherPin: false };
+      const sameNameOtherPin = Object.values(all).some(s => s && normalizePlayerName(s.name) === n);
+      return { key, save: null, sameNameOtherPin };
+    }
+
+    function updateStartSaveHint() {
+      const nameVal = (document.getElementById('player-name-input').value || '').trim();
+      const pinVal = (document.getElementById('player-pin-input').value || '').trim();
+      const hintEl = document.getElementById('save-status-hint');
+      const contBtn = document.getElementById('btn-continue-save');
+      if (!hintEl || !contBtn) return;
+
+      if (!nameVal) {
+        hintEl.textContent = '';
+        contBtn.style.display = 'none';
+        return;
+      }
+      const res = findSaveByNameAndPin(nameVal, pinVal);
+      if (res && res.save) {
+        const s = res.save;
+        const stName = (STAGES_DATA[s.stageIdx] && STAGES_DATA[s.stageIdx].name) || ('Chặng ' + ((s.stageIdx || 0) + 1));
+        hintEl.style.color = '#6ee7b7';
+        hintEl.textContent = `💾 Đã tìm thấy bản lưu: Chặng ${(s.stageIdx || 0) + 1} (${stName}) · ${s.coins || 0} xu`;
+        contBtn.style.display = 'block';
+        contBtn.textContent = `▶️ Chơi tiếp Chặng ${(s.stageIdx || 0) + 1} (${s.coins || 0} xu)`;
+      } else if (res && res.sameNameOtherPin) {
+        hintEl.style.color = '#fde68a';
+        hintEl.textContent = '⚠️ Đã có người trùng tên với mật khẩu khác. Nhập đúng mật khẩu cũ để chơi tiếp, hoặc dùng mật khẩu riêng để tách dữ liệu!';
+        contBtn.style.display = 'none';
+      } else if (pinVal) {
+        hintEl.style.color = '#93c5fd';
+        hintEl.textContent = '🆕 Hồ sơ mới — dữ liệu & bản lưu sẽ được bảo vệ bằng mật khẩu này.';
+        contBtn.style.display = 'none';
+      } else {
+        hintEl.style.color = '#cbd5e1';
+        hintEl.textContent = '💡 Nên đặt mật khẩu cá nhân để tránh trùng tên & lưu được chặng đang chơi.';
+        contBtn.style.display = 'none';
+      }
+    }
+
+    function saveCurrentProgress() {
+      const name = (state.playerName || '').trim();
+      if (!name) {
+        showToast('Hãy nhập tên người chơi trước khi lưu!', true);
+        return false;
+      }
+      const pin = state.playerPin || (document.getElementById('player-pin-input').value || '').trim();
+      if (!pin) {
+        showToast('Vui lòng đặt mật khẩu cá nhân ở màn hình chính để lưu riêng không bị trùng tên!', true);
+        return false;
+      }
+      const key = getPlayerProfileHash(name, pin);
+      const all = readAllSaves();
+      all[key] = {
+        name,
+        pinHash: getPlayerPinHash(name, pin),
+        stageIdx: state.stageIdx || 0,
+        stageTimeLeft: Math.max(0, Number(state.stageTimeLeft) || STAGE_DURATION_SEC),
+        coins: state.coins || 0,
+        lives: Math.max(1, state.lives || state.maxLives),
+        combo: state.combo || 0,
+        correctCount: state.correctCount || 0,
+        answeredCount: state.answeredCount || 0,
+        elapsedSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
+        avatar: (typeof avatarCfg === 'object' && avatarCfg) ? { ...avatarCfg } : null,
+        savedAt: new Date().toISOString()
+      };
+      if (writeAllSaves(all)) {
+        const stNum = (state.stageIdx || 0) + 1;
+        showFloatText(`💾 Đã lưu Chặng ${stNum}!`, 'combo');
+        showToast(`Đã lưu tiến độ của ${name}: Chặng ${stNum} (${state.coins} xu)!`);
+        sfx.sparkle();
+        return true;
+      }
+      showToast('Không lưu được vào bộ nhớ trình duyệt.', true);
+      return false;
+    }
+
+    function loadSavedProgressAndResume() {
+      const nameVal = (document.getElementById('player-name-input').value || '').trim();
+      const pinVal = (document.getElementById('player-pin-input').value || '').trim();
+      if (!nameVal) { showToast('Hãy nhập tên người chơi!', true); return; }
+      const res = findSaveByNameAndPin(nameVal, pinVal);
+      if (!res || !res.save) {
+        showToast('Không tìm thấy bản lưu khớp với tên và mật khẩu này!', true);
+        return;
+      }
+      const s = res.save;
+      sfx.unlock();
+      state.playerName = s.name || nameVal;
+      state.playerPin = pinVal;
+      state.stages = buildActiveStages();
+      state.stageIdx = Math.max(0, Math.min(state.stages.length - 1, Number(s.stageIdx) || 0));
+      state.stageTimeLeft = Math.max(15, Number(s.stageTimeLeft) || STAGE_DURATION_SEC);
+      state.stageQuizQueue = [];
+      state.stageQIdx = 0;
+      state.questionSource = 'gate';
+      state.coins = Math.max(0, Number(s.coins) || 0);
+      state.lives = Math.max(1, Math.min(state.maxLives, Number(s.lives) || state.maxLives));
+      state.combo = Math.max(0, Number(s.combo) || 0);
+      state.correctCount = Math.max(0, Number(s.correctCount) || 0);
+      state.answeredCount = Math.max(0, Number(s.answeredCount) || 0);
+      state.savedElapsedOffset = Math.max(0, Number(s.elapsedSec) || 0);
+      state.startTimeMs = Date.now();
+      state.isAnswered = false;
+      if (s.avatar && typeof avatarCfg === 'object') {
+        Object.assign(avatarCfg, s.avatar);
+        if (typeof applyAvatarToStudent === 'function') applyAvatarToStudent();
+      }
+      steerKeys.left = false;
+      steerKeys.right = false;
+      clearInterval(state.timerId);
+
+      ['start-screen', 'victory-overlay', 'pause-overlay', 'energy-overlay', 'question-overlay', 'lb-overlay', 'help-overlay', 'map-overlay', 'custom-overlay'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      document.getElementById('hud').classList.add('active');
+
+      rebuildWorld();
+      const curSt = state.stages[state.stageIdx];
+      state.phase = 'running';
+      sfx.setPaused(false);
+      sfx.playStageMusic(curSt.id);
+      updateHUD();
+      showStageBanner(curSt.id, state.stages.length, curSt.name, curSt.icon);
+      showToast(`Chào mừng ${state.playerName} quay lại Chặng ${curSt.id} (${state.coins} xu)!`);
+    }
+
     function startGame() {
       sfx.unlock();
       const nameInput = document.getElementById('player-name-input').value.trim();
       state.playerName = nameInput || 'Thí sinh Công nghệ';
+      state.playerPin = (document.getElementById('player-pin-input').value || '').trim();
+      state.savedElapsedOffset = 0;
 
       state.stages = buildActiveStages();
       state.stageIdx = 0;
@@ -4425,6 +4615,11 @@
         playedAt: new Date().toISOString()
       };
       const pos = addLeaderboardEntry(entry);
+      if (state.playerName && state.playerPin) {
+        const allSaves = readAllSaves();
+        const k = getPlayerProfileHash(state.playerName, state.playerPin);
+        if (allSaves[k]) { delete allSaves[k]; writeAllSaves(allSaves); }
+      }
       document.getElementById('vic-rank-pos').textContent = `🏅 Xếp hạng hiện tại: Hạng #${pos} / ${leaderboardData.players.length} người chơi`;
       if (getGSheetUrl() && !String(state.playerName || '').includes('Admin (Kiểm tra)')) {
         submitEntryToGSheet(entry, true).then(ok => {
@@ -5767,7 +5962,19 @@
         renderAvatarUI();
         document.getElementById('custom-overlay').classList.add('active');
       });
-      const btnCustomHud = document.getElementById('btn-custom-hud');
+      const btnSaveHud = document.getElementById('btn-save-hud');
+      if (btnSaveHud) {
+        btnSaveHud.addEventListener('click', saveCurrentProgress);
+      }
+      const btnContSave = document.getElementById('btn-continue-save');
+      if (btnContSave) {
+        btnContSave.addEventListener('click', loadSavedProgressAndResume);
+      }
+      const nameInpSave = document.getElementById('player-name-input');
+      const pinInpSave = document.getElementById('player-pin-input');
+      if (nameInpSave) nameInpSave.addEventListener('input', updateStartSaveHint);
+      if (pinInpSave) pinInpSave.addEventListener('input', updateStartSaveHint);
+            const btnCustomHud = document.getElementById('btn-custom-hud');
       if (btnCustomHud) {
         btnCustomHud.addEventListener('click', () => {
           if (['running', 'gate_approach', 'question', 'running_summit'].includes(state.phase)) {
@@ -5813,6 +6020,7 @@
         document.getElementById('start-screen').classList.add('active');
         state.phase = 'start';
         state.prevPhaseBeforeExit = null;
+        updateStartSaveHint();
         showToast('Đã thoát về màn hình chính.');
       };
       const openExitModal = () => {
