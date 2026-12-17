@@ -1660,6 +1660,7 @@
       <div id="energy-note" style="font-size:0.84rem; color:#fde68a; font-weight:700; margin:-4px 0 10px; min-height:1.1em;"></div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" class="btn-primary" id="btn-recover" style="margin-top:0;">❤️ Phục hồi sức khỏe (-50 xu)</button>
+        <button type="button" class="btn-secondary" id="btn-retry-village" style="border-color:rgba(56,189,248,0.75); color:#7dd3fc; font-weight:800;">↩️ Chơi lại từ ngôi làng gần nhất</button>
         <button type="button" class="btn-secondary" id="btn-restart-energy">Chơi lại từ đầu</button>
         <button type="button" class="btn-secondary" id="btn-exit-energy">✕ Thoát về màn hình chính</button>
       </div>
@@ -1676,6 +1677,16 @@
         <button type="button" class="btn-primary" id="btn-exit-confirm" style="margin-top:0; background:linear-gradient(180deg,#ef4444,#b91c1c); box-shadow:0 5px 0 #7f1d1d;">✕ Thoát game</button>
         <button type="button" class="btn-secondary" id="btn-exit-cancel">Chơi tiếp</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Not Enough Coins Warning Modal (in-page) -->
+  <div id="coin-warn-overlay" class="overlay" style="z-index: 75;">
+    <div class="panel" style="max-width: 390px;">
+      <div style="font-size: 2.4rem; margin-bottom: 4px;">💰</div>
+      <h2 class="panel-title" style="font-size: 1.4rem; color:#fde047;" id="coin-warn-title">Không đủ xu!</h2>
+      <p class="panel-subtitle" id="coin-warn-msg">Bạn không đủ xu để sử dụng tính năng này.</p>
+      <button type="button" class="btn-primary" id="btn-coin-warn-ok" style="margin-top:0;">Đã hiểu</button>
     </div>
   </div>
 
@@ -4180,6 +4191,20 @@
         const stNum = (state.stageIdx || 0) + 1;
         showFloatText(`💾 Đã lưu Chặng ${stNum}!`, 'combo');
         showToast(`Đã lưu tiến độ của ${name}: Chặng ${stNum} (${state.coins} xu)!`);
+        if (getGSheetUrl() && !String(name).includes('Admin (Kiểm tra)')) {
+          const saveSnap = {
+            name,
+            coins: state.coins,
+            correct: state.correctCount,
+            totalQuestions: state.answeredCount,
+            accuracy: state.answeredCount ? Math.round((state.correctCount / state.answeredCount) * 100) : 0,
+            durationSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
+            rankTitle: `Đã lưu Chặng ${stNum}`,
+            playedAt: new Date().toISOString()
+          };
+          addLeaderboardEntry(saveSnap);
+          submitEntryToGSheet(saveSnap, true);
+        }
         sfx.sparkle();
         return true;
       }
@@ -4422,6 +4447,18 @@
       t.classList.toggle('urgent', state.timeLeft <= 6);
     }
 
+    function showCoinWarning(featureName, requiredCoins) {
+      const have = Math.max(0, Number(state.coins) || 0);
+      const miss = Math.max(0, requiredCoins - have);
+      const tEl = document.getElementById('coin-warn-title');
+      const mEl = document.getElementById('coin-warn-msg');
+      const oEl = document.getElementById('coin-warn-overlay');
+      if (tEl) tEl.textContent = `Không đủ xu (${featureName})`;
+      if (mEl) mEl.innerHTML = `Bạn đang có <strong>${have} xu</strong>, cần <strong>${requiredCoins} xu</strong> (còn thiếu <strong>${miss} xu</strong>) để sử dụng <strong>${featureName}</strong>.<br>Hãy chạy nhặt thêm xu hoặc trả lời đúng câu hỏi nhé!`;
+      if (oEl) oEl.classList.add('active');
+      sfx.wrong();
+    }
+
     function useHint() {
       if (state.phase !== 'question' || state.isAnswered || state.hintUsedThisQ) return;
       if (state.coins >= 10) {
@@ -4430,6 +4467,7 @@
         updateHUD();
       } else {
         showFloatText('Cần 10 xu!', 'error');
+        showCoinWarning('Gợi ý 50/50', 10);
         return;
       }
       state.hintUsedThisQ = true;
@@ -4570,6 +4608,21 @@
         if (activeGate) { worldGroup.remove(activeGate.group); activeGate = null; }
         state.phase = 'running';
         updateHUD();
+        // Tự động đồng bộ tiến độ lên Google Sheets sau khi vượt mỗi ngôi làng
+        if (getGSheetUrl() && state.playerName && !String(state.playerName).includes('Admin (Kiểm tra)')) {
+          const snap = {
+            name: state.playerName,
+            coins: state.coins,
+            correct: state.correctCount,
+            totalQuestions: state.answeredCount,
+            accuracy: state.answeredCount ? Math.round((state.correctCount / state.answeredCount) * 100) : 0,
+            durationSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
+            rankTitle: `Đang tới Chặng ${state.stageIdx + 1}`,
+            playedAt: new Date().toISOString()
+          };
+          addLeaderboardEntry(snap);
+          submitEntryToGSheet(snap, true);
+        }
       } else {
         if (activeGate) { worldGroup.remove(activeGate.group); activeGate = null; }
         clearDynamicObjects();
@@ -4816,7 +4869,8 @@
                   if (noteEl) noteEl.textContent = 'Sau khi phục hồi bạn sẽ còn ' + (state.coins - 50) + ' xu.';
                 } else {
                   if (recBtn) { recBtn.disabled = true; recBtn.style.opacity = '0.55'; }
-                  if (noteEl) noteEl.textContent = 'Không đủ 50 xu để phục hồi. Hãy chơi lại để tích lũy thêm xu nhé!';
+                  const nearestVillage = (state.stages[state.stageIdx] && state.stages[state.stageIdx].name) || ('Chặng ' + ((state.stageIdx || 0) + 1));
+                  if (noteEl) noteEl.textContent = 'Không đủ 50 xu để phục hồi (thiếu ' + (50 - state.coins) + ' xu). Hãy chơi lại từ ngôi làng gần nhất: ' + nearestVillage + '!';
                 }
                 document.getElementById('energy-overlay').classList.add('active');
                 updateHUD();
@@ -5139,19 +5193,33 @@
       const url = getGSheetUrl();
       if (!url || !url.startsWith('https://script.google.com/')) return false;
       const stEl = document.getElementById('gsheet-status');
+      const payloadStr = JSON.stringify({ action: 'add', entry });
       try {
-        // Use text/plain to avoid CORS preflight OPTIONS on Google Apps Script Web App
+        // Try standard CORS POST first (text/plain avoids OPTIONS preflight)
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'add', entry })
+          redirect: 'follow',
+          body: payloadStr
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (!silent && stEl) stEl.textContent = '✅ Đã gửi điểm lên Google Sheets!';
         return true;
       } catch (err) {
-        if (!silent && stEl) stEl.textContent = '❌ Không gửi được lên Google Sheets: ' + (err.message || err);
-        return false;
+        // Fallback: Apps Script 302 redirect sometimes triggers CORS read block even though write succeeds
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payloadStr
+          });
+          if (!silent && stEl) stEl.textContent = '✅ Đã gửi điểm lên Google Sheets (chế độ nền).';
+          return true;
+        } catch (err2) {
+          if (!silent && stEl) stEl.textContent = '❌ Không gửi được lên Google Sheets: ' + (err2.message || err2);
+          return false;
+        }
       }
     }
 
@@ -5195,17 +5263,30 @@
         return;
       }
       if (stEl) stEl.textContent = `Đang đẩy ${list.length} bản ghi lên Google Sheets...`;
+      const bulkBody = JSON.stringify({ action: 'bulk', players: list });
       try {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'bulk', players: list })
+          redirect: 'follow',
+          body: bulkBody
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (stEl) stEl.textContent = `✅ Đã đồng bộ ${list.length} bản ghi lên Google Sheets!`;
         showToast('Đã đồng bộ bảng xếp hạng lên Google Sheets!');
       } catch (err) {
-        if (stEl) stEl.textContent = '❌ Lỗi đẩy lên Google Sheets: ' + (err.message || err);
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bulkBody
+          });
+          if (stEl) stEl.textContent = `✅ Đã gửi ${list.length} bản ghi lên Google Sheets (chế độ nền). Hãy bấm Đọc từ Sheets để kiểm tra!`;
+          showToast('Đã gửi dữ liệu lên Google Sheets!');
+        } catch (err2) {
+          if (stEl) stEl.textContent = '❌ Lỗi đẩy lên Google Sheets: ' + (err2.message || err2);
+        }
       }
     }
     let leaderboardData = {
@@ -5978,6 +6059,10 @@
       if (btnCustomHud) {
         btnCustomHud.addEventListener('click', () => {
           if (['running', 'gate_approach', 'question', 'running_summit'].includes(state.phase)) {
+            if (state.coins < 10) {
+              showCoinWarning('Đổi trang phục', 10);
+              return;
+            }
             state.prevPhaseBeforeCustom = state.phase;
             state.phase = 'paused';
             sfx.setPaused(true);
@@ -6032,7 +6117,25 @@
         document.getElementById('exit-overlay').classList.add('active');
       };
       document.getElementById('btn-exit-hud').addEventListener('click', openExitModal);
-      document.getElementById('btn-exit-energy').addEventListener('click', exitToHome);
+      document.getElementById('btn-coin-warn-ok').addEventListener('click', () => {
+        document.getElementById('coin-warn-overlay').classList.remove('active');
+      });
+      document.getElementById('btn-retry-village').addEventListener('click', () => {
+        document.getElementById('energy-overlay').classList.remove('active');
+        state.lives = state.maxLives;
+        state.stageTimeLeft = STAGE_DURATION_SEC;
+        state.combo = 0;
+        playerPos.invuln = 1.6;
+        rebuildWorld();
+        const curSt = state.stages[state.stageIdx] || state.stages[0];
+        state.phase = 'running';
+        sfx.setPaused(false);
+        sfx.playStageMusic(curSt.id);
+        updateHUD();
+        showStageBanner(curSt.id, state.stages.length, curSt.name, curSt.icon);
+        showToast(`Chơi lại từ ngôi làng gần nhất: ${curSt.name}`);
+      });
+            document.getElementById('btn-exit-energy').addEventListener('click', exitToHome);
       document.getElementById('btn-exit-confirm').addEventListener('click', exitToHome);
       document.getElementById('btn-exit-cancel').addEventListener('click', () => {
         document.getElementById('exit-overlay').classList.remove('active');
@@ -6878,6 +6981,7 @@
         img.src = 'icon.ico';
       })();
       loadCustomQuestions();
+      if (typeof getGSheetUrl === 'function' && getGSheetUrl()) { pullFromGSheet(true); }
       loadLeaderboardLocal();
       updateStartModeLabels();
       bindEvents();
