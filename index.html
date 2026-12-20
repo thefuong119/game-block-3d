@@ -1613,6 +1613,30 @@
     .face-card-price.owned { color: #6ee7b7; }
     .overlay .panel, .overlay .glass-card, .overlay .admin-panel, .overlay .map-card {
       position: relative;
+      max-height: 94vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 16px 20px !important;
+    }
+    .overlay .panel::-webkit-scrollbar,
+    .overlay .glass-card::-webkit-scrollbar,
+    .overlay .admin-panel::-webkit-scrollbar,
+    .overlay .map-card::-webkit-scrollbar {
+      display: none;
+    }
+    #start-screen .panel { max-width: 470px; padding: 14px 20px !important; }
+    #start-screen .panel-title { font-size: clamp(1.5rem, 3.2vw, 2.05rem); margin-bottom: 8px; }
+    #start-screen .field-group { margin-bottom: 6px; }
+    #custom-overlay .panel { max-width: 680px; padding: 14px 18px !important; }
+    #face-picker-overlay .panel { max-width: 560px; padding: 14px 18px !important; }
+    #help-overlay .panel { max-width: 780px; padding: 14px 18px !important; }
+    #help-overlay .help-grid { gap: 8px; margin-bottom: 8px; }
+    #help-overlay .help-item { padding: 8px 10px; font-size: 0.84rem; line-height: 1.42; }
+    #lb-overlay .panel { max-width: 680px; padding: 14px 18px !important; }
+    #map-overlay .map-card { max-width: 820px; padding: 14px 18px !important; }
+    @media (min-width: 720px) {
+      #custom-overlay .panel .face-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+      #face-picker-overlay .panel .face-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     }
     .modal-close-x {
       position: absolute;
@@ -1638,6 +1662,38 @@
     .modal-close-x:hover {
       background: #dc2626;
       transform: scale(1.08);
+    }
+    .subject-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .subject-pick-btn {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.68);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .subject-pick-btn:hover {
+      border-color: rgba(125, 211, 252, 0.75);
+      background: rgba(30, 41, 59, 0.88);
+      transform: translateY(-1px);
+    }
+    .subject-pick-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(37, 99, 235, 0.9));
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.25);
     }
     .avatar-upload-bar {
       display: flex; align-items: center; gap: 10px;
@@ -1694,6 +1750,17 @@
       filter: brightness(1.1);
     }
   </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
   <div id="game-container"></div>
@@ -1753,9 +1820,21 @@
 
       <div class="field-group" style="margin-top: 8px;">
         <label class="field-label" for="player-pin-input">🔑 Mật khẩu</label>
-        <input type="password" id="player-pin-input" class="text-input" maxlength="24" placeholder="••••••" autocomplete="new-password" />
+        <input type="password" id="player-pin-input" class="text-input" minlength="6" maxlength="24" placeholder="Ít nhất 6 ký tự..." autocomplete="new-password" />
       </div>
       <div id="save-status-hint" style="font-size:0.78rem; color:#6ee7b7; font-weight:700; min-height:1.1em; margin: -4px 0 8px;"></div>
+
+      <div class="field-group" style="margin-bottom: 10px;">
+        <span class="field-label">📚 Môn học</span>
+        <div class="subject-pick-grid" id="player-subject-grid">
+          <button type="button" class="subject-pick-btn active" data-subject="tinhoc">💻 Tin học</button>
+          <button type="button" class="subject-pick-btn" data-subject="toan">🔢 Toán</button>
+          <button type="button" class="subject-pick-btn" data-subject="khtn">🧪 KHTN</button>
+          <button type="button" class="subject-pick-btn" data-subject="tienganh">🌐 Tiếng Anh</button>
+          <button type="button" class="subject-pick-btn" data-subject="nguvan">📜 Ngữ văn</button>
+          <button type="button" class="subject-pick-btn" data-subject="lsdl">🏛️ LS &amp; ĐL</button>
+        </div>
+      </div>
 
       <div id="journey-summary" style="font-size:0.84rem; color:#93c5fd; font-weight:700; margin-bottom:12px;">
         🗺️ 10 chặng · 🏆 Cúp Vàng
@@ -1983,8 +2062,11 @@
           </div>
           <div class="sync-actions" style="margin-top:0;">
             <button type="button" class="btn-primary" id="btn-save-stage-meta" style="width:auto; padding:8px 16px; font-size:0.86rem; margin:0;">💾 Lưu tên &amp; nội dung làng</button>
-            <button type="button" class="btn-secondary" id="btn-reset-stage-meta" style="font-size:0.82rem; padding:7px 12px;">↺ Khôi phục tên mặc định</button>
+            <button type="button" class="btn-secondary" id="btn-reset-stage-meta" style="font-size:0.82rem; padding:7px 12px;">↺ Khôi phục mặc định</button>
+            <button type="button" class="btn-secondary" id="btn-gh-q-pull" style="font-size:0.82rem; padding:7px 12px; border-color:#38bdf8; color:#7dd3fc;">📥 Nạp GitHub</button>
+            <button type="button" class="btn-primary" id="btn-gh-q-push" style="width:auto; padding:7px 14px; font-size:0.82rem; margin:0; background:linear-gradient(135deg,#0284c7,#2563eb);">📤 Đẩy GitHub</button>
           </div>
+          <div id="gh-q-status" style="font-size:0.76rem; color:#93c5fd; margin-top:6px;"></div>
         </div>
 
         <div id="admin-q-list" class="admin-q-list"></div>
@@ -3635,6 +3717,7 @@
       trophyGroup = null;
 
       const st = state.stages[state.stageIdx] || state.stages[0];
+      applySubjectScenery(activeSubjectKey);
       roadGroup = new THREE.Group();
       roadMat = new THREE.MeshStandardMaterial({ color: st.roadColor, roughness: 0.65, metalness: 0.12 });
       const road = new THREE.Mesh(new THREE.BoxGeometry(ROAD_WIDTH, 0.8, 170), roadMat);
@@ -4396,9 +4479,13 @@
         hintEl.style.color = '#fde68a';
         hintEl.textContent = '⚠️ Đã có người trùng tên với mật khẩu khác. Nhập đúng mật khẩu cũ để chơi tiếp, hoặc dùng mật khẩu riêng để tách dữ liệu!';
         contBtn.style.display = 'none';
+      } else if (pinVal && pinVal.length < 6) {
+        hintEl.style.color = '#fca5a5';
+        hintEl.textContent = `⚠️ Mật khẩu cần ít nhất 6 ký tự (${pinVal.length}/6)`;
+        contBtn.style.display = 'none';
       } else if (pinVal) {
         hintEl.style.color = '#93c5fd';
-        hintEl.textContent = '🆕 Hồ sơ mới — dữ liệu & bản lưu sẽ được bảo vệ bằng mật khẩu này.';
+        hintEl.textContent = '✅ Hồ sơ mới sẵn sàng';
         contBtn.style.display = 'none';
       } else {
         hintEl.style.color = '#cbd5e1';
@@ -4490,6 +4577,13 @@
       const nameVal = (document.getElementById('player-name-input').value || '').trim();
       const pinVal = (document.getElementById('player-pin-input').value || '').trim();
       if (!nameVal && !preloadedSave) { showToast('Hãy nhập tên người chơi!', true); return; }
+      if (!preloadedSave && pinVal.length < 6) {
+        showToast('🔑 Mật khẩu phải có ít nhất 6 ký tự!', true);
+        const pinEl = document.getElementById('player-pin-input');
+        if (pinEl) pinEl.focus();
+        return;
+      }
+      autoEnterFullscreen();
       let s = (preloadedSave && typeof preloadedSave === 'object' && typeof preloadedSave.stageIdx !== 'undefined') ? preloadedSave : null;
       if (!s) {
         const res = findSaveByNameAndPin(nameVal, pinVal);
@@ -4549,11 +4643,26 @@
       showToast(`Chào mừng ${state.playerName} quay lại Chặng ${curSt.id} — ${curSt.name} (${state.coins} xu)!`);
     }
 
+    function autoEnterFullscreen() {
+      try {
+        if (!document.fullscreenElement && document.documentElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
     async function startGame(forceRestart = false) {
       sfx.unlock();
       const nameInput = document.getElementById('player-name-input').value.trim();
       const pinInput = (document.getElementById('player-pin-input').value || '').trim();
       const isForce = (forceRestart === true);
+      if (!isForce && pinInput.length < 6) {
+        showToast('🔑 Mật khẩu phải có ít nhất 6 ký tự!', true);
+        const pinEl = document.getElementById('player-pin-input');
+        if (pinEl) { pinEl.focus(); }
+        return;
+      }
+      autoEnterFullscreen();
 
       // Khi đăng nhập lại bằng nút BẮT ĐẦU (không phải nút Chơi lại từ đầu), tự động nạp đúng ngôi làng & điểm số đã lưu
       if (!isForce && nameInput && pinInput) {
@@ -4712,6 +4821,7 @@
       document.getElementById('quiz-level-badge').style.display = 'none';
       document.getElementById('quiz-question').textContent = qObj.q;
 
+      typesetMath(document.getElementById('question-overlay'));
       const hintBtn = document.getElementById('btn-hint');
       const hintCostEl = document.getElementById('hint-cost');
       hintCostEl.textContent = '10 xu';
@@ -5824,6 +5934,128 @@
 
     function normalizeGitHubPath(raw) {
       return String(raw || '').trim().replace(/^\/+/, '') || 'player.json';
+    }
+
+    async function pullQuestionsFromGitHub() {
+      if (!adminState.authenticated) { showToast('Chỉ Admin mới dùng được chức năng này!', true); return; }
+      const repoInput = document.getElementById('gh-repo');
+      const repo = normalizeGitHubRepo(repoInput ? repoInput.value : '');
+      const branch = (document.getElementById('gh-branch') && document.getElementById('gh-branch').value.trim()) || 'main';
+      const stEl = document.getElementById('gh-q-status');
+      if (!repo) {
+        if (stEl) stEl.textContent = '⚠️ Vui lòng nhập kho GitHub (owner/repo) ở tab BackEnd trước.';
+        return;
+      }
+      if (stEl) stEl.textContent = 'Đang nạp question.json (môn học, phân cảnh & câu hỏi) từ GitHub...';
+      try {
+        const url = `https://raw.githubusercontent.com/${repo}/${branch}/question.json?t=${Date.now()}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json.subjects && typeof json.subjects === 'object') {
+          EXTERNAL_SUBJECT_BANKS = json.subjects;
+        }
+        if (json.subjectKey) applySubjectScenery(json.subjectKey);
+        if (json.subjectName || Array.isArray(json.stages)) {
+          applyStageMetaFromObject({
+            subjectKey: json.subjectKey || activeSubjectKey,
+            subjectName: json.subjectName || appSubjectName,
+            stages: json.stages || []
+          });
+          saveCustomStageMeta();
+        }
+        if (Array.isArray(json.stages)) {
+          json.stages.forEach((s, i) => {
+            const idx = s && s.id ? (Number(s.id) - 1) : i;
+            if (idx >= 0 && idx < STAGES_DATA.length && s && Array.isArray(s.questions) && s.questions.length) {
+              STAGES_DATA[idx].questions = s.questions.map(q => ({
+                q: q.q || q.question || '',
+                options: Array.isArray(q.options) ? q.options.slice(0, 4) : ['', '', '', ''],
+                answer: Number(q.answer) || 0,
+                level: q.level || 'CHUNG'
+              }));
+            }
+          });
+          if (typeof saveCustomQuestions === 'function') saveCustomQuestions();
+        }
+        if (typeof refreshMetaUI === 'function') refreshMetaUI();
+        if (typeof renderAdminQuestionList === 'function') renderAdminQuestionList();
+        if (typeof rebuildWorld === 'function') rebuildWorld();
+        if (stEl) stEl.textContent = `✅ Đã nạp thành công môn "${appSubjectName}" từ GitHub!`;
+        showToast(`✅ Đã nạp câu hỏi & phân cảnh môn ${appSubjectName}!`);
+      } catch (err) {
+        if (stEl) stEl.textContent = '❌ Không nạp được question.json: ' + err.message;
+      }
+    }
+
+    async function pushQuestionsToGitHub() {
+      if (!adminState.authenticated) { showToast('Chỉ Admin mới dùng được chức năng này!', true); return; }
+      const repoInput = document.getElementById('gh-repo');
+      const repo = normalizeGitHubRepo(repoInput ? repoInput.value : '');
+      const branch = (document.getElementById('gh-branch') && document.getElementById('gh-branch').value.trim()) || 'main';
+      const token = (document.getElementById('gh-token') && document.getElementById('gh-token').value.trim()) || '';
+      const stEl = document.getElementById('gh-q-status');
+      if (!repo) {
+        if (stEl) stEl.textContent = '⚠️ Vui lòng nhập kho GitHub (owner/repo) ở tab BackEnd.';
+        return;
+      }
+      if (!token) {
+        if (stEl) stEl.textContent = '⚠️ Vui lòng nhập/mở khóa GitHub PAT ở tab BackEnd trước khi đẩy lên.';
+        return;
+      }
+      if (stEl) stEl.textContent = 'Đang đẩy question.json (môn học, phân cảnh & câu hỏi) lên GitHub...';
+      const payloadObj = {
+        game: 'Đường Lên Đỉnh Công Nghệ 3D',
+        subjectKey: activeSubjectKey,
+        subjectName: appSubjectName,
+        version: '3.0',
+        updatedAt: new Date().toISOString(),
+        stages: STAGES_DATA.map(st => ({
+          id: st.id,
+          name: st.name,
+          icon: st.icon,
+          topic: st.topic || '',
+          mission: st.mission || '',
+          questions: (st.questions || []).map(q => ({
+            q: q.q,
+            options: q.options,
+            answer: q.answer,
+            level: q.level || 'CHUNG'
+          }))
+        }))
+      };
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/question.json`;
+        let sha = '';
+        const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
+        });
+        if (chk.ok) {
+          const info = await chk.json();
+          sha = info.sha || '';
+        }
+        const rawStr = JSON.stringify(payloadObj, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(rawStr)));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `Cập nhật câu hỏi & phân cảnh môn ${appSubjectName}`,
+            content: contentB64,
+            branch,
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+        if (stEl) stEl.textContent = `✅ Đã đẩy question.json (${appSubjectName}) lên GitHub!`;
+        showToast(`✅ Đã đẩy câu hỏi & phân cảnh lên GitHub!`);
+      } catch (err) {
+        if (stEl) stEl.textContent = '❌ Không đẩy được lên GitHub: ' + err.message;
+      }
     }
 
     async function pullFromGitHub() {
@@ -7140,6 +7372,81 @@
     const STORAGE_KEY_STAGE_META = 'dldcn_3d_custom_meta_v1';
     let appSubjectName = 'Tin học & Công nghệ';
     const DEFAULT_STAGE_META_BACKUP = STAGES_DATA.map(st => ({ name: st.name, icon: st.icon, topic: '', mission: '' }));
+    let activeSubjectKey = 'tinhoc';
+    const SUBJECT_SCENERY = {
+      tinhoc:   { sky: 0x38bdf8, fog: 0x7dd3fc, road: 0x1e293b, rail: 0x22d3ee, label: 'Xanh Công Nghệ' },
+      toan:     { sky: 0x0284c7, fog: 0x93c5fd, road: 0x1e3a5f, rail: 0xfacc15, label: 'Xanh Hoàng Kim Hình Học' },
+      khtn:     { sky: 0x10b981, fog: 0x6ee7b7, road: 0x164e63, rail: 0x34d399, label: 'Xanh Ngọc Phòng Thí Nghiệm' },
+      tienganh: { sky: 0x6366f1, fog: 0xa5b4fc, road: 0x312e81, rail: 0xf472b6, label: 'Tím Quốc Tế London' },
+      nguvan:   { sky: 0xf59e0b, fog: 0xfde68a, road: 0x451a03, rail: 0xfb923c, label: 'Hoàng Hôn Văn Chương' },
+      lsdl:     { sky: 0xea580c, fog: 0xfdba74, road: 0x3f2a1d, rail: 0xfde047, label: 'Non Sông Gấm Vóc' }
+    };
+    const SUBJECT_QUESTION_BANKS = {
+      "toan": [{"stageId": 1, "question": "Kết quả của phép tính 2³ + 4 × 3 là bao nhiêu?", "options": ["20", "18", "36", "14"], "answer": 0}, {"stageId": 1, "question": "Số nào sau đây chia hết cho cả 2 và 5?", "options": ["25", "130", "42", "75"], "answer": 1}, {"stageId": 2, "question": "Phân số rút gọn của 12/18 là:", "options": ["3/4", "4/9", "2/3", "6/9"], "answer": 2}, {"stageId": 2, "question": "Kết quả của 1/2 + 1/4 là:", "options": ["2/6", "1/8", "2/4", "3/4"], "answer": 3}, {"stageId": 3, "question": "Kết quả của 2,5 × 4 là:", "options": ["10", "8,5", "100", "9"], "answer": 0}, {"stageId": 3, "question": "Làm tròn số 3,67 đến chữ số thập phân thứ nhất được:", "options": ["3,6", "3,7", "4,0", "3,5"], "answer": 1}, {"stageId": 4, "question": "Tìm x biết x + 7 = 15:", "options": ["x = 22", "x = 7", "x = 8", "x = 9"], "answer": 2}, {"stageId": 4, "question": "Giá trị của biểu thức 2x - 1 tại x = 5 là:", "options": ["8", "10", "11", "9"], "answer": 3}, {"stageId": 5, "question": "25% của 80 là bao nhiêu?", "options": ["20", "15", "25", "40"], "answer": 0}, {"stageId": 5, "question": "Tỉ số giữa 3 và 12 viết dưới dạng phần trăm là:", "options": ["20%", "25%", "30%", "40%"], "answer": 1}, {"stageId": 6, "question": "Nghiệm của phương trình 3x = 21 là:", "options": ["x = 6", "x = 8", "x = 7", "x = 9"], "answer": 2}, {"stageId": 6, "question": "Tổng hai số là 20, hiệu là 4. Số lớn là:", "options": ["8", "10", "14", "12"], "answer": 3}, {"stageId": 7, "question": "Tổng ba góc trong một tam giác luôn bằng:", "options": ["180°", "90°", "360°", "120°"], "answer": 0}, {"stageId": 7, "question": "Chu vi hình chữ nhật dài 8 cm, rộng 5 cm là:", "options": ["40 cm", "26 cm", "13 cm", "20 cm"], "answer": 1}, {"stageId": 8, "question": "Nếu bán kính r = 5 cm thì đường kính d bằng:", "options": ["5 cm", "15 cm", "10 cm", "25 cm"], "answer": 2}, {"stageId": 8, "question": "Công thức tính chu vi hình tròn bán kính r là:", "options": ["πr²", "πr", "4πr", "2πr"], "answer": 3}, {"stageId": 9, "question": "Tung một đồng xu cân đối, xác suất ra mặt ngửa là:", "options": ["1/2", "1/3", "1/4", "1"], "answer": 0}, {"stageId": 9, "question": "Số trung bình cộng của 4, 6, 8 là:", "options": ["5", "6", "7", "18"], "answer": 1}, {"stageId": 10, "question": "Một giờ có 60 phút, vậy 1/4 giờ là:", "options": ["10 phút", "20 phút", "15 phút", "30 phút"], "answer": 2}, {"stageId": 10, "question": "Diện tích hình vuông cạnh 6 cm là:", "options": ["24 cm²", "12 cm²", "30 cm²", "36 cm²"], "answer": 3}],
+      "khtn": [{"stageId": 1, "question": "Đơn vị đo chiều dài trong hệ SI là:", "options": ["Mét (m)", "Kilôgam (kg)", "Giây (s)", "Lít (L)"], "answer": 0}, {"stageId": 1, "question": "Dụng cụ nào dùng để đo thể tích chất lỏng?", "options": ["Thước kẹp", "Ống đong", "Nhiệt kế", "Cân đồng hồ"], "answer": 1}, {"stageId": 2, "question": "Ký hiệu hóa học của nguyên tố Sắt là:", "options": ["S", "Si", "Fe", "Ag"], "answer": 2}, {"stageId": 2, "question": "Công thức hóa học của nước là:", "options": ["CO₂", "O₂", "NaCl", "H₂O"], "answer": 3}, {"stageId": 3, "question": "Quá trình nào sau đây là biến đổi hóa học?", "options": ["Sắt bị gỉ", "Nước đá tan", "Cắt giấy", "Uốn dây đồng"], "answer": 0}, {"stageId": 3, "question": "Chất nào làm quỳ tím hóa đỏ?", "options": ["Nước muối", "Axit (Acid)", "Nước cất", "Bazơ (Base)"], "answer": 1}, {"stageId": 4, "question": "Công thức tính tốc độ chuyển động đều là:", "options": ["v = s × t", "v = t / s", "v = s / t", "v = s + t"], "answer": 2}, {"stageId": 4, "question": "Lực nào kéo mọi vật rơi xuống Trái Đất?", "options": ["Lực ma sát", "Lực đàn hồi", "Lực đẩy", "Trọng lực"], "answer": 3}, {"stageId": 5, "question": "Đơn vị đo năng lượng là:", "options": ["Joule (J)", "Newton (N)", "Watt (W)", "Volt (V)"], "answer": 0}, {"stageId": 5, "question": "Truyền nhiệt chủ yếu trong chất rắn là:", "options": ["Đối lưu", "Dẫn nhiệt", "Bức xạ", "Bay hơi"], "answer": 1}, {"stageId": 6, "question": "Vật liệu nào sau đây dẫn điện tốt?", "options": ["Nhựa", "Thủy tinh", "Đồng", "Cao su"], "answer": 2}, {"stageId": 6, "question": "Hai cực cùng tên của nam châm khi gần nhau sẽ:", "options": ["Hút nhau", "Trung hòa", "Đứng yên", "Đẩy nhau"], "answer": 3}, {"stageId": 7, "question": "Âm thanh KHÔNG thể truyền được trong môi trường nào?", "options": ["Chân không", "Chất rắn", "Chất lỏng", "Chất khí"], "answer": 0}, {"stageId": 7, "question": "Góc tới và góc phản xạ tại gương phẳng luôn:", "options": ["Bù nhau", "Bằng nhau", "Phụ nhau", "Vuông góc"], "answer": 1}, {"stageId": 8, "question": "Cơ quan nào bơm máu đi nuôi khắp cơ thể người?", "options": ["Phổi", "Gan", "Tim", "Dạ dày"], "answer": 2}, {"stageId": 8, "question": "Quá trình cây xanh tạo chất hữu cơ từ ánh sáng gọi là:", "options": ["Hô hấp", "Thoát hơi nước", "Sinh sản", "Quang hợp"], "answer": 3}, {"stageId": 9, "question": "Khí nào chiếm tỉ lệ lớn nhất trong khí quyển Trái Đất?", "options": ["Nitơ (N₂)", "Oxi (O₂)", "CO₂", "Argon"], "answer": 0}, {"stageId": 9, "question": "Sinh vật nào luôn đứng đầu chuỗi thức ăn trên cạn?", "options": ["Động vật ăn thịt", "Sinh vật sản xuất (cây xanh)", "Vi khuẩn", "Động vật ăn cỏ"], "answer": 1}, {"stageId": 10, "question": "Thể nào có hình dạng và thể tích xác định?", "options": ["Thể lỏng", "Thể khí", "Thể rắn", "Plasma"], "answer": 2}, {"stageId": 10, "question": "Thiết bị bảo vệ mắt khi làm thí nghiệm hóa học là:", "options": ["Găng tay", "Khẩu trang", "Áo blouse", "Kính bảo hộ"], "answer": 3}],
+      "tienganh": [{"stageId": 1, "question": "What is the opposite of 'happy'?", "options": ["sad", "tall", "fast", "kind"], "answer": 0}, {"stageId": 1, "question": "A person who teaches students at school is a:", "options": ["doctor", "teacher", "driver", "chef"], "answer": 1}, {"stageId": 2, "question": "She ____ to school by bike every morning.", "options": ["go", "going", "goes", "gone"], "answer": 2}, {"stageId": 2, "question": "Yesterday, we ____ a great movie together.", "options": ["watch", "watches", "watching", "watched"], "answer": 3}, {"stageId": 3, "question": "My birthday is ____ October.", "options": ["in", "at", "on", "to"], "answer": 0}, {"stageId": 3, "question": "The cat is sleeping ____ the table.", "options": ["between", "under", "across", "along"], "answer": 1}, {"stageId": 4, "question": "'Library' is a place where you can:", "options": ["buy shoes", "cook meals", "borrow books", "swim"], "answer": 2}, {"stageId": 4, "question": "Which word means 'very big'?", "options": ["tiny", "small", "short", "huge"], "answer": 3}, {"stageId": 5, "question": "This book is ____ than that one.", "options": ["more interesting", "interestinger", "most interesting", "interesting"], "answer": 0}, {"stageId": 5, "question": "If it rains tomorrow, we ____ at home.", "options": ["stayed", "will stay", "staying", "stays"], "answer": 1}, {"stageId": 6, "question": "Which word has a different 's' sound?", "options": ["cats", "books", "dogs", "maps"], "answer": 2}, {"stageId": 6, "question": "Which word is a vowel sound at the start?", "options": ["book", "pen", "desk", "apple"], "answer": 3}, {"stageId": 7, "question": "'How are you today?' — '____'", "options": ["I'm fine, thank you!", "I am twelve.", "At 7 o'clock.", "It's red."], "answer": 0}, {"stageId": 7, "question": "'Thank you very much!' — '____'", "options": ["Sorry.", "You're welcome!", "Goodbye.", "See you."], "answer": 1}, {"stageId": 8, "question": "'Piece of cake' means something is:", "options": ["very expensive", "very sweet", "very easy", "very hard"], "answer": 2}, {"stageId": 8, "question": "'Once in a blue moon' means:", "options": ["every day", "always", "never", "very rarely"], "answer": 3}, {"stageId": 9, "question": "Big Ben is a famous landmark in:", "options": ["London", "Paris", "Tokyo", "New York"], "answer": 0}, {"stageId": 9, "question": "Thanksgiving is a traditional holiday mainly in:", "options": ["Japan", "the USA", "Vietnam", "Thailand"], "answer": 1}, {"stageId": 10, "question": "There ____ three apples on the desk.", "options": ["is", "was", "are", "be"], "answer": 2}, {"stageId": 10, "question": "Please ____ the door. It's cold outside.", "options": ["open", "turn", "put", "close"], "answer": 3}],
+      "nguvan": [{"stageId": 1, "question": "Truyền thuyết 'Sơn Tinh, Thủy Tinh' giải thích hiện tượng gì?", "options": ["Lũ lụt hằng năm", "Nhật thực", "Động đất", "Gió mùa"], "answer": 0}, {"stageId": 1, "question": "Nhân vật nào gắn liền với cây tre trăm đốt?", "options": ["Thạch Sanh", "Anh Khoai", "Tấm", "Sọ Dừa"], "answer": 1}, {"stageId": 2, "question": "Thể thơ lục bát gồm cặp câu có số tiếng là:", "options": ["5 – 7", "7 – 7", "6 – 8", "4 – 5"], "answer": 2}, {"stageId": 2, "question": "Bài thơ 'Lượm' là sáng tác của nhà thơ nào?", "options": ["Xuân Diệu", "Chế Lan Viên", "Huy Cận", "Tố Hữu"], "answer": 3}, {"stageId": 3, "question": "Từ nào sau đây là từ láy?", "options": ["long lanh", "bàn ghế", "sách vở", "nhà cửa"], "answer": 0}, {"stageId": 3, "question": "Từ trái nghĩa với 'dũng cảm' là:", "options": ["siêng năng", "hèn nhát", "khiêm tốn", "thật thà"], "answer": 1}, {"stageId": 4, "question": "Câu 'Mặt trời cười với bé' dùng biện pháp tu từ nào?", "options": ["So sánh", "Điệp ngữ", "Nhân hóa", "Nói quá"], "answer": 2}, {"stageId": 4, "question": "Câu 'Đen như mực' dùng biện pháp tu từ nào?", "options": ["Ẩn dụ", "Hoán dụ", "Đảo ngữ", "So sánh"], "answer": 3}, {"stageId": 5, "question": "Tác giả của 'Truyện Kiều' là:", "options": ["Nguyễn Du", "Nguyễn Trãi", "Hồ Xuân Hương", "Nguyễn Khuyến"], "answer": 0}, {"stageId": 5, "question": "Bài 'Nam quốc sơn hà' gắn với tên tuổi vị tướng nào?", "options": ["Trần Hưng Đạo", "Lý Thường Kiệt", "Quang Trung", "Ngô Quyền"], "answer": 1}, {"stageId": 6, "question": "Truyện 'Dế Mèn phiêu lưu ký' do ai sáng tác?", "options": ["Nam Cao", "Thạch Lam", "Tô Hoài", "Nguyên Hồng"], "answer": 2}, {"stageId": 6, "question": "Tác giả truyện ngắn 'Lão Hạc' là:", "options": ["Ngô Tất Tố", "Vũ Trọng Phụng", "Kim Lân", "Nam Cao"], "answer": 3}, {"stageId": 7, "question": "Dấu câu nào dùng để kết thúc câu hỏi?", "options": ["Dấu chấm hỏi (?)", "Dấu chấm (.)", "Dấu phẩy (,)", "Dấu hai chấm (:)"], "answer": 0}, {"stageId": 7, "question": "Trong câu 'Em đọc sách', từ 'đọc' là thành phần nào?", "options": ["Chủ ngữ", "Vị ngữ", "Trạng ngữ", "Bổ ngữ"], "answer": 1}, {"stageId": 8, "question": "Yếu tố cốt lõi của bài văn nghị luận là:", "options": ["Tả cảnh", "Kể chuyện", "Luận điểm, lý lẽ, dẫn chứng", "Đối thoại"], "answer": 2}, {"stageId": 8, "question": "Đề tài 'Bảo vệ môi trường' thường thuộc kiểu văn nào?", "options": ["Tự sự", "Biểu cảm", "Miêu tả", "Nghị luận xã hội"], "answer": 3}, {"stageId": 9, "question": "Phần nào giới thiệu vấn đề trong bài văn?", "options": ["Mở bài", "Thân bài", "Kết bài", "Chú thích"], "answer": 0}, {"stageId": 9, "question": "Mục đích của văn miêu tả là:", "options": ["Giải thích công thức", "Tái hiện hình ảnh sinh động", "Chứng minh định lý", "Báo tin ngắn"], "answer": 1}, {"stageId": 10, "question": "Thành ngữ 'Có công mài sắt, có ngày nên kim' khuyên ta điều gì?", "options": ["Tiết kiệm", "Trung thực", "Kiên trì", "Khiêm tốn"], "answer": 2}, {"stageId": 10, "question": "Câu 'Học, học nữa, học mãi' dùng biện pháp tu từ nào?", "options": ["So sánh", "Ẩn dụ", "Hoán dụ", "Điệp ngữ"], "answer": 3}],
+      "lsdl": [{"stageId": 1, "question": "Nhà nước đầu tiên của Việt Nam là:", "options": ["Văn Lang", "Đại Việt", "Âu Lạc", "Đại Cồ Việt"], "answer": 0}, {"stageId": 1, "question": "Kim tự tháp nổi tiếng thuộc nền văn minh nào?", "options": ["Lưỡng Hà", "Ai Cập cổ đại", "Hy Lạp", "Ấn Độ"], "answer": 1}, {"stageId": 2, "question": "Ai lãnh đạo chiến thắng Bạch Đằng năm 938?", "options": ["Lê Hoàn", "Trần Quốc Tuấn", "Ngô Quyền", "Lý Công Uẩn"], "answer": 2}, {"stageId": 2, "question": "Lý Công Uẩn dời đô về Thăng Long vào năm nào?", "options": ["968", "1075", "1288", "1010"], "answer": 3}, {"stageId": 3, "question": "Ngày Quốc khánh nước Việt Nam là:", "options": ["2/9/1945", "30/4/1975", "19/5/1890", "7/5/1954"], "answer": 0}, {"stageId": 3, "question": "Chiến thắng Điện Biên Phủ diễn ra vào năm:", "options": ["1945", "1954", "1968", "1975"], "answer": 1}, {"stageId": 4, "question": "Hướng ngược lại với hướng Bắc trên bản đồ là:", "options": ["Đông", "Tây", "Nam", "Đông Nam"], "answer": 2}, {"stageId": 4, "question": "Đường chia Trái Đất thành Bắc bán cầu và Nam bán cầu là:", "options": ["Kinh tuyến gốc", "Chí tuyến Bắc", "Vòng cực", "Xích đạo"], "answer": 3}, {"stageId": 5, "question": "Đỉnh núi cao nhất Việt Nam là:", "options": ["Phan-xi-păng", "Bạch Mã", "Ba Vì", "Tà Xùa"], "answer": 0}, {"stageId": 5, "question": "Đồng bằng lớn nhất nước ta là:", "options": ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Đồng bằng Thanh Hóa", "Đồng bằng Nghệ An"], "answer": 1}, {"stageId": 6, "question": "Việt Nam nằm trong kiểu khí hậu nào?", "options": ["Ôn đới lạnh", "Hoang mạc", "Nhiệt đới ẩm gió mùa", "Cực đới"], "answer": 2}, {"stageId": 6, "question": "Dụng cụ đo lượng mưa là:", "options": ["Nhiệt kế", "Khí áp kế", "Phong vũ biểu", "Vũ kế"], "answer": 3}, {"stageId": 7, "question": "Hai quần đảo lớn của Việt Nam ở Biển Đông là:", "options": ["Hoàng Sa & Trường Sa", "Cát Bà & Cô Tô", "Phú Quốc & Côn Đảo", "Lý Sơn & Phú Quý"], "answer": 0}, {"stageId": 7, "question": "Đảo có diện tích lớn nhất Việt Nam là:", "options": ["Côn Đảo", "Phú Quốc", "Cát Bà", "Lý Sơn"], "answer": 1}, {"stageId": 8, "question": "Thủ đô của Việt Nam là:", "options": ["TP. Hồ Chí Minh", "Đà Nẵng", "Hà Nội", "Hải Phòng"], "answer": 2}, {"stageId": 8, "question": "Ngành kinh tế gắn với trồng trọt và chăn nuôi là:", "options": ["Công nghiệp", "Dịch vụ", "Thương mại", "Nông nghiệp"], "answer": 3}, {"stageId": 9, "question": "Châu lục có diện tích lớn nhất thế giới là:", "options": ["Châu Á", "Châu Âu", "Châu Phi", "Châu Mỹ"], "answer": 0}, {"stageId": 9, "question": "Sa mạc Sahara rộng lớn nằm ở châu lục nào?", "options": ["Châu Úc", "Châu Phi", "Châu Nam Cực", "Châu Á"], "answer": 1}, {"stageId": 10, "question": "Đại dương lớn nhất trên Trái Đất là:", "options": ["Đại Tây Dương", "Ấn Độ Dương", "Thái Bình Dương", "Bắc Băng Dương"], "answer": 2}, {"stageId": 10, "question": "Di sản thiên nhiên thế giới nổi tiếng ở Quảng Ninh là:", "options": ["Phố cổ Hội An", "Cố đô Huế", "Phong Nha – Kẻ Bàng", "Vịnh Hạ Long"], "answer": 3}]
+    };
+
+    function applySubjectScenery(subjectKey) {
+      const sc = SUBJECT_SCENERY[subjectKey] || SUBJECT_SCENERY.tinhoc;
+      activeSubjectKey = SUBJECT_SCENERY[subjectKey] ? subjectKey : 'tinhoc';
+      if (typeof scene === 'object' && scene) {
+        scene.background = new THREE.Color(sc.sky);
+        scene.fog = new THREE.FogExp2(sc.fog, 0.0115);
+      }
+      if (Array.isArray(STAGES_DATA)) {
+        STAGES_DATA.forEach(st => {
+          if (activeSubjectKey !== 'tinhoc') {
+            st.roadColor = sc.road;
+            st.railColor = sc.rail;
+          }
+        });
+      }
+    }
+
+    function typesetMath(targetEl) {
+      try {
+        if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+          window.MathJax.typesetPromise(targetEl ? [targetEl] : undefined).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    let EXTERNAL_SUBJECT_BANKS = {};
+    function applySubjectQuestionBank(subjectKey) {
+      const extSub = EXTERNAL_SUBJECT_BANKS[subjectKey];
+      if (extSub && Array.isArray(extSub.stages) && extSub.stages.length) {
+        extSub.stages.forEach((es, i) => {
+          const idx = es && es.id ? (Number(es.id) - 1) : i;
+          if (idx >= 0 && idx < STAGES_DATA.length && es && Array.isArray(es.questions) && es.questions.length) {
+            STAGES_DATA[idx].questions = es.questions.map(item => ({
+              q: item.q || item.question || '',
+              options: Array.isArray(item.options) ? item.options.slice(0, 4) : ['', '', '', ''],
+              answer: Number(item.answer) || 0,
+              level: item.level || 'CHUNG'
+            }));
+          }
+        });
+        if (typeof saveCustomQuestions === 'function') saveCustomQuestions();
+        return true;
+      }
+      const bank = SUBJECT_QUESTION_BANKS[subjectKey];
+      if (!Array.isArray(bank) || !bank.length) return false;
+      STAGES_DATA.forEach(st => {
+        const qs = bank.filter(item => item.stageId === st.id).map(item => ({
+          q: item.question,
+          options: item.options.slice(),
+          answer: item.answer,
+          level: 'CHUNG'
+        }));
+        if (qs.length) st.questions = qs;
+      });
+      if (typeof saveCustomQuestions === 'function') saveCustomQuestions();
+      return true;
+    }
+
     const SUBJECT_PRESETS = {
       tinhoc: {
         subjectName: 'Tin học & Công nghệ',
@@ -7227,6 +7534,9 @@
       if (typeof meta.subjectName === 'string' && meta.subjectName.trim()) {
         appSubjectName = meta.subjectName.trim();
       }
+      if (typeof meta.subjectKey === 'string' && SUBJECT_SCENERY[meta.subjectKey]) {
+        applySubjectScenery(meta.subjectKey);
+      }
       if (Array.isArray(meta.stages)) {
         meta.stages.forEach((sm, i) => {
           const targetIdx = sm && sm.id ? (Number(sm.id) - 1) : i;
@@ -7242,6 +7552,7 @@
 
     function saveCustomStageMeta() {
       const payload = {
+        subjectKey: activeSubjectKey,
         subjectName: appSubjectName,
         stages: STAGES_DATA.map(st => ({
           id: st.id,
@@ -7380,7 +7691,10 @@
         fetch('question.json', { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(json => {
-            if (json && Array.isArray(json.stages)) {
+            if (json && json.subjects && typeof json.subjects === 'object') {
+            EXTERNAL_SUBJECT_BANKS = json.subjects;
+          }
+          if (json && Array.isArray(json.stages)) {
               applyStageMetaFromObject(json);
               let changed = false;
               json.stages.forEach(sItem => {
@@ -7640,10 +7954,22 @@
         const key = e.target.value;
         if (!key || !SUBJECT_PRESETS[key]) return;
         const p = SUBJECT_PRESETS[key];
-        applyStageMetaFromObject(p);
+        applyStageMetaFromObject({ ...p, subjectKey: key });
+        applySubjectScenery(key);
+        if (key === 'tinhoc') {
+          try { localStorage.removeItem(STORAGE_KEY_Q); } catch (_) {}
+          showToast('Đã chuyển về môn Tin học & Công nghệ!');
+        } else {
+          applySubjectQuestionBank(key);
+          showToast(`✅ Đã chuyển sang ${p.subjectName}: cập nhật 10 làng, câu hỏi & phong cảnh!`);
+        }
         saveCustomStageMeta();
         refreshMetaUI();
-        showToast('Đã áp dụng bộ tên ngôi làng mẫu: ' + p.subjectName + '!');
+        if (typeof renderAdminQuestionList === 'function') renderAdminQuestionList();
+        if (typeof rebuildWorld === 'function') rebuildWorld();
+        document.querySelectorAll('#player-subject-grid .subject-pick-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.subject === key);
+        });
         e.target.value = '';
       });
       document.getElementById('btn-save-stage-meta').addEventListener('click', () => {
@@ -7663,6 +7989,10 @@
         refreshMetaUI();
         showToast('Đã lưu tên & nội dung cho Chặng ' + st.id + ': ' + st.name);
       });
+      const _qPull = document.getElementById('btn-gh-q-pull');
+      if (_qPull) _qPull.addEventListener('click', pullQuestionsFromGitHub);
+      const _qPush = document.getElementById('btn-gh-q-push');
+      if (_qPush) _qPush.addEventListener('click', pushQuestionsToGitHub);
       document.getElementById('btn-reset-stage-meta').addEventListener('click', () => {
         appSubjectName = 'Tin học & Công nghệ';
         STAGES_DATA.forEach((st, i) => {
@@ -7760,6 +8090,42 @@
       bindEvents();
       bindAdminEvents();
       attachModalCloseXButtons();
+      const _syncSubjectButtons = (key) => {
+        document.querySelectorAll('#player-subject-grid .subject-pick-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.subject === key);
+        });
+      };
+      const _applyPlayerSubject = (key) => {
+        if (!key || !SUBJECT_PRESETS[key]) return;
+        const p = SUBJECT_PRESETS[key];
+        applyStageMetaFromObject({ ...p, subjectKey: key });
+        applySubjectScenery(key);
+        if (key === 'tinhoc') {
+          try { localStorage.removeItem(STORAGE_KEY_Q); } catch (_) {}
+          if (typeof DEFAULT_QUESTIONS_BACKUP !== 'undefined' && Array.isArray(DEFAULT_QUESTIONS_BACKUP)) {
+            STAGES_DATA.forEach((st, i) => {
+              if (DEFAULT_QUESTIONS_BACKUP[i]) st.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS_BACKUP[i]));
+            });
+          }
+        } else {
+          applySubjectQuestionBank(key);
+        }
+        saveCustomStageMeta();
+        if (typeof refreshMetaUI === 'function') refreshMetaUI();
+        if (typeof renderAdminQuestionList === 'function') renderAdminQuestionList();
+        if (typeof rebuildWorld === 'function') rebuildWorld();
+        _syncSubjectButtons(key);
+        showToast(`📚 Đã chọn môn: ${p.subjectName}`);
+      };
+      const _subGrid = document.getElementById('player-subject-grid');
+      if (_subGrid) {
+        _subGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-subject]');
+          if (!btn) return;
+          _applyPlayerSubject(btn.dataset.subject);
+        });
+      }
+      _syncSubjectButtons(activeSubjectKey || 'tinhoc');
       // Nhấn vào tên người chơi ở góc trên bên trái để mở chọn gương mặt Nam/Nữ & tải avatar
       const _hudPlayerBtn = document.getElementById('hud-player');
       const _faceOv = document.getElementById('face-picker-overlay');
