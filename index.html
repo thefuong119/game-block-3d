@@ -1611,6 +1611,13 @@
       color: #fde047;
     }
     .face-card-price.owned { color: #6ee7b7; }
+    .overlay .quiz-card {
+      position: relative;
+      max-height: 94vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .overlay .quiz-card::-webkit-scrollbar { display: none; }
     .overlay .panel, .overlay .glass-card, .overlay .admin-panel, .overlay .map-card {
       position: relative;
       max-height: 94vh;
@@ -4510,6 +4517,7 @@
         profileKey: key,
         name,
         pinHash: getPlayerPinHash(name, pin),
+        subjectKey: (typeof activeSubjectKey === 'string' && activeSubjectKey) ? activeSubjectKey : 'tinhoc',
         stageIdx: state.stageIdx || 0,
         stageTimeLeft: Math.max(15, Number(state.stageTimeLeft) || STAGE_DURATION_SEC),
         coins: state.coins || 0,
@@ -4600,6 +4608,18 @@
       sfx.unlock();
       state.playerName = s.name || nameVal;
       state.playerPin = pinVal;
+      if (s.subjectKey && typeof SUBJECT_SCENERY === 'object' && SUBJECT_SCENERY[s.subjectKey]) {
+        applySubjectScenery(s.subjectKey);
+        if (s.subjectKey !== 'tinhoc' && typeof applySubjectQuestionBank === 'function') {
+          applySubjectQuestionBank(s.subjectKey);
+        }
+        if (typeof SUBJECT_PRESETS === 'object' && SUBJECT_PRESETS[s.subjectKey]) {
+          applyStageMetaFromObject({ ...SUBJECT_PRESETS[s.subjectKey], subjectKey: s.subjectKey });
+        }
+        document.querySelectorAll('#player-subject-grid .subject-pick-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.subject === s.subjectKey);
+        });
+      }
       state.stages = buildActiveStages();
       state.stageIdx = Math.max(0, Math.min(state.stages.length - 1, Number(s.stageIdx) || 0));
       state.stageTimeLeft = Math.max(15, Number(s.stageTimeLeft) || STAGE_DURATION_SEC);
@@ -4820,8 +4840,6 @@
         : `${st.icon} Chặng ${st.id}/${state.stages.length} · Câu ${state.stageQIdx + 1}/${state.stageQuizQueue.length}`;
       document.getElementById('quiz-level-badge').style.display = 'none';
       document.getElementById('quiz-question').textContent = qObj.q;
-
-      typesetMath(document.getElementById('question-overlay'));
       const hintBtn = document.getElementById('btn-hint');
       const hintCostEl = document.getElementById('hint-cost');
       hintCostEl.textContent = '10 xu';
@@ -4853,7 +4871,9 @@
         if (state.timeLeft <= 0) { clearInterval(state.timerId); handleAnswer(-1); }
       }, 1000);
 
-      document.getElementById('question-overlay').classList.add('active');
+      const qOv = document.getElementById('question-overlay');
+      qOv.classList.add('active');
+      typesetMath(qOv);
 
     }
 
@@ -4934,7 +4954,9 @@
         if (state.combo >= 2) setTimeout(() => showFloatText(`Combo x${state.combo}!`, 'combo'), 180);
         spawnParticleBurst(playerPos.x, 2.0, -3.0, 0xfde047, 16);
         fb.className = 'quiz-feedback show ok';
-        fbText.innerHTML = `<strong>Chính xác!</strong> ${escapeHtml(qObj.exp)}`;
+        const expOk = (qObj.exp || qObj.explain || '').trim();
+        fbText.innerHTML = expOk ? `<strong>Chính xác!</strong> ${escapeHtml(expOk)}` : `<strong>Chính xác!</strong> Tuyệt vời!`;
+        typesetMath(fbText);
         const praiseClips = [
           ['praise1', 'Giỏi lắm luôn! Con trả lời đúng rồi nè, xứng đáng nhận thêm xu vàng nha!'],
           ['praise2', 'Xuất sắc thiệt đó! Câu trả lời chính xác quá chừng, tiếp tục phát huy nghen!'],
@@ -4963,7 +4985,11 @@
         const label = selectedIdx === -1 ? 'Hết thời gian!' : 'Chưa chính xác!';
         showFloatText(label, 'error');
         fb.className = 'quiz-feedback show err';
-        fbText.innerHTML = `<strong>${label}</strong> ${escapeHtml(qObj.exp)}`;
+        const expText = (qObj.exp || qObj.explain || '').trim();
+        const rightKey = ['A', 'B', 'C', 'D'][qObj.answer] || '';
+        const fallbackTip = rightKey ? `Đáp án đúng là <strong>${rightKey}</strong>.` : '';
+        fbText.innerHTML = `<strong>${label}</strong> ${expText ? escapeHtml(expText) : fallbackTip}`;
+        typesetMath(fbText);
       }
 
       updateHUD();
@@ -5026,7 +5052,12 @@
         updateHUD();
         // Tự động đồng bộ tiến độ lên Google Sheets sau khi vượt mỗi ngôi làng
         if (getGSheetUrl() && state.playerName && !String(state.playerName).includes('Admin (Kiểm tra)')) {
+          const snapKey = (state.playerName && state.playerPin && typeof getPlayerProfileHash === 'function')
+            ? getPlayerProfileHash(state.playerName, state.playerPin)
+            : '';
           const snap = {
+            profileKey: snapKey,
+            stageIdx: state.stageIdx || 0,
             name: state.playerName,
             coins: state.coins,
             correct: state.correctCount,
@@ -5034,6 +5065,7 @@
             accuracy: state.answeredCount ? Math.round((state.correctCount / state.answeredCount) * 100) : 0,
             durationSec: Math.round((Date.now() - (state.startTimeMs || Date.now())) / 1000) + (state.savedElapsedOffset || 0),
             rankTitle: `Đang tới Chặng ${state.stageIdx + 1}`,
+            your_pic: (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '',
             playedAt: new Date().toISOString()
           };
           addLeaderboardEntry(snap);
@@ -7409,7 +7441,11 @@
     function typesetMath(targetEl) {
       try {
         if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-          window.MathJax.typesetPromise(targetEl ? [targetEl] : undefined).catch(() => {});
+          const list = targetEl ? [targetEl] : undefined;
+          if (list && typeof window.MathJax.typesetClear === 'function') {
+            window.MathJax.typesetClear(list);
+          }
+          window.MathJax.typesetPromise(list).catch(() => {});
         }
       } catch (e) {}
     }
