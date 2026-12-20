@@ -1,9 +1,9 @@
 {
-  "game": "Đường Lên Đỉnh Công Nghệ 3D",
+  "game": "Đường Lên Đỉnh Vinh Quang",
   "curriculum": "SGK Kết nối tri thức với cuộc sống (THCS)",
   "mathFormat": "LaTeX MathJax / MathType ($...$)",
   "version": "4.0",
-  "updatedAt": "2026-12-20T07:16:00+07:00",
+  "updatedAt": "2026-12-20T08:29:00+07:00",
   "defaultSubject": "tinhoc",
   "stages": [
     {
@@ -10809,6 +10809,1281 @@
               ],
               "answer": 3,
               "level": "CHUNG"
+            }
+          ]
+        }
+      ]
+    },
+    "gdcd": {
+      "subjectName": "Giáo dục công dân",
+      "stages": [
+        {
+          "id": 1,
+          "name": "Làng Truyền Thống & Yêu Thương",
+          "icon": "❤️",
+          "questions": [
+            {
+              "q": "Hành vi nào thể hiện lòng tự hào về truyền thống gia đình, dòng họ?",
+              "options": [
+                "Giữ gìn và phát huy nề nếp tốt đẹp",
+                "Chê bai nghề nghiệp của ông bà",
+                "Bỏ bê việc học tập hằng ngày",
+                "Không tôn trọng người lớn tuổi"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tự hào truyền thống thể hiện qua việc trân trọng và tiếp nối các giá trị tốt đẹp của gia đình."
+            },
+            {
+              "q": "Biểu hiện rõ nhất của lòng yêu thương con người là gì?",
+              "options": [
+                "Thờ ơ khi bạn bè gặp hoạn nạn",
+                "Sẵn sàng sẻ chia, giúp đỡ khi người khác khó khăn",
+                "Chỉ quan tâm lợi ích cá nhân",
+                "Chế giễu hoàn cảnh của bạn"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Yêu thương con người là quan tâm, cảm thông và giúp đỡ nhau bằng hành động thiết thực."
+            },
+            {
+              "q": "Truyền thống gia đình, dòng họ có ý nghĩa như thế nào với mỗi người?",
+              "options": [
+                "Không ảnh hưởng gì đến bản thân",
+                "Chỉ có ý nghĩa với người lớn tuổi",
+                "Là điểm tựa tinh thần và nguồn động lực vươn lên",
+                "Khiến ta ngại thay đổi bản thân"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Truyền thống tốt đẹp tạo niềm tự hào và tiếp sức cho chúng ta rèn luyện mỗi ngày."
+            },
+            {
+              "q": "Khi bạn cùng lớp bị ốm phải nghỉ học dài ngày, em nên làm gì?",
+              "options": [
+                "Mặc kệ vì đó không phải việc của mình",
+                "Chê bai bạn học chậm tiến độ",
+                "Đăng thông tin riêng của bạn lên mạng",
+                "Thăm hỏi, chép bài và giảng lại bài giúp bạn"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Sẻ chia việc học giúp bạn vượt qua khó khăn và gắn kết tình bạn."
+            },
+            {
+              "q": "Câu tục ngữ 'Thương người như thể thương thân' khuyên chúng ta điều gì?",
+              "options": [
+                "Biết yêu thương, giúp đỡ mọi người xung quanh",
+                "Chỉ nên thương người trong gia đình",
+                "Luôn đặt lợi ích mình trên hết",
+                "Tránh xa những người gặp khó khăn"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tục ngữ đề cao lòng nhân ái, đối xử với người khác bằng sự quan tâm chân thành."
+            },
+            {
+              "q": "Hành động nào KHÔNG phù hợp với tinh thần yêu thương con người?",
+              "options": [
+                "Ủng hộ sách vở cho bạn vùng khó khăn",
+                "Vô cảm, quay lưng trước người gặp nạn",
+                "Nhường ghế cho cụ già trên xe buýt",
+                "An ủi bạn khi bạn có chuyện buồn"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Thờ ơ, vô cảm trước khó khăn của người khác đi ngược lại lòng nhân ái."
+            },
+            {
+              "q": "Để giữ gìn truyền thống hiếu học của gia đình, học sinh cần:",
+              "options": [
+                "Chỉ học khi bị bố mẹ nhắc nhở",
+                "Trông chờ vào sự giúp đỡ của bạn",
+                "Chăm chỉ học tập và rèn luyện mỗi ngày",
+                "Học đối phó để qua bài kiểm tra"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Phát huy truyền thống hiếu học bằng tinh thần tự giác và nỗ lực bền bỉ."
+            },
+            {
+              "q": "Khi ông bà kể về kỷ niệm xưa của gia đình, em nên có thái độ nào?",
+              "options": [
+                "Ngắt lời vì cho rằng chuyện cũ nhàm chán",
+                "Vừa nghe vừa chơi điện thoại",
+                "Bỏ ra ngoài khi ông bà đang nói",
+                "Lắng nghe chăm chú và thể hiện sự trân trọng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Lắng nghe và trân trọng giúp gắn kết các thế hệ trong gia đình."
+            },
+            {
+              "q": "Lời nói nào thể hiện sự cảm thông với bạn vừa đạt điểm chưa cao?",
+              "options": [
+                "Mình cùng ôn lại để lần sau bạn làm tốt hơn nhé!",
+                "Bạn học kém quá nên mới điểm thấp!",
+                "Mình không muốn chơi với người điểm kém!",
+                "Chắc bạn lười học nên mới vậy thôi!"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Lời động viên chân thành giúp bạn có thêm niềm tin và động lực cố gắng."
+            },
+            {
+              "q": "Ngày Gia đình Việt Nam hằng năm được tổ chức vào ngày nào?",
+              "options": [
+                "8 tháng 3",
+                "28 tháng 6",
+                "20 tháng 11",
+                "1 tháng 6"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Ngày 28/6 hằng năm là Ngày Gia đình Việt Nam nhằm tôn vinh giá trị gắn kết gia đình."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Thung Lũng Siêng Năng & Trung Thực",
+          "icon": "🌱",
+          "questions": [
+            {
+              "q": "Biểu hiện của người siêng năng, kiên trì trong học tập là:",
+              "options": [
+                "Chỉ học trước ngày thi một hôm",
+                "Gặp bài khó là bỏ cuộc ngay",
+                "Học bài đều đặn và cố gắng giải bài khó",
+                "Chép bài giải sẵn của bạn"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Siêng năng là làm việc đều đặn, kiên trì là không nản lòng trước khó khăn."
+            },
+            {
+              "q": "Tôn trọng sự thật trong cuộc sống có nghĩa là:",
+              "options": [
+                "Nói dối để được thầy cô khen",
+                "Bịa đặt câu chuyện về bạn bè",
+                "Che giấu khuyết điểm của mình",
+                "Nhận thức và nói đúng với thực tế khách quan"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tôn trọng sự thật giúp xây dựng niềm tin và giữ gìn sự ngay thẳng."
+            },
+            {
+              "q": "Câu tục ngữ 'Có công mài sắt, có ngày nên kim' nói về đức tính nào?",
+              "options": [
+                "Siêng năng, kiên trì",
+                "Khoan dung, nhân ái",
+                "Khiêm tốn, giản dị",
+                "Tiết kiệm, hợp lý"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Mài sắt thành kim là hình ảnh ẩn dụ cho sự kiên trì bền bỉ để đạt thành công."
+            },
+            {
+              "q": "Khi vô tình làm hỏng đồ dùng học tập của bạn, em nên làm gì?",
+              "options": [
+                "Giấu đi để bạn không phát hiện",
+                "Thật thà nhận lỗi và xin đền bù phù hợp",
+                "Đổ lỗi cho người ngồi cạnh",
+                "Lờ đi như chưa có chuyện gì"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Dũng cảm nhận lỗi thể hiện lòng trung thực và tinh thần trách nhiệm."
+            },
+            {
+              "q": "Hành vi nào thể hiện giữ chữ tín?",
+              "options": [
+                "Hứa đi học nhóm nhưng bỏ không báo",
+                "Trì hoãn mọi lời hứa nhiều lần",
+                "Trả sách đúng hẹn như đã hứa với bạn",
+                "Nhận nhiệm vụ rồi nhờ người khác làm"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Giữ chữ tín là thực hiện đúng lời hứa và cam kết của bản thân."
+            },
+            {
+              "q": "Người sống trung thực sẽ nhận được điều gì từ mọi người?",
+              "options": [
+                "Sự nghi ngờ và xa lánh",
+                "Sự chê bai và ghen ghét",
+                "Sự cô lập trong tập thể",
+                "Sự tin tưởng và tôn trọng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Sự chân thật giúp mọi người an tâm hợp tác và quý mến chúng ta."
+            },
+            {
+              "q": "Trái nghĩa với siêng năng là thái độ nào?",
+              "options": [
+                "Lười biếng, ỷ lại",
+                "Cần cù, chịu khó",
+                "Kiên nhẫn, bền bỉ",
+                "Tự giác, tích cực"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Lười biếng khiến con người dễ bỏ lỡ cơ hội và chậm tiến bộ."
+            },
+            {
+              "q": "Vì sao không nên lan truyền tin đồn chưa kiểm chứng trên mạng?",
+              "options": [
+                "Vì tin đồn luôn nhàm chán",
+                "Vì gây hiểu lầm, tổn hại danh dự người khác",
+                "Vì làm mạng Internet chậm lại",
+                "Vì không được nhiều lượt thích"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Kiểm chứng thông tin trước khi chia sẻ là cách tôn trọng sự thật thời đại số."
+            },
+            {
+              "q": "Khi thấy bạn gian lận trong giờ kiểm tra, em nên ứng xử ra sao?",
+              "options": [
+                "Chép bài theo bạn để được điểm cao",
+                "Cổ vũ bạn tiếp tục quay cóp",
+                "Khuyên bạn trung thực hoặc báo thầy cô",
+                "Giúp bạn giấu tài liệu kiểm tra"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Trung thực trong học tập giúp đánh giá đúng năng lực thật sự của bản thân."
+            },
+            {
+              "q": "Lập thời gian biểu học tập hằng ngày giúp rèn luyện đức tính nào?",
+              "options": [
+                "Thói quen tùy hứng",
+                "Sự phụ thuộc vào người khác",
+                "Tính nóng vội, thiếu kiên nhẫn",
+                "Tính siêng năng và kỷ luật"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Kế hoạch rõ ràng giúp duy trì thói quen làm việc đều đặn, hiệu quả."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Cầu Tự Lập & An Toàn",
+          "icon": "🛡️",
+          "questions": [
+            {
+              "q": "Biểu hiện của học sinh có tính tự lập là:",
+              "options": [
+                "Tự giác chuẩn bị sách vở và sắp xếp góc học tập",
+                "Luôn đợi bố mẹ đánh thức mới dậy",
+                "Nhờ anh chị làm toàn bộ bài tập về nhà",
+                "Không dám tự chọn cách giải bài"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tự lập là tự làm lấy công việc của mình bằng khả năng và sự cố gắng bản thân."
+            },
+            {
+              "q": "Khi phát hiện có khói và mùi cháy trong nhà, việc đầu tiên cần làm là:",
+              "options": [
+                "Trốn thật kỹ trong tủ quần áo",
+                "Hô hoán báo động và nhanh chóng thoát ra nơi an toàn",
+                "Cố thu gom toàn bộ đồ chơi trước khi chạy",
+                "Đứng quay video đăng mạng xã hội"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "An toàn tính mạng luôn là ưu tiên số một khi xảy ra hỏa hoạn."
+            },
+            {
+              "q": "Số điện thoại khẩn cấp gọi lực lượng Cảnh sát Phòng cháy chữa cháy là:",
+              "options": [
+                "113",
+                "115",
+                "114",
+                "111"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Tổng đài cứu hỏa Việt Nam là 114 (113: Cảnh sát, 115: Cấp cứu, 111: Bảo vệ trẻ em)."
+            },
+            {
+              "q": "Số điện thoại Tổng đài quốc gia bảo vệ trẻ em tại Việt Nam là:",
+              "options": [
+                "112",
+                "114",
+                "115",
+                "111"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tổng đài 111 hoạt động miễn phí 24/7 để hỗ trợ, bảo vệ trẻ em khi gặp nguy hiểm."
+            },
+            {
+              "q": "Để ứng phó an toàn khi gặp giông sét ngoài trời, em KHÔNG nên:",
+              "options": [
+                "Trú mưa dưới gốc cây cao đơn lẻ",
+                "Tìm nơi trú kín trong nhà an toàn",
+                "Rời khỏi ao hồ, bể bơi ngay lập tức",
+                "Tránh xa cột điện và vật kim loại cao"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Cây cao đơn lẻ dễ thu sét đánh trúng rất nguy hiểm."
+            },
+            {
+              "q": "Rèn luyện tính tự lập mang lại lợi ích gì cho học sinh?",
+              "options": [
+                "Phụ thuộc nhiều hơn vào gia đình",
+                "Tự tin, trưởng thành và dễ thích nghi trong cuộc sống",
+                "Không cần giao tiếp với bạn bè",
+                "Giảm khả năng giải quyết vấn đề"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tự lập giúp mỗi người chủ động và vững vàng hơn trước thử thách."
+            },
+            {
+              "q": "Khi người lạ trên đường nhờ em đi vào nơi vắng để giúp tìm thú cưng, em nên:",
+              "options": [
+                "Đi theo ngay mà không hỏi gì",
+                "Cho người đó địa chỉ nhà riêng",
+                "Từ chối lịch sự và đi đến nơi đông người nhờ người lớn giúp",
+                "Đi cùng vì nghĩ họ cần giúp thật"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Cảnh giác với lời mời của người lạ giúp phòng tránh nguy cơ bị xâm hại hoặc bắt cóc."
+            },
+            {
+              "q": "Số điện thoại khẩn cấp gọi xe Cấp cứu y tế là:",
+              "options": [
+                "113",
+                "114",
+                "111",
+                "115"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Gọi 115 khi có người bị tai nạn hoặc tình huống cấp cứu y tế khẩn cấp."
+            },
+            {
+              "q": "Cách tự chăm sóc sức khỏe tinh thần khi bị căng thẳng học tập là:",
+              "options": [
+                "Chia sẻ với bố mẹ, thầy cô và nghỉ ngơi điều độ",
+                "Thức khuya chơi game đến sáng",
+                "Giữ kín mọi lo lắng một mình",
+                "Bỏ bữa và không vận động"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nghỉ ngơi hợp lý và chia sẻ giúp cân bằng cảm xúc, nâng cao hiệu quả học tập."
+            },
+            {
+              "q": "Trước khi sử dụng thiết bị điện trong nhà, cần kiểm tra điều gì để đảm bảo an toàn?",
+              "options": [
+                "Thiết bị có màu sắc đẹp hay không",
+                "Tay khô ráo và dây điện không bị hở",
+                "Cắm thật nhiều phích vào một ổ điện",
+                "Dùng nước lau sạch ổ cắm đang có điện"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tay ướt hoặc dây điện hở dễ gây giật điện rất nguy hiểm."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Xưởng Di Sản & Học Đường Lành Mạnh",
+          "icon": "🏫",
+          "questions": [
+            {
+              "q": "Hành động nào góp phần bảo vệ và phát huy truyền thống quê hương?",
+              "options": [
+                "Vẽ bậy lên tường di tích cổ",
+                "Xả rác tại lễ hội truyền thống",
+                "Tìm hiểu, giới thiệu di tích lịch sử địa phương",
+                "Chê bai làn điệu dân ca quê nhà"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Trân trọng và lan tỏa giá trị văn hóa giúp giữ gìn bản sắc quê hương."
+            },
+            {
+              "q": "Bạo lực học đường bao gồm cả hành vi nào sau đây?",
+              "options": [
+                "Chỉ xảy ra khi có đánh nhau gây thương tích",
+                "Tranh luận lịch sự trong giờ học",
+                "Góp ý chân thành giúp bạn tiến bộ",
+                "Xúc phạm, cô lập hoặc đe dọa bạn bằng lời nói và trên mạng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Ngoài bạo lực thể chất, bạo lực tinh thần và bắt nạt mạng cũng là bạo lực học đường."
+            },
+            {
+              "q": "Khi chứng kiến một bạn bị nhóm khác bắt nạt, em nên làm gì?",
+              "options": [
+                "Nhanh chóng báo thầy cô hoặc người lớn có trách nhiệm",
+                "Quay clip phát tán lên mạng xã hội",
+                "Đứng xem và cười đùa cổ vũ",
+                "Giữ im lặng không nói với ai"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Báo người lớn giúp kịp thời ngăn chặn hành vi bạo lực và bảo vệ nạn nhân."
+            },
+            {
+              "q": "Văn hóa ứng xử văn minh trong trường học là:",
+              "options": [
+                "Nói trống không với người lớn",
+                "Lễ phép với thầy cô, thân thiện và tôn trọng bạn bè",
+                "Đặt biệt danh xúc phạm bạn",
+                "Gây ồn ào mất trật tự khi nghe giảng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Ứng xử văn minh xây dựng môi trường học đường an toàn và thân thiện."
+            },
+            {
+              "q": "Quốc gia cần giữ gìn các di sản văn hóa như Quan họ, Nhã nhạc cung đình Huế vì:",
+              "options": [
+                "Chỉ để trưng bày trong bảo tàng",
+                "Chỉ để thu phí du lịch",
+                "Đó là tài sản tinh thần quý báu lưu giữ bản sắc dân tộc",
+                "Vì không còn loại hình nghệ thuật mới"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Di sản văn hóa kết nối quá khứ với hiện tại và tạo nên bản sắc Việt Nam."
+            },
+            {
+              "q": "Khi xảy ra mâu thuẫn hiểu lầm với bạn, cách giải quyết tốt nhất là:",
+              "options": [
+                "Gọi thêm bạn bè đến dọa nạt",
+                "Nói xấu bạn trên mạng xã hội",
+                "Giận dỗi và cắt đứt liên lạc ngay",
+                "Bình tĩnh lắng nghe và trao đổi thẳng thắn để hòa giải"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Đối thoại hòa bình giúp tháo gỡ hiểu lầm và giữ gìn tình bạn bền lâu."
+            },
+            {
+              "q": "Hành vi nào vi phạm quy định giữ gìn vệ sinh môi trường trường học?",
+              "options": [
+                "Vứt rác bừa bãi ra sân trường sau giờ ra chơi",
+                "Bỏ rác đúng nơi quy định và phân loại rác",
+                "Tham gia trực nhật lớp đầy đủ",
+                "Chăm sóc bồn hoa trước hành lang lớp"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Giữ gìn trường lớp sạch đẹp là trách nhiệm chung của mỗi học sinh."
+            },
+            {
+              "q": "Tham gia câu lạc bộ nghệ thuật truyền thống ở trường giúp ích gì?",
+              "options": [
+                "Làm mất hoàn toàn thời gian học tập",
+                "Hiểu sâu và thêm tự hào về văn hóa dân tộc",
+                "Không giúp ích gì cho kỹ năng sống",
+                "Chỉ phù hợp với học sinh lớn tuổi"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Hoạt động ngoại khóa nuôi dưỡng tình yêu quê hương và phát triển năng khiếu."
+            },
+            {
+              "q": "Nếu bản thân trở thành nạn nhân của bắt nạt trên mạng, em nên:",
+              "options": [
+                "Nhắn tin chửi lại thật gay gắt",
+                "Chia sẻ thêm ảnh cá nhân để chứng minh",
+                "Lưu bằng chứng, chặn tài khoản xấu và báo bố mẹ, thầy cô",
+                "Im lặng chịu đựng một mình"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Lưu bằng chứng và nhờ người lớn hỗ trợ là cách xử lý an toàn và hiệu quả nhất."
+            },
+            {
+              "q": "Vai trò của đoàn kết trong tập thể lớp là:",
+              "options": [
+                "Khiến mọi người ỷ lại vào lớp trưởng",
+                "Làm mất cơ hội thể hiện cá tính riêng",
+                "Gây mất tập trung trong giờ học",
+                "Giúp cả lớp cùng tiến bộ và hoàn thành tốt nhiệm vụ"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Đoàn kết tạo nên sức mạnh tập thể để cùng học tốt, rèn tốt."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Đồi Quản Lí Tài Chính & Lao Động",
+          "icon": "💰",
+          "questions": [
+            {
+              "q": "Nguyên tắc cơ bản của quản lí tiền hiệu quả là:",
+              "options": [
+                "Chi tiêu hợp lý, ưu tiên nhu cầu thiết yếu và tiết kiệm",
+                "Có bao nhiêu tiền đều tiêu hết ngay",
+                "Vay mượn bạn bè để mua đồ chơi",
+                "Không bao giờ lập kế hoạch chi tiêu"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Quản lí tiền tốt giúp chủ động tài chính và có khoản dự phòng khi cần."
+            },
+            {
+              "q": "Quy tắc tiết kiệm phổ biến giúp phân chia tiền hợp lý cho học sinh là:",
+              "options": [
+                "Dành toàn bộ tiền mua đồ ăn vặt",
+                "Chia thành các khoản: chi tiêu cần thiết, tiết kiệm và sẻ chia",
+                "Giấu tiền không cho ai biết cách dùng",
+                "Mua mọi món đồ đang quảng cáo"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Phân bổ ngân sách rõ ràng giúp hình thành thói quen tài chính lành mạnh."
+            },
+            {
+              "q": "Hành vi nào thể hiện lao động tự giác và sáng tạo?",
+              "options": [
+                "Đợi thầy cô nhắc nhiều lần mới làm việc",
+                "Sao chép nguyên mẫu của người khác",
+                "Chủ động tìm cách làm bài khoa học và hoàn thành đúng hạn",
+                "Làm qua loa cho xong trách nhiệm"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Tự giác và sáng tạo giúp nâng cao năng suất và chất lượng công việc."
+            },
+            {
+              "q": "Nhu cầu thiết yếu đối với học sinh là:",
+              "options": [
+                "Đồ chơi phiên bản giới hạn đắt tiền",
+                "Thẻ nạp game trực tuyến",
+                "Phụ kiện thời trang chạy theo xu hướng",
+                "Sách vở, đồng phục, ăn uống và chăm sóc sức khỏe"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Phân biệt 'cần' (thiết yếu) và 'muốn' (sở thích) giúp tránh chi tiêu lãng phí."
+            },
+            {
+              "q": "Khi muốn mua một chiếc xe đạp mới sau 6 tháng, cách làm thông minh là:",
+              "options": [
+                "Lập mục tiêu tiết kiệm mỗi tuần và hạn chế chi tiêu thừa",
+                "Vay nóng để mua ngay lập tức",
+                "Đòi bố mẹ phải mua bằng mọi giá",
+                "Bỏ học để đi kiếm tiền"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Mục tiêu tiết kiệm cụ thể giúp rèn tính kiên trì và chủ động."
+            },
+            {
+              "q": "Lao động chân chính mang lại giá trị gì cho con người?",
+              "options": [
+                "Chỉ gây mệt mỏi không có lợi ích",
+                "Tạo ra của cải, rèn luyện kỹ năng và mang lại niềm vui sống",
+                "Chỉ cần thiết khi đã lớn tuổi",
+                "Làm giảm sự sáng tạo cá nhân"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Mọi nghề nghiệp chân chính đều đóng góp tích cực cho xã hội."
+            },
+            {
+              "q": "Việc ghi chép sổ thu – chi hằng tuần giúp em:",
+              "options": [
+                "Chỉ tốn thời gian vô ích",
+                "Tăng số tiền hiện có ngay lập tức",
+                "Biết rõ tiền đi đâu để điều chỉnh chi tiêu hợp lý",
+                "Không cần phải tiết kiệm nữa"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Theo dõi thu – chi giúp nhận ra các khoản chi chưa cần thiết."
+            },
+            {
+              "q": "Hành vi nào gây lãng phí điện năng và tiền bạc trong gia đình?",
+              "options": [
+                "Tận dụng ánh sáng tự nhiên ban ngày",
+                "Tắt thiết bị điện khi không sử dụng",
+                "Rút sạc pin khi thiết bị đã sạc đầy",
+                "Ra khỏi phòng nhưng không tắt đèn, quạt và điều hòa"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tiết kiệm điện vừa giảm chi phí gia đình vừa bảo vệ môi trường."
+            },
+            {
+              "q": "Trong nhóm trực nhật, thái độ lao động đúng đắn là:",
+              "options": [
+                "Phối hợp vui vẻ và hoàn thành phần việc được giao",
+                "Đùn đẩy việc nặng cho bạn khác",
+                "Làm việc riêng trong lúc cả nhóm dọn",
+                "Bỏ về sớm khi chưa làm xong"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Trách nhiệm và tinh thần hợp tác giúp công việc hoàn thành nhanh, sạch."
+            },
+            {
+              "q": "Vì sao học sinh nên tìm hiểu về các nghề nghiệp phổ biến?",
+              "options": [
+                "Để tránh phải học các môn văn hóa",
+                "Để định hướng tương lai phù hợp năng lực và sở thích",
+                "Để chọn nghề chỉ theo ý muốn bạn bè",
+                "Vì không cần học cũng làm được nghề"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Hiểu biết nghề nghiệp sớm giúp học sinh có động lực học tập rõ ràng hơn."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Hẻm Núi Lẽ Phải & Môi Trường",
+          "icon": "🌿",
+          "questions": [
+            {
+              "q": "Bảo vệ lẽ phải có nghĩa là:",
+              "options": [
+                "Ủng hộ mọi việc bạn thân làm dù sai",
+                "Im lặng trước các hành vi bất công",
+                "Tôn trọng, ủng hộ và bênh vực những điều đúng đắn",
+                "Chỉ làm điều đúng khi có người giám sát"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Lẽ phải là những điều đúng đắn phù hợp đạo lý và pháp luật."
+            },
+            {
+              "q": "Hành vi nào thể hiện bảo vệ môi trường sống hằng ngày?",
+              "options": [
+                "Vứt rác thải nhựa xuống sông hồ",
+                "Đốt rác sinh hoạt bừa bãi gần khu dân cư",
+                "Hái hoa bẻ cành trong công viên",
+                "Hạn chế dùng túi ni-lông và tích cực trồng cây xanh"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Giảm rác nhựa và tăng cây xanh góp phần giữ gìn hệ sinh thái bền vững."
+            },
+            {
+              "q": "Phân loại rác tại nguồn giúp ích gì?",
+              "options": [
+                "Thuận tiện cho việc tái chế và giảm lượng rác chôn lấp",
+                "Làm tăng khối lượng rác thải",
+                "Không mang lại lợi ích môi trường",
+                "Chỉ tốn thêm thùng chứa"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Phân loại rác hữu cơ, rác tái chế và rác còn lại giúp xử lý hiệu quả hơn."
+            },
+            {
+              "q": "Khi bạn thân lấy nhầm đồ của bạn khác và không chịu trả, em nên:",
+              "options": [
+                "Che giấu giúp bạn vì tình cảm cá nhân",
+                "Khuyên bạn trung thực trả lại vì đó là điều đúng",
+                "Lờ đi xem như không thấy",
+                "Xúi bạn giấu kỹ hơn"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Bảo vệ lẽ phải đòi hỏi sự công tâm, không thiên vị sai trái vì nể nang."
+            },
+            {
+              "q": "Tài nguyên thiên nhiên nào sau đây là tài nguyên tái tạo?",
+              "options": [
+                "Than đá",
+                "Dầu mỏ",
+                "Năng lượng mặt trời và năng lượng gió",
+                "Khí đốt tự nhiên"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Năng lượng mặt trời và gió tự tái tạo, thân thiện với môi trường."
+            },
+            {
+              "q": "Nguyên nhân chính do con người gây ô nhiễm không khí đô thị là:",
+              "options": [
+                "Trồng nhiều cây xanh trên vỉa hè",
+                "Đi bộ và đi xe đạp đi học",
+                "Sử dụng điện mặt trời áp mái",
+                "Khí thải từ phương tiện giao thông và nhà máy chưa xử lý"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cắt giảm khí thải giúp cải thiện chất lượng không khí cho cộng đồng."
+            },
+            {
+              "q": "Phản đối hành vi chặt phá rừng trái phép là việc làm thể hiện:",
+              "options": [
+                "Ý thức bảo vệ tài nguyên và môi trường",
+                "Thiếu tôn trọng người làm lâm nghiệp",
+                "Gây khó khăn cho phát triển kinh tế",
+                "Không liên quan đến học sinh"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Rừng giúp điều hòa khí hậu, giữ đất và chống lũ lụt thiên tai."
+            },
+            {
+              "q": "Sử dụng nước sinh hoạt tiết kiệm tại gia đình là:",
+              "options": [
+                "Xả vòi nước chảy liên tục khi đánh răng",
+                "Khóa kín vòi nước khi không dùng và sửa chỗ rò rỉ",
+                "Tưới cây bằng nước sạch giữa trưa nắng gắt",
+                "Rửa xe liên tục bằng nhiều nước sạch"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Nguồn nước ngọt hữu hạn, tiết kiệm nước giúp bảo vệ tài nguyên quý giá."
+            },
+            {
+              "q": "Vì sao cần dũng cảm góp ý khi thấy việc làm sai trái?",
+              "options": [
+                "Để mọi người sợ hãi mình",
+                "Để tạo mâu thuẫn với bạn bè",
+                "Góp phần ngăn chặn cái sai và xây dựng cộng đồng tiến bộ",
+                "Chỉ để thể hiện sự nổi bật"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Góp ý khéo léo, đúng đắn giúp mọi người sửa sai và cùng tốt hơn."
+            },
+            {
+              "q": "Thông điệp '3R' trong bảo vệ môi trường là gì?",
+              "options": [
+                "Mua mới – Dùng một lần – Vứt bỏ",
+                "Khai thác – Tiêu thụ – Đốt bỏ",
+                "Thu gom – Chôn lấp – Bỏ quên",
+                "Giảm thiểu – Tái sử dụng – Tái chế"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "3R (Reduce – Reuse – Recycle) là nguyên tắc vàng giảm rác thải nhựa."
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Mê Cung Hiến Pháp & Quyền Công Dân",
+          "icon": "📜",
+          "questions": [
+            {
+              "q": "Trong hệ thống pháp luật Việt Nam, văn bản nào có hiệu lực pháp lý cao nhất?",
+              "options": [
+                "Hiến pháp",
+                "Nghị định",
+                "Thông tư",
+                "Nội quy trường học"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Hiến pháp là đạo luật cơ bản của Nhà nước, mọi văn bản khác phải phù hợp Hiến pháp."
+            },
+            {
+              "q": "Quyền và nghĩa vụ cơ bản của công dân có mối quan hệ như thế nào?",
+              "options": [
+                "Chỉ cần hưởng quyền, không làm nghĩa vụ",
+                "Gắn bó chặt chẽ, song hành không tách rời",
+                "Có thể chọn chỉ làm nghĩa vụ",
+                "Hoàn toàn độc lập với nhau"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Công dân vừa được hưởng quyền lợi hợp pháp vừa có trách nhiệm thực hiện nghĩa vụ."
+            },
+            {
+              "q": "Nghĩa vụ cơ bản của công dân trong độ tuổi phổ thông là:",
+              "options": [
+                "Đi làm toàn thời gian thay vì đi học",
+                "Không cần tuân thủ nội quy trường lớp",
+                "Học tập để phát triển bản thân và đóng góp cho đất nước",
+                "Bỏ học nếu thấy bài khó"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Học tập vừa là quyền lợi vừa là nghĩa vụ thiêng liêng của công dân trẻ."
+            },
+            {
+              "q": "Cơ quan nào có quyền ban hành Hiến pháp và luật ở nước ta?",
+              "options": [
+                "Chính phủ",
+                "Tòa án nhân dân",
+                "Ủy ban nhân dân cấp xã",
+                "Quốc hội"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Quốc hội là cơ quan đại biểu cao nhất của nhân dân, thực hiện quyền lập hiến và lập pháp."
+            },
+            {
+              "q": "Quyền nào sau đây là quyền cơ bản của trẻ em theo luật định?",
+              "options": [
+                "Quyền được học tập, chăm sóc sức khỏe và bảo vệ",
+                "Quyền tự ý lái xe máy khi dưới 16 tuổi",
+                "Quyền bỏ học không cần lý do",
+                "Quyền xúc phạm người khác trên mạng"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Luật Trẻ em bảo đảm trẻ được phát triển toàn diện và sống an toàn."
+            },
+            {
+              "q": "Hành vi nào thể hiện công dân tuân thủ pháp luật?",
+              "options": [
+                "Vượt đèn đỏ khi đường vắng người",
+                "Chấp hành đúng tín hiệu đèn giao thông khi qua đường",
+                "Tự ý lấn chiếm vỉa hè kinh doanh",
+                "Xả rác xuống kênh rạch công cộng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tự giác tuân thủ pháp luật góp phần giữ trật tự và an toàn xã hội."
+            },
+            {
+              "q": "Quyền bất khả xâm phạm về chỗ ở có nghĩa là:",
+              "options": [
+                "Ai cũng có thể vào nhà hàng xóm tự do",
+                "Chỉ áp dụng đối với nhà lớn",
+                "Không ai được tự ý vào nhà người khác khi chưa được phép hoặc trái luật",
+                "Không có quy định pháp luật bảo vệ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Hiến pháp bảo vệ quyền riêng tư và sự an toàn về chỗ ở của công dân."
+            },
+            {
+              "q": "Công dân có quyền tự do ngôn luận nhưng phải đảm bảo điều gì?",
+              "options": [
+                "Được phép bịa đặt tin sai sự thật",
+                "Được phép xúc phạm bất kỳ ai",
+                "Không chịu trách nhiệm về lời nói",
+                "Tôn trọng sự thật, pháp luật và danh dự của người khác"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tự do ngôn luận luôn đi kèm trách nhiệm pháp lý và đạo đức."
+            },
+            {
+              "q": "Mọi công dân đều bình đẳng trước pháp luật nghĩa là:",
+              "options": [
+                "Ai vi phạm pháp luật đều bị xử lý công bằng như nhau",
+                "Người giàu được miễn trách nhiệm pháp lý",
+                "Mỗi địa phương xử phạt theo cảm tính",
+                "Người có chức vụ không phải theo luật"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nguyên tắc bình đẳng bảo đảm công lý trong xã hội pháp quyền."
+            },
+            {
+              "q": "Đóng thuế đầy đủ theo quy định pháp luật là:",
+              "options": [
+                "Việc làm hoàn toàn tự nguyện không bắt buộc",
+                "Nghĩa vụ của công dân góp phần xây dựng hạ tầng công cộng",
+                "Chỉ dành cho người nước ngoài",
+                "Không mang lại lợi ích cho xã hội"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Nguồn thu từ thuế dùng xây trường học, bệnh viện, đường sá phục vụ nhân dân."
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Thành Phố Giao Thông & Văn Hóa Số",
+          "icon": "🚦",
+          "questions": [
+            {
+              "q": "Khi đi xe đạp tham gia giao thông, học sinh cần:",
+              "options": [
+                "Dàn hàng ba, hàng bốn nói chuyện",
+                "Vượt đèn đỏ khi thấy ít xe",
+                "Đi đúng làn đường bên phải và đội mũ bảo hiểm",
+                "Buông hai tay khi đang xuống dốc"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Chấp hành luật giao thông giúp bảo vệ an toàn cho chính mình và mọi người."
+            },
+            {
+              "q": "Hành vi nào thể hiện văn hóa ứng xử văn minh trên không gian mạng?",
+              "options": [
+                "Dùng từ ngữ thô tục xúc phạm bạn",
+                "Đăng ảnh riêng tư của bạn khi chưa xin phép",
+                "Phát tán tin giả gây hoang mang",
+                "Bình luận lịch sự, tôn trọng quan điểm của người khác"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Ứng xử văn minh online giúp xây dựng môi trường mạng tích cực, an toàn."
+            },
+            {
+              "q": "Khi thấy đèn tín hiệu giao thông chuyển sang màu vàng, người điều khiển xe cần:",
+              "options": [
+                "Giảm tốc độ và dừng lại trước vạch dừng (trừ khi đã vượt quá vạch)",
+                "Tăng tốc thật nhanh để vượt qua",
+                "Bấm còi liên tục rồi đi tiếp",
+                "Rẽ trái đột ngột không quan sát"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Đèn vàng báo hiệu sắp đổi sang đèn đỏ, cần giảm tốc đảm bảo an toàn."
+            },
+            {
+              "q": "Để bảo mật tài khoản cá nhân trên mạng, em nên:",
+              "options": [
+                "Dùng chung ngày sinh làm mật khẩu mọi nơi",
+                "Đặt mật khẩu mạnh và không chia sẻ mã OTP cho người lạ",
+                "Gửi mật khẩu cho bạn bè giữ hộ",
+                "Đăng nhập tài khoản trên máy công cộng rồi quên thoát"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Mật khẩu mạnh và giữ kín mã OTP giúp ngăn chặn nguy cơ bị chiếm đoạt tài khoản."
+            },
+            {
+              "q": "Khi sang đường ở nơi có vạch kẻ dành cho người đi bộ, em nên:",
+              "options": [
+                "Chạy thật nhanh qua dải phân cách",
+                "Vừa đi vừa cúi mặt xem điện thoại",
+                "Quan sát hai phía và đi đúng phần vạch kẻ đường",
+                "Băng qua ngay trước đầu xe đang lao tới"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Quan sát kỹ và đi đúng vạch giúp giảm tối đa nguy cơ tai nạn."
+            },
+            {
+              "q": "Dấu hiệu nhận biết một tin tức giả (fake news) trên mạng là:",
+              "options": [
+                "Được đăng trên cổng thông tin chính thức của cơ quan nhà nước",
+                "Có trích dẫn tác giả và ngày giờ rõ ràng",
+                "Nội dung khách quan, kiểm chứng được từ nhiều báo uy tín",
+                "Tiêu đề giật gân, không rõ nguồn gốc và thiếu kiểm chứng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Luôn kiểm tra nguồn phát và tính xác thực trước khi tin hoặc chia sẻ."
+            },
+            {
+              "q": "Người ngồi sau xe mô tô, xe gắn máy cần làm gì để an toàn?",
+              "options": [
+                "Đội mũ bảo hiểm đạt chuẩn và cài quai đúng quy cách",
+                "Đội mũ lỏng lẻo không cài quai",
+                "Đứng lên yên xe khi đang chạy",
+                "Cầm ô che mưa làm cản gió khi xe chạy nhanh"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Cài quai mũ bảo hiểm đúng cách giúp bảo vệ vùng đầu hiệu quả khi xảy ra va chạm."
+            },
+            {
+              "q": "Quyền tác giả trên môi trường số yêu cầu chúng ta:",
+              "options": [
+                "Tự do lấy bài của người khác rồi ghi tên mình",
+                "Ghi nguồn rõ ràng khi trích dẫn bài viết hoặc hình ảnh của người khác",
+                "Cắt bỏ chữ ký tác giả trên tranh vẽ",
+                "Không cần quan tâm ai là người tạo ra"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tôn trọng bản quyền khuyến khích sự sáng tạo và trung thực học thuật."
+            },
+            {
+              "q": "Vì sao không nên kết bạn và trò chuyện riêng tư với người lạ hoàn toàn trên mạng?",
+              "options": [
+                "Vì mạng sẽ bị ngắt kết nối",
+                "Vì điện thoại nhanh hết pin",
+                "Vì có thể gặp đối tượng xấu lừa đảo hoặc xâm hại",
+                "Vì không dùng được emoji"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Giữ ranh giới an toàn với người lạ giúp bảo vệ thông tin và bản thân."
+            },
+            {
+              "q": "Quy tắc giao thông khi không có vỉa hè cho người đi bộ là:",
+              "options": [
+                "Đi giữa lòng đường cho thoáng",
+                "Chạy zíc-zắc qua lại hai bên đường",
+                "Đi hàng ngang chiếm hết lối xe chạy",
+                "Đi sát mép đường bên phải theo chiều đi của mình"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Đi sát mép đường giúp người đi bộ dễ quan sát và tránh phương tiện cơ giới."
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Đài Quan Sát Lí Tưởng & Khoan Dung",
+          "icon": "🕊️",
+          "questions": [
+            {
+              "q": "Biểu hiện của thanh thiếu niên có lí tưởng sống cao đẹp là:",
+              "options": [
+                "Xác định mục tiêu học tập rõ ràng để cống hiến cho đất nước",
+                "Sống buông thả, không có mục tiêu",
+                "Chỉ chạy theo thú vui tức thời",
+                "Ngại khó khăn, né tránh trách nhiệm"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Lí tưởng sống tốt đẹp định hướng hành động và tạo động lực vươn lên."
+            },
+            {
+              "q": "Lòng khoan dung trong cuộc sống giúp mối quan hệ giữa người với người:",
+              "options": [
+                "Căng thẳng và xa cách hơn",
+                "Gắn kết, hòa bình và dễ cảm thông hơn",
+                "Dễ phát sinh mâu thuẫn kéo dài",
+                "Thiếu sự tôn trọng lẫn nhau"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Khoan dung là rộng lòng tha thứ cho lỗi lầm của người khác khi họ biết sửa chữa."
+            },
+            {
+              "q": "Biểu hiện của tinh thần hợp tác hiệu quả trong làm việc nhóm là:",
+              "options": [
+                "Chỉ làm theo ý mình, bác bỏ ý kiến bạn",
+                "Để một bạn gánh toàn bộ công việc",
+                "Biết lắng nghe, phân công rõ ràng và hỗ trợ lẫn nhau",
+                "Chỉ trích nhau khi xảy ra sai sót"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Hợp tác chân thành giúp phát huy thế mạnh của từng thành viên."
+            },
+            {
+              "q": "Khoan dung KHÔNG đồng nghĩa với thái độ nào?",
+              "options": [
+                "Tha thứ cho bạn đã chân thành nhận lỗi",
+                "Lắng nghe hoàn cảnh của người khác",
+                "Tôn trọng sự khác biệt về sở thích",
+                "Bao che, dung túng cho hành vi cố tình làm sai"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Khoan dung đi cùng công bằng và hướng con người tới sự sửa đổi tích cực."
+            },
+            {
+              "q": "Để thực hiện lí tưởng sống của bản thân ngay từ khi còn đi học, em cần:",
+              "options": [
+                "Học tập tốt, rèn đạo đức và tích cực tham gia hoạt động cộng đồng",
+                "Đợi khi tốt nghiệp đại học mới bắt đầu cố gắng",
+                "Chỉ quan tâm điểm số mà bỏ qua kỹ năng sống",
+                "Không cần quan tâm đến xã hội xung quanh"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Những việc làm nhỏ hằng ngày xây nền tảng cho ước mơ lớn sau này."
+            },
+            {
+              "q": "Tôn trọng sự khác biệt văn hóa, vùng miền thể hiện đức tính nào?",
+              "options": [
+                "Tính bảo thủ và định kiến",
+                "Lòng khoan dung và tôn trọng lẽ phải",
+                "Sự thiếu tự tin về bản thân",
+                "Thái độ thờ ơ với cộng đồng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Mỗi vùng miền có nét đẹp riêng làm phong phú bản sắc chung."
+            },
+            {
+              "q": "Khi bạn cùng nhóm làm sai một phần bài thuyết trình, em nên phản ứng thế nào?",
+              "options": [
+                "Mắng bạn gay gắt trước mặt cả lớp",
+                "Yêu cầu đuổi bạn ra khỏi nhóm ngay",
+                "Bình tĩnh góp ý và cùng bạn sửa lại cho hoàn chỉnh",
+                "Bỏ mặc phần sai không sửa"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Hỗ trợ nhau sửa lỗi giúp cả nhóm đạt kết quả tốt và giữ tình đoàn kết."
+            },
+            {
+              "q": "Hành động nào thể hiện tinh thần cống hiến cho cộng đồng?",
+              "options": [
+                "Chỉ làm việc khi được trả tiền",
+                "Thờ ơ trước khó khăn chung của xóm giềng",
+                "Xả rác khi không có camera",
+                "Tham gia dọn vệ sinh đường làng, quyên góp giúp bạn vùng lũ"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cống hiến không cần chờ lớn lao, bắt đầu từ việc tốt phù hợp lứa tuổi."
+            },
+            {
+              "q": "Lòng yêu nước của học sinh trong thời bình được thể hiện rõ nhất qua:",
+              "options": [
+                "Chăm ngoan, học giỏi và giữ gìn bản sắc dân tộc",
+                "Nói lời suông nhưng lười học tập",
+                "Bắt chước mọi trào lưu thiếu chọn lọc",
+                "Không quan tâm lịch sử dân tộc"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tri thức và đạo đức của thế hệ trẻ chính là sức mạnh xây dựng đất nước."
+            },
+            {
+              "q": "Hợp tác quốc tế vì hòa bình giúp các quốc gia:",
+              "options": [
+                "Phụ thuộc một chiều vào nước khác",
+                "Cùng phát triển kinh tế, bảo vệ môi trường và ngăn ngừa xung đột",
+                "Mất đi bản sắc văn hóa riêng",
+                "Không cần tự lực phát triển"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tinh thần hòa bình, hữu nghị mang lại lợi ích chung cho nhân loại."
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Đỉnh Công Dân Vinh Danh",
+          "icon": "🏆",
+          "questions": [
+            {
+              "q": "Khách quan và công bằng trong đánh giá là:",
+              "options": [
+                "Chấm điểm cao hơn cho bạn thân",
+                "Đánh giá chỉ theo cảm tính nhất thời",
+                "Tôn trọng sự thật, căn cứ vào tiêu chí chung và không thiên vị",
+                "Chỉ nghe thông tin từ một phía"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Khách quan giúp đưa ra kết luận đúng đắn và tạo sự tin phục trong tập thể."
+            },
+            {
+              "q": "Hành vi nào thể hiện lối sống có trách nhiệm của công dân trẻ?",
+              "options": [
+                "Đổ lỗi cho hoàn cảnh mỗi khi thất bại",
+                "Hứa hẹn nhiều nhưng không thực hiện",
+                "Chỉ làm việc mình thích và bỏ bê nhiệm vụ chung",
+                "Nhận lỗi khi sai và hoàn thành tốt nhiệm vụ đã nhận"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Trách nhiệm là nền tảng tạo nên uy tín và sự trưởng thành."
+            },
+            {
+              "q": "Khi đứng trước một quyết định khó khăn liên quan đến đạo đức, em nên:",
+              "options": [
+                "Suy nghĩ kỹ, chọn điều đúng đắn và tham khảo ý kiến người tin cậy",
+                "Làm theo số đông dù biết là sai",
+                "Chọn cách dễ nhất bất chấp hậu quả",
+                "Phớt lờ không quan tâm kết quả"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Bản lĩnh đạo đức giúp ta giữ vững giá trị tốt đẹp trong mọi hoàn cảnh."
+            },
+            {
+              "q": "Phẩm chất nào sau đây KHÔNG phải là chuẩn mực đạo đức công dân tốt?",
+              "options": [
+                "Trung thực, nhân ái và kiên trì",
+                "Ích kỷ, gian dối và vô cảm",
+                "Khoan dung, công bằng và trách nhiệm",
+                "Tự lập, siêng năng và yêu nước"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Sự ích kỷ và gian dối đi ngược lại lợi ích cộng đồng và sự phát triển bản thân."
+            },
+            {
+              "q": "Làm thế nào để lan tỏa những giá trị sống tốt đẹp đến bạn bè?",
+              "options": [
+                "Chỉ khuyên nhủ người khác nhưng bản thân làm ngược lại",
+                "Ép buộc bạn bè nghe theo ý mình",
+                "Sống gương mẫu bằng hành động tích cực mỗi ngày",
+                "Phán xét lỗi lầm nhỏ của bạn"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Tấm gương hành động luôn có sức thuyết phục mạnh mẽ hơn lời nói."
+            },
+            {
+              "q": "Khi tập thể lớp bầu ban cán sự, cách bỏ phiếu đúng đắn là:",
+              "options": [
+                "Chọn ngẫu nhiên không cần suy nghĩ",
+                "Chỉ bầu cho người hứa bao ăn vặt",
+                "Không tham gia bầu chọn",
+                "Chọn người có năng lực, trách nhiệm và gương mẫu"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Bỏ phiếu công tâm giúp xây dựng ban cán sự lớp vững mạnh."
+            },
+            {
+              "q": "Xây dựng xã hội văn minh, nhân ái cần sự chung tay của:",
+              "options": [
+                "Tất cả mọi người, kể cả học sinh từ những việc làm nhỏ",
+                "Chỉ riêng các cơ quan quản lý nhà nước",
+                "Chỉ những người nổi tiếng",
+                "Chỉ người có điều kiện kinh tế"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Mỗi hành động tử tế của cá nhân đều góp phần làm xã hội tốt đẹp hơn."
+            },
+            {
+              "q": "Quyền tự do của mỗi cá nhân phải được thực hiện trong giới hạn nào?",
+              "options": [
+                "Làm bất cứ điều gì mình thích",
+                "Không xâm phạm quyền và lợi ích hợp pháp của người khác",
+                "Không cần quan tâm đến pháp luật",
+                "Chỉ áp dụng khi ở một mình"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tự do chân chính luôn gắn với kỷ luật và sự tôn trọng cộng đồng."
+            },
+            {
+              "q": "Ý nghĩa của việc thường xuyên tự nhìn lại và đánh giá bản thân là:",
+              "options": [
+                "Để tự ti về những thiếu sót",
+                "Để so sánh ganh đua với bạn bè",
+                "Phát huy điểm mạnh, sớm khắc phục hạn chế để tiến bộ",
+                "Không mang lại tác dụng gì"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Tự phản tỉnh giúp mỗi người hoàn thiện nhân cách bền vững hơn."
+            },
+            {
+              "q": "Mục tiêu cao nhất của việc học môn Giáo dục công dân là:",
+              "options": [
+                "Chỉ để thuộc lòng lý thuyết đi thi",
+                "Chỉ để biết tên các cơ quan nhà nước",
+                "Không cần áp dụng vào đời sống",
+                "Hiểu lẽ phải, sống nhân ái và trở thành công dân có trách nhiệm"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "GDCD trang bị tri thức pháp luật, đạo đức và kỹ năng sống thực tế cho học sinh."
             }
           ]
         }
