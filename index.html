@@ -1677,6 +1677,36 @@
       #custom-overlay .panel .face-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
       #face-picker-overlay .panel .face-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     }
+    .panel, .glass-card, .admin-panel, .map-card, .quiz-card {
+      position: relative;
+    }
+    .quiz-header {
+      padding-right: 38px;
+    }
+    #btn-reopen-login {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 48;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(250, 204, 21, 0.75);
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde047;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    #btn-reopen-login:hover {
+      transform: translateY(-1px);
+      background: rgba(30, 41, 59, 0.95);
+    }
     .modal-close-x {
       position: absolute;
       top: 10px;
@@ -1884,6 +1914,7 @@
   </div>
 
   <!-- Start Screen -->
+  <button type="button" id="btn-reopen-login" title="Mở lại form đăng nhập">🔑 Đăng nhập</button>
   <div id="start-screen" class="overlay active">
     <div class="panel">
       <div style="font-size: 2.3rem; margin-bottom: 6px;">🏆</div>
@@ -8755,7 +8786,10 @@
     }
 
     function attachModalCloseXButtons() {
+      const reopenLoginBtn = document.getElementById('btn-reopen-login');
       const mapClose = [
+        ['start-screen', null],
+        ['question-overlay', 'btn-skip-q'],
         ['lb-overlay', 'btn-lb-close'],
         ['face-picker-overlay', 'btn-face-picker-close'],
         ['custom-overlay', 'btn-custom-close'],
@@ -8773,16 +8807,26 @@
       mapClose.forEach(([ovId, btnId]) => {
         const ov = document.getElementById(ovId);
         if (!ov) return;
-        const card = ov.querySelector('.panel, .glass-card, .admin-panel, .map-card');
+        const card = ov.querySelector('.panel, .glass-card, .admin-panel, .map-card, .quiz-card');
         if (!card || card.querySelector('.modal-close-x')) return;
         const xBtn = document.createElement('button');
         xBtn.type = 'button';
         xBtn.className = 'modal-close-x';
         xBtn.setAttribute('aria-label', 'Đóng');
-        xBtn.setAttribute('title', 'Đóng (X)');
+        xBtn.setAttribute('title', ovId === 'start-screen' ? 'Đóng form đăng nhập' : 'Đóng (X)');
         xBtn.textContent = '✕';
         xBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (ovId === 'start-screen') {
+            ov.classList.remove('active');
+            try {
+              if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+              }
+            } catch (_) {}
+            if (reopenLoginBtn) reopenLoginBtn.style.display = 'inline-flex';
+            return;
+          }
           if (btnId) {
             const target = document.getElementById(btnId);
             if (target) { target.click(); return; }
@@ -8791,6 +8835,13 @@
         });
         card.appendChild(xBtn);
       });
+      if (reopenLoginBtn) {
+        reopenLoginBtn.addEventListener('click', () => {
+          reopenLoginBtn.style.display = 'none';
+          const ss = document.getElementById('start-screen');
+          if (ss) ss.classList.add('active');
+        });
+      }
 
       const restSaveBtn = document.getElementById('btn-rest-save-exit');
       if (restSaveBtn) {
