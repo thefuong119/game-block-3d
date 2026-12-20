@@ -1746,32 +1746,28 @@
     <div class="panel">
       <div style="font-size: 2.3rem; margin-bottom: 6px;">🏆</div>
       <h1 class="panel-title">Đường Lên Đỉnh<br>Công Nghệ</h1>
-      <p class="panel-subtitle">
-        Đồng hành cùng bạn học sinh vượt qua <strong>10 chặng đường 3D</strong> với <strong>30 thử thách</strong> Tin học & Công nghệ, thu thập tiền vàng và chinh phục <strong>Cúp Vàng Vinh Danh</strong>!
-      </p>
-
       <div class="field-group">
-        <label class="field-label" for="player-name-input">Tên người chơi (hiển thị trên bảng vinh danh)</label>
-        <input type="text" id="player-name-input" class="text-input" maxlength="28" placeholder="Ví dụ: Nguyễn Thế Phương" />
+        <label class="field-label" for="player-name-input">👤 Tên người chơi</label>
+        <input type="text" id="player-name-input" class="text-input" maxlength="28" placeholder="Nguyễn Thế Phương" />
       </div>
 
       <div class="field-group" style="margin-top: 8px;">
-        <label class="field-label" for="player-pin-input">Mật khẩu / Mã PIN cá nhân (tránh trùng tên &amp; để lưu chặng)</label>
-        <input type="password" id="player-pin-input" class="text-input" maxlength="24" placeholder="Nhập mật khẩu bất kỳ để lưu riêng dữ liệu..." autocomplete="new-password" />
+        <label class="field-label" for="player-pin-input">🔑 Mật khẩu</label>
+        <input type="password" id="player-pin-input" class="text-input" maxlength="24" placeholder="••••••" autocomplete="new-password" />
       </div>
       <div id="save-status-hint" style="font-size:0.78rem; color:#6ee7b7; font-weight:700; min-height:1.1em; margin: -4px 0 8px;"></div>
 
       <div id="journey-summary" style="font-size:0.84rem; color:#93c5fd; font-weight:700; margin-bottom:12px;">
-        Hành trình gồm 10 chặng đường · 30 câu hỏi chinh phục
+        🗺️ 10 chặng · 🏆 Cúp Vàng
       </div>
 
-      <button type="button" class="btn-primary" id="btn-start">Bắt Đầu Hành Trình 🚀</button>
-      <button type="button" class="btn-secondary" id="btn-continue-save" style="width:100%; margin-top:8px; display:none; border-color:rgba(16,185,129,0.7); color:#6ee7b7; font-weight:800;">▶️ Chơi tiếp bản đã lưu</button>
+      <button type="button" class="btn-primary" id="btn-start">🚀 Bắt đầu</button>
+      <button type="button" class="btn-secondary" id="btn-continue-save" style="width:100%; margin-top:8px; display:none; border-color:rgba(16,185,129,0.7); color:#6ee7b7; font-weight:800;">▶️ Chơi tiếp</button>
 
       <div class="start-meta">
-        <span>⌨️ Phím 1–4 chọn đáp án</span>
-        <span>💡 Gợi ý 50/50</span>
-        <span>🎵 Âm thanh sống động</span>
+        <span>⌨️ 1–4</span>
+        <span>💡 50/50</span>
+        <span>🎵 Âm thanh</span>
       </div>
 
 
@@ -2164,19 +2160,19 @@
   <div id="face-picker-overlay" class="overlay" style="z-index: 64;">
     <div class="panel" style="max-width: 500px; text-align:left; padding:18px 20px;">
       <div class="admin-header" style="margin-bottom:10px; padding-right:34px;">
-        <h2 style="margin:0; font-size:1.25rem; color:#fde047;">😊 Chọn Gương Mặt &amp; Avatar</h2>
+        <h2 style="margin:0; font-size:1.25rem; color:#fde047;">😊 Gương mặt &amp; Avatar</h2>
       </div>
       <div class="field-group" style="margin-bottom: 10px; text-align:left;">
-        <span class="field-label">Chọn gương mặt nhân vật (Nam / Nữ · 1–5 xu)</span>
+        <span class="field-label">Giới tính</span>
         <div class="gender-tabs" id="start-gender-tabs">
-          <button type="button" class="gender-tab active" data-gender="male">👦 Nam (5 mẫu)</button>
-          <button type="button" class="gender-tab" data-gender="female">👧 Nữ (5 mẫu)</button>
+          <button type="button" class="gender-tab active" data-gender="male">👦 Nam</button>
+          <button type="button" class="gender-tab" data-gender="female">👧 Nữ</button>
         </div>
         <div class="face-grid" id="start-face-grid"></div>
         <div class="avatar-upload-bar">
           <div class="avatar-preview-3x3" id="start-avatar-preview">📷</div>
           <div class="avatar-upload-meta">
-            <strong>Tải ảnh avatar từ máy</strong> (tối đa <strong>1MB</strong>, tự cắt vuông <strong>3×3 cm</strong>)
+            <strong>📷 Ảnh đại diện</strong> · ≤ 1MB · 3×3 cm
             <div class="avatar-upload-actions">
               <label class="btn-upload-avatar" for="start-avatar-file">📤 Chọn ảnh</label>
               <input type="file" id="start-avatar-file" accept="image/*" style="display:none;" />
@@ -2193,21 +2189,21 @@
   <div id="custom-overlay" class="overlay" style="z-index: 61; background: rgba(15,23,42,0.18); backdrop-filter:none; align-items:flex-end; padding-bottom:46px;">
     <div class="panel" style="max-width: 540px; text-align:left; padding:18px 20px;">
       <div class="admin-header" style="margin-bottom:10px;">
-        <h2 style="margin:0; font-size:1.3rem; color:#fde047;">🎒 Tùy biến nhân vật 3D</h2>
+        <h2 style="margin:0; font-size:1.3rem; color:#fde047;">🎒 Trang phục</h2>
         <button type="button" class="btn-secondary" id="btn-custom-close" style="padding:6px 12px; font-size:0.86rem;">Xong</button>
       </div>
 
       <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">Giới tính &amp; Gương mặt (1–5 xu)</span>
+        <span class="field-label">Giới tính</span>
         <div class="gender-tabs" id="custom-gender-tabs">
-          <button type="button" class="gender-tab active" data-gender="male">👦 Nam (5 mẫu)</button>
-          <button type="button" class="gender-tab" data-gender="female">👧 Nữ (5 mẫu)</button>
+          <button type="button" class="gender-tab active" data-gender="male">👦 Nam</button>
+          <button type="button" class="gender-tab" data-gender="female">👧 Nữ</button>
         </div>
         <div class="face-grid" id="custom-face-grid"></div>
         <div class="avatar-upload-bar">
           <div class="avatar-preview-3x3" id="custom-avatar-preview">📷</div>
           <div class="avatar-upload-meta">
-            <strong>Tải ảnh avatar từ máy</strong> (tối đa <strong>1MB</strong>, tự cắt vuông <strong>3×3 cm</strong>)
+            <strong>📷 Ảnh đại diện</strong> · ≤ 1MB · 3×3 cm
             <div class="avatar-upload-actions">
               <label class="btn-upload-avatar" for="custom-avatar-file">📤 Chọn ảnh</label>
               <input type="file" id="custom-avatar-file" accept="image/*" style="display:none;" />
@@ -2218,27 +2214,27 @@
       </div>
 
       <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">Màu áo đồng phục</span>
+        <span class="field-label">👕 Màu áo</span>
         <div class="swatch-row" id="swatch-shirt"></div>
       </div>
 
       <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">Nón / Mũ</span>
+        <span class="field-label">🧢 Nón</span>
         <div class="swatch-row" id="swatch-hat"></div>
       </div>
 
       <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">Màu cặp sách (balo)</span>
+        <span class="field-label">🎒 Màu balo</span>
         <div class="swatch-row" id="swatch-bag"></div>
       </div>
 
       <div class="field-group" style="margin-bottom:4px;">
-        <span class="field-label">Trang bị cầm tay hỗ trợ</span>
+        <span class="field-label">🛡️ Trang bị bảo vệ</span>
         <div class="equip-grid" id="equip-grid">
           <button type="button" class="equip-btn" data-equip="none">✋ Không cầm</button>
-          <button type="button" class="equip-btn" data-equip="pen">✏️ Bút viết (2 xu · đỡ 3)</button>
-          <button type="button" class="equip-btn" data-equip="ruler">📏 Thước kẻ (3 xu · đỡ 4)</button>
-          <button type="button" class="equip-btn" data-equip="briefcase">💼 Cặp sách (5 xu · đỡ 8)</button>
+          <button type="button" class="equip-btn" data-equip="pen">✏️ Bút · 2 xu · 🛡️3</button>
+          <button type="button" class="equip-btn" data-equip="ruler">📏 Thước · 3 xu · 🛡️4</button>
+          <button type="button" class="equip-btn" data-equip="briefcase">💼 Cặp · 5 xu · 🛡️8</button>
         </div>
       </div>
     </div>
@@ -2250,39 +2246,47 @@
       <div style="display:flex; justify-content:center; margin-bottom:6px;">
         <div class="btn-help-3d" style="cursor:default; pointer-events:none; width:48px; height:48px; font-size:1.55rem;">?</div>
       </div>
-      <h2 class="panel-title" style="font-size: 1.7rem;">Hướng dẫn chơi</h2>
+      <h2 class="panel-title" style="font-size: 1.65rem;">❓ Hướng dẫn</h2>
       <p class="panel-subtitle" style="margin-bottom: 12px;">
-        Chinh phục <strong>10 chặng đường 3D</strong> (mỗi chặng <strong>3 phút</strong> trải nghiệm trước khi mở cổng 10 câu hỏi) để bước lên Đỉnh Công Nghệ và nhận <strong>Cúp Vàng Vinh Danh</strong>!
+        Vượt <strong>10 ngôi làng</strong> · Mỗi làng <strong>3 phút</strong> + Cổng <strong>10 câu hỏi</strong> · Nhận <strong>🏆 Cúp Vàng</strong>
       </p>
 
       <div class="help-grid">
         <div class="help-item">
-          <strong>🎮 Di chuyển &amp; né chướng ngại vật</strong>
-          Dùng phím <b>⬅️ / ➡️ (hoặc A / D)</b>, <b>di chuột</b> hoặc <b>chạm kéo</b> để né rào chắn cam trên 3 làn đường. Nhấn <b>⬆️ / W / Space</b> để nhảy qua!
+          <strong>🎮 Điều khiển</strong>
+          ⬅️ ➡️ / <b>A D</b> / chuột / chạm kéo: đổi làn<br>
+          ⬆️ / <b>W</b> / <b>Space</b>: nhảy qua rào<br>
+          <b>Esc / P</b>: tạm dừng · <b>M</b>: loa · <b>⛶</b>: phóng to
         </div>
         <div class="help-item">
-          <strong>🪙 Thu thập xu &amp; đập hộp (?)</strong>
-          Mỗi đồng xu lẻ trên đường cộng <b>+1 xu</b>. Chạy vào <b>hộp câu hỏi bí ẩn (?)</b> dọc đường để mở câu hỏi thưởng: trả lời đúng nhận ngay <b>+10 xu</b>!
+          <strong>📝 Trả lời câu hỏi</strong>
+          <b>?</b> Hộp thưởng: <b>+10 xu</b>/câu đúng<br>
+          <b>🚪</b> Cổng cuối chặng: 10 câu · đúng hết <b>+100 xu</b><br>
+          Phím <b>1–4 / A–D</b>: chọn · <b>Space</b>: bỏ qua/tiếp
         </div>
         <div class="help-item">
-          <strong>🚪 Cổng 10 câu hỏi cuối chặng</strong>
-          Hết 3 phút mỗi chặng, cổng năng lượng sẽ mở ra với <b>10 câu hỏi</b>. Mỗi câu đúng thưởng <b>+10 xu</b> — đúng cả 10 câu nhận trọn <b>+100 xu</b> và qua chặng mới!
+          <strong>💡 Gợi ý 50/50</strong>
+          Nhấn nút <b>💡 50/50</b> cạnh <b>🎒</b> hoặc phím <b>H</b> khi mở câu hỏi.<br>
+          Loại 2 đáp án sai · Chi phí: <b>-10 xu/lần</b>.
         </div>
         <div class="help-item">
-          <strong>🎒 Tùy biến nhân vật &amp; năng lượng</strong>
-          Vào mục <b>Trang phục</b> ở màn hình bắt đầu để đổi <b>áo, nón, balo</b> và trang bị cầm tay (<b>bút, thước, cặp sách</b>). Có <b>4 tim năng lượng</b> khi va chạm chướng ngại vật.
+          <strong>💔 Trừ điểm &amp; hồi tim</strong>
+          Xu lẻ: <b>+1 xu</b> · Va chạm: <b>-1 ❤️</b> và <b>-5 xu</b><br>
+          Hết tim: hồi đầy tốn <b>-50 xu</b><br>
+          Thiếu xu: chơi lại từ làng gần nhất.
         </div>
       </div>
 
-      <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:10px 13px; text-align:left; font-size:0.9rem; line-height:1.55; color:#e2e8f0; margin-bottom:14px;">
-        <strong style="color:#7dd3fc;">⌨️ Bảng phím tắt nhanh:</strong><br>
-        • <b>1–4 / A–D</b>: Chọn nhanh đáp án trắc nghiệm &nbsp;•&nbsp; <b>H</b>: Gợi ý 50/50 (trừ <b>10 xu</b> mỗi lần)<br>
-        • <b>Space</b>: Bỏ qua câu hỏi (<b>+0 xu</b>) hoặc tiếp tục sau khi trả lời<br>
-        • <b>Esc / P</b>: Tạm dừng chơi, nhấn lần nữa để tiếp tục &nbsp;•&nbsp; <b>M</b>: Bật / tắt âm thanh
+      <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:10px 13px; text-align:left; font-size:0.88rem; line-height:1.6; color:#e2e8f0; margin-bottom:12px;">
+        <strong style="color:#fde047;">🎒 Trang phục &amp; Gương mặt</strong><br>
+        • Nhấn <b>👤 tên góc trái</b>: chọn gương mặt Nam/Nữ <b>1–5 xu</b> hoặc tải ảnh <b>3×3 cm</b><br>
+        • Nhấn <b>🎒</b>: đổi màu áo, nón, balo <b>miễn phí</b><br>
+        • Trang bị đỡ va chạm: <b>✏️ Bút</b> 2 xu · 🛡️3 &nbsp;|&nbsp; <b>📏 Thước</b> 3 xu · 🛡️4 &nbsp;|&nbsp; <b>💼 Cặp</b> 5 xu · 🛡️8<br>
+        • Nhấn <b>💾</b> để lưu tiến trình &amp; mật khẩu chơi tiếp lần sau.
       </div>
 
-      <div style="text-align:center; font-size:0.88rem; font-weight:800; color:#fde047; margin:12px 0 10px; letter-spacing:0.02em;">Tác giả: Nguyễn Thế Phương</div>
-      <button type="button" class="btn-primary" id="btn-help-close" style="margin-top:0;">Đã hiểu, chơi ngay! 🚀</button>
+      <div style="text-align:center; font-size:0.88rem; font-weight:800; color:#fde047; margin:10px 0 10px; letter-spacing:0.02em;">Tác giả: Nguyễn Thế Phương</div>
+      <button type="button" class="btn-primary" id="btn-help-close" style="margin-top:0;">🚀 Chơi ngay</button>
     </div>
   </div>
 
