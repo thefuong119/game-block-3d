@@ -1825,8 +1825,46 @@
       display: none;
     }
     .hud-avatar-mini {
-      width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
-      border: 1.5px solid #fde047; vertical-align: middle; margin-right: 5px;
+      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid #fde047; vertical-align: middle; flex-shrink: 0;
+    }
+    .hud-face-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #fde047;
+      flex-shrink: 0;
+      background: #e0f2fe;
+    }
+    .hud-face-mini svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-subrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    #hud-stage {
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      pointer-events: auto;
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-subrow .progress-wrap {
+      flex: 1;
+      max-width: 560px;
+      margin: 0 auto;
     }
     .lb-avatar-mini {
       width: 26px; height: 26px; border-radius: 6px; object-fit: cover;
@@ -1837,7 +1875,8 @@
       border-color: rgba(186, 230, 253, 0.7);
       color: #fff;
       font-weight: 900;
-      max-width: 178px;
+      padding: 4px 12px 4px 6px;
+      max-width: 190px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1881,7 +1920,6 @@
           <option value="gdcd">⚖️ GDCD</option>
           <option value="congnghe">⚙️ Công nghệ</option>
         </select>
-        <div class="hud-pill" id="hud-stage">Chặng 1/10 · Làng Phần Cứng</div>
         <div class="hud-pill" id="hud-stage-timer" title="Thời gian còn lại của chặng" style="color:#7dd3fc; font-variant-numeric:tabular-nums;">⏳ 03:00</div>
         <div class="hud-pill" id="hud-lives" title="Năng lượng">❤️❤️❤️❤️</div>
       </div>
@@ -1901,8 +1939,11 @@
         <button class="hud-btn" id="btn-exit-hud" title="Thoát game về màn hình chính" aria-label="Thoát game" style="background:rgba(239,68,68,0.85); border-color:rgba(252,165,165,0.75); color:#fff;">✕</button>
       </div>
     </div>
-    <div class="progress-wrap">
-      <div class="progress-fill" id="progress-fill"></div>
+    <div class="hud-subrow">
+      <div class="hud-pill" id="hud-stage">Chặng 1/10 · Làng Phần Cứng</div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
     </div>
   </div>
 
@@ -4753,17 +4794,27 @@
     /* =========================================================================
        HUD, TRÒ CHƠI & 10 CÂU HỎI CUỐI CHẶNG (SAU ÍT NHẤT 3 PHÚT TRẢI NGHIỆM)
        ========================================================================= */
+    function updateHudPlayerBtn() {
+      const plEl = document.getElementById('hud-player');
+      if (!plEl) return;
+      const safeName = (typeof escapeHtml === 'function') ? escapeHtml(state.playerName || 'Thí sinh') : (state.playerName || 'Thí sinh');
+      const pic = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '';
+      if (pic) {
+        plEl.innerHTML = `<img class="hud-avatar-mini" src="${pic}" alt="avatar" /><span>${safeName}</span>`;
+      } else if (typeof getFaceById === 'function' && typeof buildFaceSvg === 'function') {
+        const g = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.gender) ? avatarCfg.gender : 'male';
+        const fid = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.faceId) ? avatarCfg.faceId : (g === 'female' ? 'f1' : 'm1');
+        const faceObj = getFaceById(g, fid);
+        plEl.innerHTML = `<span class="hud-face-mini">${buildFaceSvg(faceObj, g)}</span><span>${safeName}</span>`;
+      } else {
+        plEl.innerHTML = `👤 <span>${safeName}</span>`;
+      }
+    }
+
     function updateHUD() {
       const st = state.stages[state.stageIdx] || state.stages[0];
       if (st) {
-        const plEl = document.getElementById('hud-player');
-        if (plEl) {
-          const safeName = (typeof escapeHtml === 'function') ? escapeHtml(state.playerName || 'Thí sinh') : (state.playerName || 'Thí sinh');
-          const pic = (typeof avatarCfg === 'object' && avatarCfg && avatarCfg.customPhoto) ? avatarCfg.customPhoto : '';
-          plEl.innerHTML = pic
-            ? `<img class="hud-avatar-mini" src="${pic}" alt="avatar" />${safeName}`
-            : `👤 ${safeName}`;
-        }
+        updateHudPlayerBtn();
         document.getElementById('hud-stage').textContent = `${st.icon} Chặng ${st.id}/${state.stages.length} · ${st.name}`;
       }
       const timerEl = document.getElementById('hud-stage-timer');
@@ -6861,6 +6912,7 @@
       studentParts.propPen.visible = avatarCfg.equip === 'pen';
       studentParts.propRuler.visible = avatarCfg.equip === 'ruler';
       studentParts.propBriefcase.visible = avatarCfg.equip === 'briefcase';
+      if (typeof updateHudPlayerBtn === 'function') updateHudPlayerBtn();
     }
 
     function saveAvatarCfg() {
