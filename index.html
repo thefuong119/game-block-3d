@@ -1972,14 +1972,14 @@
       <div class="hud-group">
         <button type="button" class="hud-pill" id="hud-player" title="Nhấn để chọn gương mặt Nam/Nữ &amp; tải avatar" aria-label="Chọn gương mặt và avatar">👤 Thí sinh</button>
         <select id="hud-subject-select" title="Chọn nhanh môn học" aria-label="Chọn môn học">
-          <option value="tinhoc">💻 Tin học</option>
+          <option value="nguvan">📜 Ngữ Văn</option>
           <option value="toan">🔢 Toán</option>
-          <option value="khtn">🧪 KHTN</option>
           <option value="tienganh">🌐 Tiếng Anh</option>
-          <option value="nguvan">📜 Ngữ văn</option>
-          <option value="lsdl">🏛️ LS &amp; ĐL</option>
+          <option value="khtn">🧪 KHTN</option>
+          <option value="lsdl">🏛️ LS-ĐL</option>
           <option value="gdcd">⚖️ GDCD</option>
           <option value="congnghe">⚙️ Công nghệ</option>
+          <option value="tinhoc">💻 Tin học</option>
         </select>
         <div class="hud-pill" id="hud-stage-timer" title="Thời gian còn lại của chặng" style="color:#7dd3fc; font-variant-numeric:tabular-nums;">⏳ 03:00</div>
         <div class="hud-pill" id="hud-lives" title="Năng lượng">❤️❤️❤️❤️</div>
@@ -2042,14 +2042,14 @@
       <div class="field-group" style="margin-bottom: 10px;">
         <label class="field-label" for="player-subject-select">📚 Môn học</label>
         <select id="player-subject-select" class="text-input subject-select-styled" aria-label="Chọn môn học">
-          <option value="tinhoc">💻 Tin học</option>
+          <option value="nguvan">📜 Ngữ Văn</option>
           <option value="toan">🔢 Toán</option>
-          <option value="khtn">🧪 KHTN</option>
           <option value="tienganh">🌐 Tiếng Anh</option>
-          <option value="nguvan">📜 Ngữ văn</option>
-          <option value="lsdl">🏛️ LS &amp; ĐL</option>
+          <option value="khtn">🧪 Khoa học tự nhiên</option>
+          <option value="lsdl">🏛️ LS-ĐL</option>
           <option value="gdcd">⚖️ GDCD</option>
           <option value="congnghe">⚙️ Công nghệ</option>
+          <option value="tinhoc">💻 Tin học</option>
         </select>
       </div>
 
@@ -2177,7 +2177,7 @@
   </div>
 
   <!-- Admin Login Overlay -->
-  <div id="admin-login-overlay" class="overlay" style="z-index: 50;">
+  <div id="admin-login-overlay" class="overlay" style="z-index: 95;">
     <div class="panel" style="max-width: 390px;">
       <div style="font-size: 2rem; margin-bottom: 4px;">🔐</div>
       <h2 class="panel-title" style="font-size: 1.45rem;">Đăng nhập Admin</h2>
@@ -2202,7 +2202,7 @@
   </div>
 
   <!-- Admin BackEnd Manager Overlay (Questions + Data/GitHub Sync) -->
-  <div id="admin-panel-overlay" class="overlay" style="z-index: 55;">
+  <div id="admin-panel-overlay" class="overlay" style="z-index: 94;">
     <div class="panel admin-panel">
       <div class="admin-header">
         <h2>🛠️ Quản trị hệ thống (BackEnd)</h2>
@@ -2244,14 +2244,14 @@
               <label class="field-label" for="meta-subject-preset">Chọn nhanh bộ môn mẫu</label>
               <select id="meta-subject-preset" class="admin-select">
                 <option value="">-- Giữ nguyên hiện tại --</option>
-                <option value="tinhoc">Tin học</option>
-                <option value="toan">Toán học</option>
-                <option value="khtn">Khoa học tự nhiên</option>
+                <option value="nguvan">Ngữ Văn</option>
+                <option value="toan">Toán</option>
                 <option value="tienganh">Tiếng Anh</option>
-                <option value="nguvan">Ngữ văn</option>
-                <option value="lsdl">Lịch sử &amp; Địa lý</option>
-                <option value="gdcd">Giáo dục công dân</option>
+                <option value="khtn">Khoa học tự nhiên</option>
+                <option value="lsdl">LS-ĐL</option>
+                <option value="gdcd">GDCD</option>
                 <option value="congnghe">Công nghệ</option>
+                <option value="tinhoc">Tin học</option>
               </select>
             </div>
             <div>
@@ -3283,8 +3283,9 @@
       } catch (e) {}
     }
 
+    const ENABLE_BROWSER_TTS = false;
     function speakElderTTS(text, stageIdx = 0) {
-      if (sfx.muted || !text) return;
+      if (!ENABLE_BROWSER_TTS || sfx.muted || !text) return;
       try {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
@@ -3456,26 +3457,170 @@
       return STAGES_DATA.map(st => ({ ...st, questions: st.questions.slice() }));
     }
 
+    const STORAGE_KEY_USED_Q = 'dldcn_3d_used_q_v1';
+    let _usedQCache = null;
+
+    function _getActiveSubjectKey() {
+      if (typeof state === 'object' && state && state.subjectKey) return String(state.subjectKey);
+      const sel = document.getElementById('hud-subject-select') || document.getElementById('player-subject-select');
+      return (sel && sel.value) ? sel.value : 'tinhoc';
+    }
+
+    function _normQKey(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/[^\w\sàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/g, '')
+        .trim();
+    }
+
+    function _loadUsedQMap() {
+      if (_usedQCache) return _usedQCache;
+      _usedQCache = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_USED_Q);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(k => {
+              if (Array.isArray(parsed[k])) _usedQCache[k] = new Set(parsed[k]);
+            });
+          }
+        }
+      } catch (e) {}
+      return _usedQCache;
+    }
+
+    function _saveUsedQMap() {
+      try {
+        const map = _loadUsedQMap();
+        const serial = {};
+        Object.keys(map).forEach(k => { serial[k] = Array.from(map[k]); });
+        localStorage.setItem(STORAGE_KEY_USED_Q, JSON.stringify(serial));
+      } catch (e) {}
+    }
+
+    function getUsedQSet(subjectKey) {
+      const sk = subjectKey || _getActiveSubjectKey();
+      const map = _loadUsedQMap();
+      if (!map[sk]) map[sk] = new Set();
+      return map[sk];
+    }
+
+    function markQuestionUsed(qText, subjectKey) {
+      const key = _normQKey(qText);
+      if (!key) return;
+      const set = getUsedQSet(subjectKey);
+      if (!set.has(key)) {
+        set.add(key);
+        _saveUsedQMap();
+      }
+    }
+
+    function _shuffleArr(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickUniqueCrateQuestion(sIdx) {
+      const st = state.stages[sIdx] || state.stages[state.stageIdx];
+      const ownPool = (st && st.questions && st.questions.length) ? st.questions : (STAGES_DATA[0] ? STAGES_DATA[0].questions : []);
+      const used = getUsedQSet();
+      const lastKey = _normQKey(state._lastQuestionText || '');
+
+      // 1. Prefer unused question from current stage
+      const freshOwn = ownPool.filter(q => {
+        const k = _normQKey(q.q);
+        return k && !used.has(k);
+      });
+      if (freshOwn.length > 0) {
+        return freshOwn[Math.floor(Math.random() * freshOwn.length)];
+      }
+
+      // 2. Fallback: unused question from any other stage in the SAME subject
+      const freshOthers = [];
+      state.stages.forEach((otherSt, i) => {
+        if (i === sIdx) return;
+        (otherSt.questions || []).forEach(q => {
+          const k = _normQKey(q.q);
+          if (k && !used.has(k)) freshOthers.push(q);
+        });
+      });
+      if (freshOthers.length > 0) {
+        return freshOthers[Math.floor(Math.random() * freshOthers.length)];
+      }
+
+      // 3. Entire subject question bank exhausted -> start a new clean cycle (avoid repeating immediately)
+      used.clear();
+      _saveUsedQMap();
+      const nonLast = ownPool.filter(q => _normQKey(q.q) !== lastKey);
+      const pool = nonLast.length > 0 ? nonLast : ownPool;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
     function buildStageQuizQueue(stageIdx) {
       const targetStage = state.stages[stageIdx];
-      const own = targetStage.questions.slice();
-      const result = own.slice(0, 10);
+      const own = _shuffleArr((targetStage && targetStage.questions) ? targetStage.questions : []);
+      const used = getUsedQSet();
+      const pickedKeys = new Set();
+      const result = [];
+
+      const pushIfUnique = (q) => {
+        const k = _normQKey(q && q.q);
+        if (!k || pickedKeys.has(k)) return false;
+        pickedKeys.add(k);
+        result.push(q);
+        return true;
+      };
+
+      // 1. Unused questions from current stage first
+      for (const q of own) {
+        if (result.length >= 10) break;
+        const k = _normQKey(q.q);
+        if (k && !used.has(k)) pushIfUnique(q);
+      }
+
+      // 2. Unused questions from other stages in the SAME subject
       if (result.length < 10) {
-        const others = [];
+        const othersFresh = [];
         state.stages.forEach((st, i) => {
           if (i === stageIdx) return;
-          st.questions.forEach(q => {
-            if (!result.some(r => r.q === q.q)) others.push(q);
+          (st.questions || []).forEach(q => {
+            const k = _normQKey(q.q);
+            if (k && !used.has(k) && !pickedKeys.has(k)) othersFresh.push(q);
           });
         });
-        for (let i = others.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [others[i], others[j]] = [others[j], others[i]];
-        }
-        while (result.length < 10 && others.length > 0) {
-          result.push(others.pop());
+        for (const q of _shuffleArr(othersFresh)) {
+          if (result.length >= 10) break;
+          pushIfUnique(q);
         }
       }
+
+      // 3. If entire subject bank ran out, reset cycle and fill remaining (never duplicating inside this 10-question gate)
+      if (result.length < 10) {
+        used.clear();
+        _saveUsedQMap();
+        for (const q of own) {
+          if (result.length >= 10) break;
+          pushIfUnique(q);
+        }
+        if (result.length < 10) {
+          const allOthers = [];
+          state.stages.forEach((st, i) => {
+            if (i === stageIdx) return;
+            (st.questions || []).forEach(q => allOthers.push(q));
+          });
+          for (const q of _shuffleArr(allOthers)) {
+            if (result.length >= 10) break;
+            pushIfUnique(q);
+          }
+        }
+      }
+
       return result;
     }
 
@@ -5352,11 +5497,9 @@
     }
 
     function openCrateQuestion(sIdx) {
-      const st = state.stages[sIdx] || state.stages[state.stageIdx];
-      const pool = st && st.questions.length ? st.questions : STAGES_DATA[0].questions;
-      const picked = pool[Math.floor(Math.random() * pool.length)];
+      const picked = pickUniqueCrateQuestion(sIdx);
       state.questionSource = 'crate';
-      state.stageQuizQueue = [picked];
+      state.stageQuizQueue = picked ? [picked] : [];
       state.stageQIdx = 0;
       openCurrentStageQuestion();
     }
@@ -5380,6 +5523,8 @@
       state.isAnswered = false;
       state.hintUsedThisQ = false;
       state.timeLeft = 25;
+      state._lastQuestionText = qObj.q || '';
+      markQuestionUsed(qObj.q);
       updateHUD();
 
       const accentHex = '#' + st.railColor.toString(16).padStart(6, '0');
