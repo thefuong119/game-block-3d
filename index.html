@@ -2433,9 +2433,6 @@
   <!-- Help / Guide Overlay -->
   <div id="help-overlay" class="overlay" style="z-index: 60;">
     <div class="panel" style="max-width: 660px;">
-      <div style="display:flex; justify-content:center; margin-bottom:6px;">
-        <div class="btn-help-3d" style="cursor:default; pointer-events:none; width:48px; height:48px; font-size:1.55rem;">?</div>
-      </div>
       <h2 class="panel-title" style="font-size: 1.65rem;">❓ Hướng dẫn</h2>
       <p class="panel-subtitle" style="margin-bottom: 12px;">
         Vượt <strong>10 ngôi làng</strong> · Mỗi làng <strong>3 phút</strong> + Cổng <strong>10 câu hỏi</strong> · Nhận <strong>🏆 Cúp Vàng</strong>
@@ -2476,7 +2473,6 @@
       </div>
 
       <div style="text-align:center; font-size:0.88rem; font-weight:800; color:#fde047; margin:10px 0 10px; letter-spacing:0.02em;">Tác giả: Nguyễn Thế Phương</div>
-      <button type="button" class="btn-primary" id="btn-help-close" style="margin-top:0;">🚀 Chơi ngay</button>
     </div>
   </div>
 
@@ -3445,73 +3441,137 @@
     function createStudent() {
       student = new THREE.Group();
 
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xfcd5b5, roughness: 0.65 });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.7 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: 0x1e1b2e, roughness: 0.8 });
-      const bagMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
-      const scarfMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.5 });
-      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xfcd5b5, roughness: 0.58 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.65 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x1e1b2e, roughness: 0.62 });
+      const girlHairMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.55 });
+      const bowMat = new THREE.MeshStandardMaterial({ color: 0xec4899, roughness: 0.38, emissive: 0xbe185d, emissiveIntensity: 0.15 });
+      const bagMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.46 });
+      const scarfMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.45 });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.52 });
+      const soleMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
 
-      const legGeo = new THREE.BoxGeometry(0.28, 0.72, 0.28);
-      const shoeGeo = new THREE.BoxGeometry(0.3, 0.16, 0.42);
+      // Smooth rounded legs & sneakers
+      const legGeo = new THREE.CylinderGeometry(0.115, 0.105, 0.68, 12);
+      const sockGeo = new THREE.CylinderGeometry(0.108, 0.102, 0.18, 12);
+      const shoeGeo = new THREE.SphereGeometry(0.145, 12, 10);
 
       const leftLeg = new THREE.Group();
-      leftLeg.position.set(-0.2, 0.72, 0);
-      const lMesh = new THREE.Mesh(legGeo, pantsMat); lMesh.position.y = -0.36; lMesh.castShadow = true;
-      const lShoe = new THREE.Mesh(shoeGeo, shoeMat); lShoe.position.set(0, -0.7, -0.06);
-      leftLeg.add(lMesh, lShoe);
+      leftLeg.position.set(-0.18, 0.72, 0);
+      const lMesh = new THREE.Mesh(legGeo, skinMat); lMesh.position.y = -0.34; lMesh.castShadow = true;
+      const lSock = new THREE.Mesh(sockGeo, soleMat); lSock.position.y = -0.58;
+      const lShoe = new THREE.Mesh(shoeGeo, shoeMat); lShoe.position.set(0, -0.68, -0.08); lShoe.scale.set(0.95, 0.68, 1.45); lShoe.castShadow = true;
+      leftLeg.add(lMesh, lSock, lShoe);
 
       const rightLeg = new THREE.Group();
-      rightLeg.position.set(0.2, 0.72, 0);
-      const rMesh = new THREE.Mesh(legGeo, pantsMat); rMesh.position.y = -0.36; rMesh.castShadow = true;
-      const rShoe = new THREE.Mesh(shoeGeo, shoeMat); rShoe.position.set(0, -0.7, -0.06);
-      rightLeg.add(rMesh, rShoe);
+      rightLeg.position.set(0.18, 0.72, 0);
+      const rMesh = new THREE.Mesh(legGeo, skinMat); rMesh.position.y = -0.34; rMesh.castShadow = true;
+      const rSock = new THREE.Mesh(sockGeo, soleMat); rSock.position.y = -0.58;
+      const rShoe = new THREE.Mesh(shoeGeo, shoeMat); rShoe.position.set(0, -0.68, -0.08); rShoe.scale.set(0.95, 0.68, 1.45); rShoe.castShadow = true;
+      rightLeg.add(rMesh, rSock, rShoe);
 
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.92, 0.48), shirtMat);
-      body.position.y = 1.18; body.castShadow = true;
+      // Boy shorts vs Girl pleated skirt
+      const boyShorts = new THREE.Group();
+      const sWaist = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.24, 14), pantsMat);
+      sWaist.position.set(0, 0.84, 0); sWaist.scale.set(1.15, 1, 0.82); sWaist.castShadow = true;
+      const sLegL = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.14, 0.32, 12), pantsMat); sLegL.position.set(-0.18, 0.62, 0);
+      const sLegR = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.14, 0.32, 12), pantsMat); sLegR.position.set(0.18, 0.62, 0);
+      boyShorts.add(sWaist, sLegL, sLegR);
 
-      const scarf = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.16, 0.52), scarfMat);
-      scarf.position.y = 1.56;
-      const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.46, 0.08), scarfMat);
-      scarfTail.position.set(0, 1.32, 0.28); scarfTail.rotation.x = 0.2;
+      const girlSkirt = new THREE.Group();
+      const skirtCone = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.56, 0.44, 18), pantsMat);
+      skirtCone.position.set(0, 0.76, 0); skirtCone.scale.set(1.08, 1, 0.88); skirtCone.castShadow = true;
+      const skirtTrim = new THREE.Mesh(new THREE.TorusGeometry(0.51, 0.025, 6, 22), soleMat);
+      skirtTrim.rotation.x = Math.PI / 2; skirtTrim.position.set(0, 0.56, 0); skirtTrim.scale.set(1.08, 0.88, 1);
+      girlSkirt.add(skirtCone, skirtTrim);
+      girlSkirt.visible = false;
 
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.68, 0.34), bagMat);
-      bag.position.set(0, 1.2, 0.36); bag.castShadow = true;
-      const bagPocket = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.1), new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.5 }));
-      bagPocket.position.set(0, 1.06, 0.55);
+      // Smooth rounded torso
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.32, 0.78, 16), shirtMat);
+      body.position.y = 1.24; body.scale.set(1.16, 1, 0.82); body.castShadow = true;
 
-      const armGeo = new THREE.BoxGeometry(0.24, 0.68, 0.24);
+      // Neckerchief red scarf & tail
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.075, 8, 18), scarfMat);
+      scarf.rotation.x = Math.PI / 2; scarf.position.set(0, 1.59, 0); scarf.scale.set(1.12, 0.84, 1);
+      const scarfTail = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.46, 8), scarfMat);
+      scarfTail.position.set(0, 1.36, 0.27); scarfTail.rotation.x = Math.PI + 0.18;
+
+      // Rounded school backpack
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.64, 0.3), bagMat);
+      bag.position.set(0, 1.24, 0.34); bag.castShadow = true;
+      const bagTop = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.62, 12), bagMat);
+      bagTop.rotation.z = Math.PI / 2; bagTop.position.set(0, 1.56, 0.34);
+      const bagPocket = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.26, 0.09), new THREE.MeshStandardMaterial({ color: 0xfb923c, roughness: 0.45 }));
+      bagPocket.position.set(0, 1.09, 0.51);
+
+      // Smooth rounded arms & hands
+      const armGeo = new THREE.CylinderGeometry(0.105, 0.095, 0.64, 12);
+      const handGeo = new THREE.SphereGeometry(0.11, 12, 10);
+
       const leftArm = new THREE.Group();
-      leftArm.position.set(-0.56, 1.54, 0);
+      leftArm.position.set(-0.48, 1.54, 0);
       const laMesh = new THREE.Mesh(armGeo, shirtMat); laMesh.position.y = -0.28; laMesh.castShadow = true;
-      const lHand = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22), skinMat); lHand.position.y = -0.66;
+      const lHand = new THREE.Mesh(handGeo, skinMat); lHand.position.y = -0.62;
       leftArm.add(laMesh, lHand);
 
       const rightArm = new THREE.Group();
-      rightArm.position.set(0.56, 1.54, 0);
+      rightArm.position.set(0.48, 1.54, 0);
       const raMesh = new THREE.Mesh(armGeo, shirtMat); raMesh.position.y = -0.28; raMesh.castShadow = true;
-      const rHand = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22), skinMat); rHand.position.y = -0.66;
+      const rHand = new THREE.Mesh(handGeo, skinMat); rHand.position.y = -0.62;
       rightArm.add(raMesh, rHand);
 
+      // Expressive rounded 3D head
       const head = new THREE.Group();
-      head.position.set(0, 1.98, 0);
-      const skull = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.64, 0.64), skinMat); skull.castShadow = true;
-      const hair = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.28, 0.68), hairMat); hair.position.set(0, 0.24, 0.02);
-      const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.44, 0.16), hairMat); hairBack.position.set(0, 0.04, 0.28);
+      head.position.set(0, 2.02, 0);
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.39, 20, 16), skinMat);
+      skull.scale.set(1.04, 1.0, 0.98); skull.castShadow = true;
+      const earGeo = new THREE.SphereGeometry(0.085, 10, 8);
+      const earL = new THREE.Mesh(earGeo, skinMat); earL.position.set(-0.39, -0.02, 0);
+      const earR = new THREE.Mesh(earGeo, skinMat); earR.position.set(0.39, -0.02, 0);
 
-      const capMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.45 });
-      const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 0.7), capMat); capTop.position.set(0, 0.34, 0);
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.34), capMat); visor.position.set(0, 0.28, -0.44);
+      // Boy short sporty hair
+      const boyHairGroup = new THREE.Group();
+      const bCrown = new THREE.Mesh(new THREE.SphereGeometry(0.405, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+      bCrown.position.set(0, 0.04, 0.02); bCrown.scale.set(1.05, 1.0, 1.0);
+      const bBack = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 10), hairMat);
+      bBack.position.set(0, 0.04, 0.14);
+      const bTuft = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 8), hairMat);
+      bTuft.position.set(0.04, 0.42, -0.18); bTuft.rotation.x = -0.65;
+      boyHairGroup.add(bCrown, bBack, bTuft);
 
+      // Girl hair with twin cute pigtails & pink bows
+      const girlHairGroup = new THREE.Group();
+      const gCrown = new THREE.Mesh(new THREE.SphereGeometry(0.415, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), girlHairMat);
+      gCrown.position.set(0, 0.04, 0.02); gCrown.scale.set(1.06, 1.02, 1.02);
+      const gBack = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 12), girlHairMat);
+      gBack.position.set(0, -0.02, 0.18); gBack.scale.set(1.08, 1.15, 0.72);
+      const tailGeo = new THREE.SphereGeometry(0.16, 12, 10);
+      const pTailL = new THREE.Mesh(tailGeo, girlHairMat); pTailL.position.set(-0.46, 0.04, 0.14); pTailL.scale.set(0.82, 1.55, 0.85); pTailL.rotation.z = 0.28;
+      const pTailR = new THREE.Mesh(tailGeo, girlHairMat); pTailR.position.set(0.46, 0.04, 0.14); pTailR.scale.set(0.82, 1.55, 0.85); pTailR.rotation.z = -0.28;
+      const bowGeo = new THREE.SphereGeometry(0.085, 8, 8);
+      const bowL = new THREE.Mesh(bowGeo, bowMat); bowL.position.set(-0.41, 0.21, 0.1); bowL.scale.set(1.3, 0.8, 0.8);
+      const bowR = new THREE.Mesh(bowGeo, bowMat); bowR.position.set(0.41, 0.21, 0.1); bowR.scale.set(1.3, 0.8, 0.8);
+      girlHairGroup.add(gCrown, gBack, pTailL, pTailR, bowL, bowR);
+      girlHairGroup.visible = false;
+
+      // Smooth rounded cap & curved visor
+      const capMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.42 });
+      const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.43, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.48), capMat);
+      capTop.position.set(0, 0.11, 0); capTop.scale.set(1.04, 0.85, 1.04);
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 0.34), capMat);
+      visor.position.set(0, 0.18, -0.44); visor.rotation.x = 0.1;
+
+      // Face plate (supports SVG faces & 3x3cm uploaded photo)
       const faceCanvas = document.createElement('canvas');
       faceCanvas.width = 256; faceCanvas.height = 256;
       const faceTex = new THREE.CanvasTexture(faceCanvas);
       const faceMat = new THREE.MeshBasicMaterial({ map: faceTex, transparent: true });
-      const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.58), faceMat);
-      facePlane.position.set(0, -0.02, -0.326);
+      const facePlane = new THREE.Mesh(new THREE.CircleGeometry(0.32, 24), faceMat);
+      facePlane.position.set(0, -0.02, -0.375);
       facePlane.rotation.y = Math.PI;
-      head.add(skull, facePlane, hair, hairBack, capTop, visor);
+
+      head.add(skull, earL, earR, facePlane, boyHairGroup, girlHairGroup, capTop, visor);
 
       // Hand-held accessories attached to rightArm
       const propPen = new THREE.Group();
@@ -3544,9 +3604,10 @@
 
       rightArm.add(propPen, propRuler, propBriefcase);
 
-      student.add(leftLeg, rightLeg, body, scarf, scarfTail, bag, bagPocket, leftArm, rightArm, head);
+      student.add(leftLeg, rightLeg, boyShorts, girlSkirt, body, scarf, scarfTail, bag, bagTop, bagPocket, leftArm, rightArm, head);
       studentParts = {
         leftLeg, rightLeg, leftArm, rightArm, head, scarfTail,
+        boyShorts, girlSkirt, boyHairGroup, girlHairGroup,
         shirtMat, laMeshMat: laMesh.material, raMeshMat: raMesh.material,
         bagMat, capMat, capTop, visor,
         propPen, propRuler, propBriefcase
@@ -6782,6 +6843,11 @@
       if (!avatarCfg.faceId) avatarCfg.faceId = avatarCfg.gender === 'female' ? 'f1' : 'm1';
       if (!Array.isArray(avatarCfg.unlockedFaces)) avatarCfg.unlockedFaces = ['m1', 'f1'];
       paint3DFaceTexture(avatarCfg.gender, avatarCfg.faceId);
+      const isGirl = avatarCfg.gender === 'female';
+      if (studentParts.boyShorts) studentParts.boyShorts.visible = !isGirl;
+      if (studentParts.girlSkirt) studentParts.girlSkirt.visible = isGirl;
+      if (studentParts.boyHairGroup) studentParts.boyHairGroup.visible = !isGirl;
+      if (studentParts.girlHairGroup) studentParts.girlHairGroup.visible = isGirl;
       studentParts.shirtMat.color.setHex(avatarCfg.shirt);
       studentParts.bagMat.color.setHex(avatarCfg.bag);
       if (avatarCfg.hat === 'none') {
@@ -7168,7 +7234,7 @@
         }
       };
       document.getElementById('btn-help-hud').addEventListener('click', openHelp);
-      document.getElementById('btn-help-close').addEventListener('click', closeHelp);
+      window._closeHelp = closeHelp;
 
       // Village Journey Map & Missions
       const VILLAGE_MISSIONS = {
@@ -7715,7 +7781,7 @@
               return;
             }
             if (document.getElementById('help-overlay').classList.contains('active')) {
-              document.getElementById('btn-help-close').click();
+              if (typeof window._closeHelp === 'function') window._closeHelp(); else document.getElementById('help-overlay').classList.remove('active');
               return;
             }
             if (document.getElementById('custom-overlay').classList.contains('active')) {
@@ -8867,7 +8933,7 @@
         ['lb-overlay', 'btn-lb-close'],
         ['face-picker-overlay', 'btn-face-picker-close'],
         ['custom-overlay', 'btn-custom-close'],
-        ['help-overlay', 'btn-help-close'],
+        ['help-overlay', null],
         ['map-overlay', 'btn-map-close'],
         ['pause-overlay', 'btn-resume'],
         ['exit-overlay', 'btn-exit-cancel'],
@@ -8891,6 +8957,10 @@
         xBtn.textContent = '✕';
         xBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (ovId === 'help-overlay' && typeof window._closeHelp === 'function') {
+            window._closeHelp();
+            return;
+          }
           if (ovId === 'start-screen') {
             ov.classList.remove('active');
             try {
