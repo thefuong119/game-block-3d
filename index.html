@@ -1702,6 +1702,44 @@
       background: #dc2626;
       transform: scale(1.08);
     }
+    .outfit-color-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+    .outfit-color-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .outfit-color-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .outfit-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.75);
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(0,0,0,0.35);
+    }
+    .outfit-select {
+      width: 100%;
+      padding: 7px 24px 7px 10px !important;
+      font-size: 0.82rem !important;
+      border-radius: 10px !important;
+      background-color: rgba(15, 23, 42, 0.82) !important;
+    }
+    @media (max-width: 520px) {
+      .outfit-color-grid { grid-template-columns: 1fr; gap: 6px; }
+    }
     .subject-select-styled {
       appearance: none;
       -webkit-appearance: none;
@@ -1881,10 +1919,8 @@
       <button type="button" class="btn-primary" id="btn-start">🚀 Bắt đầu</button>
       <button type="button" class="btn-secondary" id="btn-continue-save" style="width:100%; margin-top:8px; display:none; border-color:rgba(16,185,129,0.7); color:#6ee7b7; font-weight:800;">▶️ Chơi tiếp</button>
 
-      <div class="start-meta">
-        <span>⌨️ 1–4</span>
-        <span>💡 50/50</span>
-        <span>🎵 Âm thanh</span>
+      <div class="start-meta" style="justify-content:center; font-weight:800; color:#fde047; font-size:0.9rem; letter-spacing:0.02em;">
+        <span>Tác giả: Nguyễn Thế Phương</span>
       </div>
 
 
@@ -2307,55 +2343,54 @@
   </div>
 
   <!-- Character Customizer Overlay -->
-  <div id="custom-overlay" class="overlay" style="z-index: 61; background: rgba(15,23,42,0.18); backdrop-filter:none; align-items:flex-end; padding-bottom:46px;">
-    <div class="panel" style="max-width: 540px; text-align:left; padding:18px 20px;">
-      <div class="admin-header" style="margin-bottom:10px;">
-        <h2 style="margin:0; font-size:1.3rem; color:#fde047;">🎒 Trang phục</h2>
-        <button type="button" class="btn-secondary" id="btn-custom-close" style="padding:6px 12px; font-size:0.86rem;">Xong</button>
+  <div id="custom-overlay" class="overlay" style="z-index: 61; background: rgba(15,23,42,0.34); backdrop-filter: blur(4px); align-items:center; justify-content:center; padding:12px;">
+    <div class="panel" style="max-width: 600px; text-align:left; padding:14px 18px; max-height:90vh;">
+      <div class="admin-header" style="margin-bottom:8px; padding-right:34px;">
+        <h2 style="margin:0; font-size:1.22rem; color:#fde047;">🎒 Trang phục</h2>
+        <button type="button" class="btn-secondary" id="btn-custom-close" style="padding:5px 14px; font-size:0.84rem; font-weight:800; border-color:rgba(250,204,21,0.65); color:#fef08a;">✓ Xong</button>
       </div>
 
-      <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">Giới tính</span>
-        <div class="gender-tabs" id="custom-gender-tabs">
+      <div class="field-group" style="margin-bottom:6px;">
+        <div class="gender-tabs" id="custom-gender-tabs" style="margin-bottom:5px;">
           <button type="button" class="gender-tab active" data-gender="male">👦 Nam</button>
           <button type="button" class="gender-tab" data-gender="female">👧 Nữ</button>
         </div>
-        <div class="face-grid" id="custom-face-grid"></div>
-        <div class="avatar-upload-bar">
-          <div class="avatar-preview-3x3" id="custom-avatar-preview">📷</div>
-          <div class="avatar-upload-meta">
-            <strong>📷 Ảnh đại diện</strong> · ≤ 1MB · 3×3 cm
-            <div class="avatar-upload-actions">
-              <label class="btn-upload-avatar" for="custom-avatar-file">📤 Chọn ảnh</label>
+        <div class="face-grid" id="custom-face-grid" style="margin-bottom:5px;"></div>
+        <div class="avatar-upload-bar" style="margin-top:4px; padding:6px 10px;">
+          <div class="avatar-preview-3x3" id="custom-avatar-preview" style="width:42px; height:42px;">📷</div>
+          <div class="avatar-upload-meta" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex:1; flex-wrap:wrap;">
+            <span style="font-size:0.78rem;"><strong>📷 Ảnh đại diện</strong> · ≤ 1MB · 3×3 cm</span>
+            <div class="avatar-upload-actions" style="margin-top:0;">
+              <label class="btn-upload-avatar" for="custom-avatar-file" style="padding:4px 9px; font-size:0.76rem;">📤 Chọn ảnh</label>
               <input type="file" id="custom-avatar-file" accept="image/*" style="display:none;" />
-              <button type="button" class="btn-remove-avatar" id="custom-avatar-clear">✕ Gỡ ảnh</button>
+              <button type="button" class="btn-remove-avatar" id="custom-avatar-clear" style="padding:4px 8px; font-size:0.76rem;">✕ Gỡ</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">👕 Màu áo</span>
-        <div class="swatch-row" id="swatch-shirt"></div>
+      <div class="outfit-color-grid">
+        <div class="outfit-color-item">
+          <label class="outfit-color-label" for="select-shirt"><span class="outfit-color-dot" id="dot-shirt"></span>👕 Màu áo</label>
+          <select id="select-shirt" class="text-input subject-select-styled outfit-select" aria-label="Chọn màu áo"></select>
+        </div>
+        <div class="outfit-color-item">
+          <label class="outfit-color-label" for="select-hat"><span class="outfit-color-dot" id="dot-hat"></span>🧢 Nón</label>
+          <select id="select-hat" class="text-input subject-select-styled outfit-select" aria-label="Chọn màu nón"></select>
+        </div>
+        <div class="outfit-color-item">
+          <label class="outfit-color-label" for="select-bag"><span class="outfit-color-dot" id="dot-bag"></span>🎒 Màu balo</label>
+          <select id="select-bag" class="text-input subject-select-styled outfit-select" aria-label="Chọn màu balo"></select>
+        </div>
       </div>
 
-      <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">🧢 Nón</span>
-        <div class="swatch-row" id="swatch-hat"></div>
-      </div>
-
-      <div class="field-group" style="margin-bottom:10px;">
-        <span class="field-label">🎒 Màu balo</span>
-        <div class="swatch-row" id="swatch-bag"></div>
-      </div>
-
-      <div class="field-group" style="margin-bottom:4px;">
-        <span class="field-label">🛡️ Trang bị bảo vệ</span>
-        <div class="equip-grid" id="equip-grid">
-          <button type="button" class="equip-btn" data-equip="none">✋ Không cầm</button>
-          <button type="button" class="equip-btn" data-equip="pen">✏️ Bút · 2 xu · 🛡️3</button>
-          <button type="button" class="equip-btn" data-equip="ruler">📏 Thước · 3 xu · 🛡️4</button>
-          <button type="button" class="equip-btn" data-equip="briefcase">💼 Cặp · 5 xu · 🛡️8</button>
+      <div class="field-group" style="margin-bottom:0;">
+        <span class="field-label" style="margin-bottom:4px;">🛡️ Trang bị bảo vệ</span>
+        <div class="equip-grid" id="equip-grid" style="gap:6px;">
+          <button type="button" class="equip-btn" data-equip="none" style="padding:7px 6px; font-size:0.8rem;">✋ Không cầm</button>
+          <button type="button" class="equip-btn" data-equip="pen" style="padding:7px 6px; font-size:0.8rem;">✏️ Bút · 2 xu · 🛡️3</button>
+          <button type="button" class="equip-btn" data-equip="ruler" style="padding:7px 6px; font-size:0.8rem;">📏 Thước · 3 xu · 🛡️4</button>
+          <button type="button" class="equip-btn" data-equip="briefcase" style="padding:7px 6px; font-size:0.8rem;">💼 Cặp · 5 xu · 🛡️8</button>
         </div>
       </div>
     </div>
@@ -6709,27 +6744,57 @@
       if (typeof renderAvatarUploadPreviews === 'function') renderAvatarUploadPreviews();
     }
 
+    const COLOR_LABELS = {
+      [0xf8fafc]: '⚪ Trắng',
+      [0x3b82f6]: '🔵 Xanh dương',
+      [0x2563eb]: '🔵 Xanh đậm',
+      [0xfacc15]: '🟡 Vàng',
+      [0xf59e0b]: '🟠 Vàng cam',
+      [0xf97316]: '🟠 Cam',
+      [0xef4444]: '🔴 Đỏ',
+      [0xa855f7]: '🟣 Tím',
+      [0x9333ea]: '🟣 Tím đậm',
+      [0x7c3aed]: '🟣 Tím lam',
+      [0x10b981]: '🟢 Xanh ngọc',
+      [0x0f172a]: '⚫ Đen'
+    };
+    function _colorName(val) {
+      if (val === 'none') return '✕ Không đội';
+      return COLOR_LABELS[val] || hexCss(val);
+    }
     function renderAvatarUI() {
-      const shirtRow = document.getElementById('swatch-shirt');
-      if (shirtRow) {
-        shirtRow.innerHTML = SHIRT_COLORS.map(c =>
-          `<button type="button" class="swatch-btn ${avatarCfg.shirt === c ? 'selected' : ''}" data-shirt="${c}" style="background:${hexCss(c)};" aria-label="Màu áo"></button>`
-        ).join('');
+      const shirtSel = document.getElementById('select-shirt');
+      if (shirtSel) {
+        if (!shirtSel.options.length) {
+          shirtSel.innerHTML = SHIRT_COLORS.map(c =>
+            `<option value="${c}">${_colorName(c)}</option>`
+          ).join('');
+        }
+        shirtSel.value = String(avatarCfg.shirt);
+        const dotS = document.getElementById('dot-shirt');
+        if (dotS) dotS.style.background = hexCss(avatarCfg.shirt);
       }
-      const hatRow = document.getElementById('swatch-hat');
-      if (hatRow) {
-        hatRow.innerHTML = HAT_OPTIONS.map(h => {
-          if (h === 'none') {
-            return `<button type="button" class="swatch-btn ${avatarCfg.hat === 'none' ? 'selected' : ''}" data-hat="none" style="background:#334155; color:#fff;" title="Không đội mũ">✕</button>`;
-          }
-          return `<button type="button" class="swatch-btn ${avatarCfg.hat === h ? 'selected' : ''}" data-hat="${h}" style="background:${hexCss(h)};" aria-label="Màu nón"></button>`;
-        }).join('');
+      const hatSel = document.getElementById('select-hat');
+      if (hatSel) {
+        if (!hatSel.options.length) {
+          hatSel.innerHTML = HAT_OPTIONS.map(h =>
+            `<option value="${h}">${_colorName(h)}</option>`
+          ).join('');
+        }
+        hatSel.value = String(avatarCfg.hat);
+        const dotH = document.getElementById('dot-hat');
+        if (dotH) dotH.style.background = avatarCfg.hat === 'none' ? 'transparent' : hexCss(avatarCfg.hat);
       }
-      const bagRow = document.getElementById('swatch-bag');
-      if (bagRow) {
-        bagRow.innerHTML = BAG_COLORS.map(c =>
-          `<button type="button" class="swatch-btn ${avatarCfg.bag === c ? 'selected' : ''}" data-bag="${c}" style="background:${hexCss(c)};" aria-label="Màu cặp"></button>`
-        ).join('');
+      const bagSel = document.getElementById('select-bag');
+      if (bagSel) {
+        if (!bagSel.options.length) {
+          bagSel.innerHTML = BAG_COLORS.map(c =>
+            `<option value="${c}">${_colorName(c)}</option>`
+          ).join('');
+        }
+        bagSel.value = String(avatarCfg.bag);
+        const dotB = document.getElementById('dot-bag');
+        if (dotB) dotB.style.background = hexCss(avatarCfg.bag);
       }
       document.querySelectorAll('#equip-grid .equip-btn').forEach(b => {
         b.classList.toggle('selected', b.dataset.equip === avatarCfg.equip);
@@ -7342,22 +7407,19 @@
         }
         updateHUD();
       });
-      document.getElementById('swatch-shirt').addEventListener('click', e => {
-        const b = e.target.closest('button[data-shirt]');
-        if (!b) return;
-        avatarCfg.shirt = Number(b.dataset.shirt);
+      const _selShirt = document.getElementById('select-shirt');
+      if (_selShirt) _selShirt.addEventListener('change', e => {
+        avatarCfg.shirt = Number(e.target.value);
         applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI();
       });
-      document.getElementById('swatch-hat').addEventListener('click', e => {
-        const b = e.target.closest('button[data-hat]');
-        if (!b) return;
-        avatarCfg.hat = b.dataset.hat === 'none' ? 'none' : Number(b.dataset.hat);
+      const _selHat = document.getElementById('select-hat');
+      if (_selHat) _selHat.addEventListener('change', e => {
+        avatarCfg.hat = e.target.value === 'none' ? 'none' : Number(e.target.value);
         applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI();
       });
-      document.getElementById('swatch-bag').addEventListener('click', e => {
-        const b = e.target.closest('button[data-bag]');
-        if (!b) return;
-        avatarCfg.bag = Number(b.dataset.bag);
+      const _selBag = document.getElementById('select-bag');
+      if (_selBag) _selBag.addEventListener('change', e => {
+        avatarCfg.bag = Number(e.target.value);
         applyAvatarCfg(); saveAvatarCfg(); renderAvatarUI();
       });
       document.getElementById('equip-grid').addEventListener('click', e => {
