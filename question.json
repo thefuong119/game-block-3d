@@ -3,7 +3,7 @@
   "curriculum": "SGK Kết nối tri thức với cuộc sống (THCS)",
   "mathFormat": "LaTeX MathJax / MathType ($...$)",
   "version": "4.0",
-  "updatedAt": "2026-12-20T08:29:00+07:00",
+  "updatedAt": "2026-12-20T09:05:00+07:00",
   "defaultSubject": "tinhoc",
   "stages": [
     {
@@ -2470,7 +2470,7 @@
   "subjects": {
     "tinhoc": {
       "subjectKey": "tinhoc",
-      "subjectName": "Tin học & Công nghệ",
+      "subjectName": "Tin học",
       "stages": [
         {
           "id": 1,
@@ -12084,6 +12084,1281 @@
               "answer": 3,
               "level": "CHUNG",
               "exp": "GDCD trang bị tri thức pháp luật, đạo đức và kỹ năng sống thực tế cho học sinh."
+            }
+          ]
+        }
+      ]
+    },
+    "congnghe": {
+      "subjectName": "Công nghệ",
+      "stages": [
+        {
+          "id": 1,
+          "name": "Làng Năng Lượng & Gia Đình",
+          "icon": "⚡",
+          "questions": [
+            {
+              "q": "Nguồn năng lượng nào sau đây là năng lượng tái tạo sạch?",
+              "options": [
+                "Năng lượng mặt trời",
+                "Than đá",
+                "Dầu mỏ",
+                "Khí đốt tự nhiên"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Năng lượng mặt trời vô tận và không gây ô nhiễm không khí khi chuyển hóa thành điện."
+            },
+            {
+              "q": "Loại bóng đèn nào giúp tiết kiệm điện năng nhất trong gia đình?",
+              "options": [
+                "Đèn sợi đốt",
+                "Đèn LED",
+                "Đèn halogen",
+                "Đèn huỳnh quang đời cũ"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Đèn LED có hiệu suất phát sáng cao, tỏa nhiệt thấp và tuổi thọ dài."
+            },
+            {
+              "q": "Nhà ở thường có mấy khu vực chức năng chính?",
+              "options": [
+                "Chỉ có duy nhất một phòng trống",
+                "Chỉ có phòng khách và nhà xe",
+                "Các khu sinh hoạt chung, nghỉ ngơi, nấu ăn, vệ sinh và học tập",
+                "Chỉ có nhà kho và ban công"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Phân khu chức năng rõ ràng giúp sinh hoạt gia đình khoa học và thoải mái."
+            },
+            {
+              "q": "Biện pháp đơn giản nhất để giảm điện tiêu thụ của tủ lạnh là:",
+              "options": [
+                "Mở hé cửa tủ suốt ngày cho mát nhà",
+                "Đặt tủ sát bếp gas đang đun",
+                "Nhồi chặt thức ăn bịt kín khe gió lạnh",
+                "Hạn chế mở cửa tủ quá lâu và không để thức ăn nóng vào tủ"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Mở cửa lâu làm thất thoát khí lạnh khiến máy nén phải chạy liên tục."
+            },
+            {
+              "q": "Ngôi nhà mái ngói truyền thống Việt Nam thường có hiên rộng để:",
+              "options": [
+                "Che nắng gắt và chắn mưa tạt vào trong nhà",
+                "Làm giảm ánh sáng hoàn toàn",
+                "Chiếm thêm diện tích sân phơi",
+                "Ngăn không khí lưu thông"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Hiên rộng phù hợp khí hậu nhiệt đới ẩm gió mùa ở nước ta."
+            },
+            {
+              "q": "Khi sử dụng bình nước nóng lạnh, thói quen an toàn và tiết kiệm là:",
+              "options": [
+                "Vừa bật điện đun liên tục vừa tắm",
+                "Tắt công tắc bình trước khi tắm",
+                "Cắm điện bình suốt 24/24 giờ",
+                "Dùng tay ướt bật aptomat"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tắt điện trước khi tắm loại bỏ nguy cơ rò điện nguy hiểm."
+            },
+            {
+              "q": "Nguồn năng lượng nào KHÔNG phải năng lượng tái tạo?",
+              "options": [
+                "Năng lượng gió",
+                "Thủy điện",
+                "Than đá",
+                "Năng lượng sinh khối"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Than đá mất hàng triệu năm hình thành nên sẽ cạn kiệt dần."
+            },
+            {
+              "q": "Thiết bị gia dụng nào biến đổi điện năng chủ yếu thành nhiệt năng?",
+              "options": [
+                "Quạt điện",
+                "Tivi",
+                "Loa Bluetooth",
+                "Bàn là điện và ấm siêu tốc"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Bàn là và ấm đun có dây đốt nóng chuyển điện năng thành nhiệt năng."
+            },
+            {
+              "q": "Vì sao nên tận dụng ánh sáng tự nhiên ban ngày trong nhà?",
+              "options": [
+                "Vừa tiết kiệm điện chiếu sáng vừa tốt cho thị lực",
+                "Để làm nóng căn phòng quá mức",
+                "Để tăng độ ẩm trong nhà",
+                "Vì đèn LED không dùng được ban ngày"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Ánh sáng tự nhiên giúp mắt dễ chịu và giảm đáng kể chi phí điện."
+            },
+            {
+              "q": "Rút phích cắm sạc điện thoại khi đã đầy pin giúp ích gì?",
+              "options": [
+                "Làm điện thoại nhanh hết pin hơn",
+                "Tránh tiêu hao điện chờ và giảm nguy cơ quá nhiệt",
+                "Không có tác dụng gì",
+                "Làm hỏng ổ cắm điện"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Củ sạc vẫn tiêu thụ lượng điện nhỏ và sinh nhiệt nếu cắm liên tục."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Thung Lũng Vật Liệu & An Toàn Điện",
+          "icon": "🔌",
+          "questions": [
+            {
+              "q": "Vật liệu nào sau đây có tính cách điện tốt?",
+              "options": [
+                "Đồng",
+                "Nhôm",
+                "Nhựa PVC và cao su",
+                "Thép không gỉ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Nhựa PVC thường dùng bọc vỏ dây điện để bảo vệ an toàn cho người dùng."
+            },
+            {
+              "q": "Thiết bị nào tự động ngắt mạch điện khi xảy ra quá tải hoặc ngắn mạch?",
+              "options": [
+                "Công tắc thường",
+                "Ổ cắm nối dài",
+                "Đui đèn",
+                "Aptomat (cầu dao tự động)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Aptomat bảo vệ đường dây và thiết bị khỏi nguy cơ cháy nổ do quá dòng."
+            },
+            {
+              "q": "Vật liệu nào thường dùng làm lõi dây dẫn điện dân dụng?",
+              "options": [
+                "Đồng",
+                "Gỗ khô",
+                "Thủy tinh",
+                "Sứ"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Đồng dẫn điện tốt, dẻo dai và có giá thành hợp lý."
+            },
+            {
+              "q": "Khi phát hiện dây điện bị hở lớp vỏ cách điện, em cần:",
+              "options": [
+                "Dùng tay trần quấn tạm lại",
+                "Ngắt nguồn điện và báo người lớn hoặc thợ điện xử lý",
+                "Lấy nước lau sạch đoạn dây hở",
+                "Mặc kệ tiếp tục sử dụng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tiếp xúc với dây hở đang có điện rất dễ gây tai nạn điện giật."
+            },
+            {
+              "q": "Nguyên tắc an toàn hàng đầu khi dùng thiết bị điện là:",
+              "options": [
+                "Cắm thật nhiều thiết bị công suất lớn vào 1 ổ",
+                "Rút phích bằng cách giật mạnh dây điện",
+                "Không chạm vào ổ cắm, công tắc khi tay còn ướt",
+                "Dùng vật kim loại chọc vào lỗ ổ cắm"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Nước làm giảm điện trở da người nên dễ bị giật mạnh."
+            },
+            {
+              "q": "Vật liệu nào thuộc nhóm vật liệu phi kim loại?",
+              "options": [
+                "Gang",
+                "Thép",
+                "Đồng thau",
+                "Gốm, sứ và thủy tinh"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Kim loại dẫn điện/nhiệt tốt; gốm, sứ, thủy tinh là phi kim cách điện."
+            },
+            {
+              "q": "Cầu chì hoạt động dựa trên nguyên lý nào?",
+              "options": [
+                "Dây chì nóng chảy đứt mạch khi dòng điện vượt quá mức an toàn",
+                "Tự phát sáng khi mất điện",
+                "Giảm điện áp từ 220V xuống 12V",
+                "Dự trữ điện năng khi cúp điện"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Cầu chì ngắt mạch kịp thời để bảo vệ thiết bị điện."
+            },
+            {
+              "q": "Khi có người bị điện giật, thao tác sơ cứu ĐẦU TIÊN là:",
+              "options": [
+                "Chạy lại nắm tay nạn nhân kéo ra",
+                "Ngắt ngay nguồn điện hoặc dùng vật cách điện khô tách nạn nhân",
+                "Tạt nước lạnh vào người nạn nhân",
+                "Đứng chờ người khác đi qua"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Không chạm trực tiếp vào nạn nhân khi chưa tách khỏi nguồn điện."
+            },
+            {
+              "q": "Vật liệu nào nhẹ, bền, chống gỉ thường dùng làm khung cửa và vỏ máy bay?",
+              "options": [
+                "Gang giòn",
+                "Đá vôi",
+                "Nhôm và hợp kim nhôm",
+                "Bê tông"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Nhôm có khối lượng riêng nhỏ và tự tạo màng oxit bảo vệ bề mặt."
+            },
+            {
+              "q": "Dụng cụ nào giúp kiểm tra nhanh dây điện có mang điện hay không?",
+              "options": [
+                "Thước dây",
+                "Cờ lê",
+                "Búa cao su",
+                "Bút thử điện"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Bút thử điện có bóng báo phát sáng khi chạm vào dây pha."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Cầu Bản Vẽ Kỹ Thuật",
+          "icon": "📐",
+          "questions": [
+            {
+              "q": "Bản vẽ kỹ thuật giúp người thợ làm được điều gì?",
+              "options": [
+                "Chế tạo sản phẩm đúng hình dạng, kích thước và yêu cầu kỹ thuật",
+                "Trang trí phòng học",
+                "Thay thế máy tính cá nhân",
+                "Đo nhiệt độ xưởng"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Bản vẽ là 'ngôn ngữ chung' trong thiết kế và sản xuất kỹ thuật."
+            },
+            {
+              "q": "Đơn vị đo chiều dài mặc định trên bản vẽ cơ khí (không ghi đơn vị kèm) là:",
+              "options": [
+                "Xentimét (cm)",
+                "Milimét (mm)",
+                "Mét (m)",
+                "Kilômét (km)"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tiêu chuẩn bản vẽ kỹ thuật quy định đơn vị mặc định là mm."
+            },
+            {
+              "q": "Ba hình chiếu vuông góc cơ bản trên bản vẽ gồm:",
+              "options": [
+                "Hình chiếu trên, dưới và chéo",
+                "Hình tròn, vuông và tam giác",
+                "Hình chiếu đứng, hình chiếu bằng và hình chiếu cạnh",
+                "Hình ảnh chụp, tranh vẽ và sơ đồ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Ba hình chiếu kết hợp diễn tả đầy đủ hình dạng vật thể 3D trên mặt phẳng."
+            },
+            {
+              "q": "Tỉ lệ thu nhỏ trên bản vẽ kỹ thuật có dạng nào sau đây?",
+              "options": [
+                "2 : 1",
+                "5 : 1",
+                "10 : 1",
+                "1 : 2"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tỉ lệ 1:2 nghĩa là kích thước trên bản vẽ nhỏ bằng một nửa vật thật."
+            },
+            {
+              "q": "Đường nét liền đậm trên bản vẽ kỹ thuật dùng để vẽ:",
+              "options": [
+                "Cạnh thấy và đường bao thấy của vật thể",
+                "Cạnh khuất bên trong",
+                "Đường gióng và đường kích thước",
+                "Đường tâm và trục đối xứng"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nét liền đậm nổi bật thể hiện phần nhìn thấy rõ của chi tiết."
+            },
+            {
+              "q": "Đường nét đứt mảnh trên bản vẽ dùng để biểu diễn:",
+              "options": [
+                "Đường bao thấy",
+                "Cạnh khuất hoặc đường bao khuất",
+                "Đường kích thước",
+                "Tên sản phẩm"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Nét đứt giúp người đọc hình dung cấu tạo ẩn bên trong vật thể."
+            },
+            {
+              "q": "Bản vẽ xây dựng (bản vẽ nhà) thường bao gồm các hình biểu diễn nào?",
+              "options": [
+                "Chỉ mỗi sơ đồ mạch điện",
+                "Chỉ ảnh phối cảnh ban đêm",
+                "Mặt bằng, mặt đứng và mặt cắt",
+                "Chỉ bảng giá vật liệu"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Mặt bằng cho biết cách bố trí phòng ốc, cửa đi và cửa sổ."
+            },
+            {
+              "q": "Hình chiếu của hình cầu lên bất kỳ mặt phẳng chiếu nào cũng là:",
+              "options": [
+                "Hình chữ nhật",
+                "Hình tam giác",
+                "Hình thang",
+                "Hình tròn"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Hình cầu đối xứng hoàn toàn theo mọi phương."
+            },
+            {
+              "q": "Mặt cắt được dùng trong bản vẽ kỹ thuật nhằm mục đích gì?",
+              "options": [
+                "Thể hiện rõ cấu tạo rỗng và chi tiết bên trong vật thể",
+                "Làm cho bản vẽ nhiều màu sắc hơn",
+                "Che giấu kích thước thật",
+                "Thay thế hoàn toàn hình chiếu đứng"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Mặt cắt giúp giảm bớt nét đứt rối rắm và dễ đọc cấu tạo trong."
+            },
+            {
+              "q": "Tỉ lệ phóng to 2 : 1 trên bản vẽ có nghĩa là:",
+              "options": [
+                "Kích thước trên hình vẽ nhỏ bằng một nửa thật",
+                "Kích thước trên hình vẽ lớn gấp đôi kích thước thật",
+                "Hình vẽ bằng đúng vật thật",
+                "Chỉ dùng cho nhà cao tầng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tỉ lệ phóng to giúp dễ nhìn các chi tiết cơ khí rất nhỏ."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Xưởng Cơ Khí & Truyền Động",
+          "icon": "⚙️",
+          "questions": [
+            {
+              "q": "Cơ cấu truyền chuyển động bằng xích thường gặp nhất ở phương tiện nào?",
+              "options": [
+                "Quạt bàn",
+                "Đồng hồ treo tường",
+                "Xe đạp và xe máy",
+                "Tivi"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Bộ truyền xích đĩa truyền lực quay từ bàn đạp/động cơ ra bánh sau."
+            },
+            {
+              "q": "Dụng cụ nào dùng để đo đường kính ngoài, đường kính trong chính xác tới 0,05 mm?",
+              "options": [
+                "Thước dây may đo",
+                "Êke nhựa",
+                "Compa",
+                "Thước cặp (thước kẹp)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Thước cặp là dụng cụ đo kiểm cơ khí chính xác rất phổ biến."
+            },
+            {
+              "q": "Mối ghép nào sau đây là mối ghép tháo được?",
+              "options": [
+                "Mối ghép ren (bu lông – đai ốc)",
+                "Mối ghép hàn",
+                "Mối ghép đinh tán",
+                "Mối ghép dán keo cố định"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Mối ghép ren dễ tháo lắp khi bảo trì, sửa chữa máy móc."
+            },
+            {
+              "q": "Bộ truyền động đai gồm những bộ phận chính nào?",
+              "options": [
+                "Bánh răng và xích",
+                "Bánh dẫn, bánh bị dẫn và dây đai",
+                "Trục vít và bu lông",
+                "Lò xo và thanh trượt"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Dây đai ma sát truyền chuyển động êm giữa hai trục ở xa nhau."
+            },
+            {
+              "q": "Nhược điểm của truyền động đai so với truyền động bánh răng là:",
+              "options": [
+                "Gây tiếng ồn kim loại rất lớn",
+                "Chỉ truyền được ở khoảng cách cực gần",
+                "Có thể bị trượt đai nên tỉ số truyền không tuyệt đối ổn định",
+                "Không thể thay đổi chiều quay"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Độ trượt giữa dây đai và bánh đai làm giảm độ chính xác khi tải nặng."
+            },
+            {
+              "q": "Khi sử dụng búa để đóng đinh, quy tắc an toàn là:",
+              "options": [
+                "Dùng búa cán nứt gãy",
+                "Đóng thật mạnh khi tay đang đặt sát đầu đinh",
+                "Dùng búa gõ trực tiếp lên mặt kính",
+                "Kiểm tra cán búa chắc chắn và không cầm lệch mặt đóng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cán búa lỏng có thể văng đầu búa gây chấn thương."
+            },
+            {
+              "q": "Dầu, mỡ bôi trơn được tra vào ổ trục và xích xe nhằm:",
+              "options": [
+                "Giảm ma sát, hạn chế mài mòn và giúp máy chạy êm",
+                "Tăng ma sát làm xe chạy chậm lại",
+                "Làm rỉ sét kim loại nhanh hơn",
+                "Chỉ để đổi màu xích xe"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Lớp dầu mỏng giảm tiếp xúc trực tiếp giữa các chi tiết kim loại."
+            },
+            {
+              "q": "Bộ truyền bánh răng ăn khớp giúp:",
+              "options": [
+                "Truyền lực qua khoảng cách hàng chục mét",
+                "Truyền chuyển động chính xác, chịu tải lớn giữa hai trục gần nhau",
+                "Thay thế nguồn điện",
+                "Làm giảm hoàn toàn trọng lượng máy"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Bánh răng không bị trượt nên tỉ số truyền rất chính xác."
+            },
+            {
+              "q": "Êtô (bàn kẹp nguội) dùng để làm gì trong xưởng cơ khí?",
+              "options": [
+                "Đo điện áp",
+                "Gõ thẳng đinh cong",
+                "Kẹp chặt phôi chi tiết khi cưa, dũa, khoan",
+                "Bơm dầu mỡ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Cố định chắc chi tiết giúp gia công chính xác và an toàn."
+            },
+            {
+              "q": "Cơ cấu tay quay – con trượt biến đổi chuyển động như thế nào?",
+              "options": [
+                "Từ điện năng thành ánh sáng",
+                "Từ chuyển động thẳng thành đứng yên",
+                "Chỉ giữ nguyên một tốc độ",
+                "Từ chuyển động quay thành chuyển động tịnh tiến qua lại (hoặc ngược lại)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cơ cấu này xuất hiện trong động cơ đốt trong và máy khâu."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Đồi Trồng Trọt & Nông Nghiệp Xanh",
+          "icon": "🌾",
+          "questions": [
+            {
+              "q": "Vai trò chính của đất trồng đối với cây trồng là:",
+              "options": [
+                "Giữ cây đứng vững và cung cấp nước, chất dinh dưỡng cho rễ",
+                "Thay thế hoàn toàn ánh sáng mặt trời",
+                "Ngăn không khí vào rễ",
+                "Tạo bóng râm che lá"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Đất trồng chứa khoáng chất, nước và không khí nuôi cây."
+            },
+            {
+              "q": "Phương pháp tưới nước nào giúp tiết kiệm nước nhất trong nông nghiệp?",
+              "options": [
+                "Tưới ngập tràn toàn ruộng",
+                "Tưới nhỏ giọt",
+                "Tưới bằng vòi lớn xả liên tục",
+                "Tưới thủ công vào giữa trưa nắng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Tưới nhỏ giọt đưa nước trực tiếp tới vùng rễ, giảm bay hơi."
+            },
+            {
+              "q": "Loại phân bón nào giúp cải tạo đất tơi xốp và thân thiện môi trường nhất?",
+              "options": [
+                "Thuốc trừ sâu hóa học",
+                "Phân hóa học bón quá liều",
+                "Phân hữu cơ (phân chuồng ủ hoai, phân xanh, phân trùn quế)",
+                "Nước thải công nghiệp"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Phân hữu cơ bổ sung mùn và vi sinh vật có lợi cho đất."
+            },
+            {
+              "q": "Vì sao cần luân canh cây trồng giữa các vụ?",
+              "options": [
+                "Để tăng lượng phân bón hóa học",
+                "Làm đất nhanh bạc màu hơn",
+                "Chỉ để thay đổi màu sắc cánh đồng",
+                "Giảm sâu bệnh tích tụ và cân bằng dinh dưỡng trong đất"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Mỗi loại cây hấp thụ chất dinh dưỡng và mang mầm bệnh khác nhau."
+            },
+            {
+              "q": "Trong kỹ thuật trồng trọt, 'nhà kính thông minh' giúp ích gì?",
+              "options": [
+                "Kiểm soát nhiệt độ, độ ẩm và ánh sáng giúp cây phát triển quanh năm",
+                "Ngăn hoàn toàn cây quang hợp",
+                "Làm giảm năng suất cây trồng",
+                "Không cần tưới nước cho cây"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nhà kính giúp bảo vệ cây trước thời tiết cực đoan và sâu hại."
+            },
+            {
+              "q": "Ba yếu tố dinh dưỡng đa lượng quan trọng nhất với cây trồng là:",
+              "options": [
+                "Sắt, Đồng, Nhôm",
+                "Đạm (N), Lân (P), Kali (K)",
+                "Vàng, Bạc, Chì",
+                "Oxi, Nitơ, Hydro dạng khí"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "N giúp xanh lá, P kích thích ra rễ/hoa, K tăng cứng cây và ngọt quả."
+            },
+            {
+              "q": "Biện pháp nào bảo vệ cây trồng theo hướng sinh học an toàn?",
+              "options": [
+                "Phun thuốc hóa học nồng độ cao sát ngày thu hoạch",
+                "Tưới nước bẩn chưa xử lý",
+                "Sử dụng thiên địch và chế phẩm sinh học",
+                "Bỏ mặc sâu bệnh phá hoại hoàn toàn"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Phòng trừ sinh học hạn chế tồn dư hóa chất độc hại trong nông sản."
+            },
+            {
+              "q": "Nhân giống cây ăn quả bằng phương pháp chiết cành có ưu điểm gì?",
+              "options": [
+                "Tạo ra giống hoàn toàn xa lạ với cây mẹ",
+                "Phải mất hàng chục năm mới ra quả",
+                "Không cần chăm sóc rễ",
+                "Giữ nguyên đặc tính tốt của cây mẹ và sớm cho thu hoạch quả"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Chiết cành là phương pháp nhân giống vô tính phổ biến với cam, bưởi, nhãn."
+            },
+            {
+              "q": "Nên tưới nước cho rau màu vào thời điểm nào trong ngày là tốt nhất?",
+              "options": [
+                "Sáng sớm hoặc chiều mát",
+                "Giữa trưa nắng gắt 12h",
+                "Nửa đêm khi trời giá rét",
+                "Chỉ tưới khi lá đã héo khô hoàn toàn"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tưới sáng sớm/chiều mát giúp cây hấp thụ tối đa, hạn chế sốc nhiệt."
+            },
+            {
+              "q": "Mục tiêu của trồng trọt công nghệ cao là:",
+              "options": [
+                "Lạm dụng phân thuốc tối đa",
+                "Năng suất cao, chất lượng sạch, tiết kiệm tài nguyên và bảo vệ môi trường",
+                "Khai thác cạn kiệt đất đai",
+                "Chỉ dùng sức lao động thủ công"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Công nghệ số và cảm biến giúp tối ưu hóa từng khâu canh tác."
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Hẻm Núi Nhà Thông Minh & IoT",
+          "icon": "🏠",
+          "questions": [
+            {
+              "q": "Đặc trưng nổi bật của ngôi nhà thông minh là:",
+              "options": [
+                "Không cần dùng điện để hoạt động",
+                "Chỉ xây bằng gỗ tự nhiên",
+                "Có hệ thống thiết bị tự động hóa, tiện nghi và tiết kiệm năng lượng",
+                "Không có cửa sổ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Thiết bị thông minh tự điều chỉnh theo thói quen và môi trường."
+            },
+            {
+              "q": "Thiết bị nào giúp tự động bật đèn hành lang khi có người đi qua?",
+              "options": [
+                "Cầu chì",
+                "Ổ cắm thường",
+                "Quạt trần",
+                "Cảm biến chuyển động (hồng ngoại PIR)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cảm biến phát hiện chuyển động rồi gửi lệnh bật đèn, tắt sau khi vắng người."
+            },
+            {
+              "q": "Cảm biến nhiệt độ trong nhà thông minh thường kết nối điều khiển:",
+              "options": [
+                "Điều hòa không khí hoặc quạt làm mát",
+                "Bóng đèn ngủ",
+                "Khóa cửa gỗ",
+                "Rèm che nắng bằng sắt cố định"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Khi phòng vượt ngưỡng nhiệt, hệ thống tự kích hoạt làm mát."
+            },
+            {
+              "q": "Công nghệ IoT (Internet of Things) là gì?",
+              "options": [
+                "Một trò chơi điện tử offline",
+                "Mạng lưới thiết bị vật lý kết nối Internet để trao đổi dữ liệu và tự động hóa",
+                "Phần mềm soạn thảo văn bản",
+                "Dây cáp đồng truyền thống"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "IoT cho phép điều khiển đèn, máy lạnh, camera từ xa qua điện thoại."
+            },
+            {
+              "q": "Ưu điểm của rèm cửa tự động theo cảm biến ánh sáng là:",
+              "options": [
+                "Làm tối phòng suốt cả ngày",
+                "Không thể mở bằng tay khi mất điện",
+                "Chủ động che nắng gắt và tận dụng ánh sáng dịu, giảm tải điều hòa",
+                "Tiêu tốn nhiều điện hơn máy lạnh"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Điều tiết ánh sáng giúp không gian dễ chịu và tiết kiệm năng lượng."
+            },
+            {
+              "q": "Nhược điểm cần lưu ý khi sử dụng hệ thống nhà thông minh là:",
+              "options": [
+                "Hoàn toàn không tốn điện",
+                "Không hoạt động được trong nhà",
+                "Không cần bảo trì thiết bị",
+                "Chi phí lắp đặt ban đầu cao và cần chú ý bảo mật mạng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Đặt mật khẩu mạnh và cập nhật firmware giúp phòng ngừa truy cập trái phép."
+            },
+            {
+              "q": "Thiết bị nào cảnh báo kịp thời khi nồng độ khí gas rò rỉ trong bếp?",
+              "options": [
+                "Cảm biến khí gas kết hợp còi báo động",
+                "Cảm biến ánh sáng",
+                "Loa nghe nhạc",
+                "Đồng hồ treo tường"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Cảm biến gas giúp phòng tránh nguy cơ cháy nổ trong nhà bếp."
+            },
+            {
+              "q": "Hệ thống khóa cửa thông minh hiện đại có thể mở bằng:",
+              "options": [
+                "Chỉ dùng chìa đồng cổ",
+                "Vân tay, mã số, thẻ từ hoặc ứng dụng điện thoại",
+                "Đập mạnh vào cửa",
+                "Không thể khóa lại"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Đa dạng phương thức mở giúp an toàn và tiện lợi hơn."
+            },
+            {
+              "q": "Robot hút bụi thông minh dùng bộ phận nào để tránh rơi cầu thang?",
+              "options": [
+                "Màn hình tivi",
+                "Bàn phím cơ",
+                "Cảm biến chống rơi (đo khoảng cách phía dưới)",
+                "Ổ đĩa DVD"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Cảm biến giúp robot tự quay đầu khi phát hiện độ sâu bậc thang."
+            },
+            {
+              "q": "Để tiết kiệm điện năng cho hệ thống đèn sân vườn, nên dùng:",
+              "options": [
+                "Bật công tắc sáng liên tục cả ngày lẫn đêm",
+                "Dùng đèn sợi đốt công suất lớn",
+                "Không lắp công tắc",
+                "Cảm biến ánh sáng tự bật khi trời tối và tắt khi trời sáng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tự động theo ánh sáng giúp tránh quên tắt đèn buổi sáng."
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Mê Cung Chế Biến & Bảo Quản",
+          "icon": "🍲",
+          "questions": [
+            {
+              "q": "Phương pháp bảo quản nào giúp giữ thực phẩm tươi lâu ở nhiệt độ thấp?",
+              "options": [
+                "Làm lạnh (ngăn mát) và cấp đông (ngăn đá)",
+                "Phơi nơi ẩm ướt",
+                "Đậy kín ở nhiệt độ phòng nhiều ngày",
+                "Trộn lẫn thịt sống với rau ăn sống"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nhiệt độ thấp làm chậm sự phát triển của vi sinh vật gây hư hỏng."
+            },
+            {
+              "q": "Nấu ăn bằng nồi áp suất mang lại lợi ích gì?",
+              "options": [
+                "Tốn gấp đôi thời gian đun",
+                "Thực phẩm chín nhanh mềm và tiết kiệm nhiên liệu đun nấu",
+                "Làm thức ăn không bao giờ chín",
+                "Chỉ dùng để đun nước đá"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Áp suất cao bên trong giúp nâng điểm sôi của nước, làm chín nhanh hơn."
+            },
+            {
+              "q": "Vì sao KHÔNG nên dùng chung dao và thớt cho thực phẩm sống và thức ăn chín?",
+              "options": [
+                "Vì thớt sẽ nhanh mòn hơn",
+                "Vì làm mất màu thực phẩm",
+                "Để tránh lây nhiễm chéo vi khuẩn gây ngộ độc thực phẩm",
+                "Không có ảnh hưởng gì"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Vi khuẩn từ thịt/cá sống có thể bám vào đồ ăn chín ăn trực tiếp."
+            },
+            {
+              "q": "Nhóm chất nào cung cấp năng lượng chính cho mọi hoạt động của cơ thể?",
+              "options": [
+                "Nước lọc",
+                "Chất xơ",
+                "Muối khoáng",
+                "Chất đường bột (Carbohydrate)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Cơm, bánh mì, khoai, ngô giàu tinh bột là nguồn năng lượng nền tảng."
+            },
+            {
+              "q": "Biện pháp bảo quản thực phẩm khô (lạc, đậu, gạo) đúng cách là:",
+              "options": [
+                "Đựng kín trong hũ sạch, để nơi khô ráo và thoáng mát",
+                "Để hở ngoài nơi ẩm mốc",
+                "Cất chung với hóa chất tẩy rửa",
+                "Ngâm nước suốt tuần"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Độ ẩm thấp ngăn nấm mốc và côn trùng phá hại lương thực khô."
+            },
+            {
+              "q": "Phương pháp chế biến nào giữ được nhiều vitamin trong rau xanh nhất?",
+              "options": [
+                "Nấu đi nấu lại thật lâu",
+                "Hấp nhanh hoặc luộc vừa chín tới",
+                "Chiên ngập dầu ở nhiệt độ rất cao",
+                "Phơi héo rồi mới nấu"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Vitamin nhóm B và C dễ phân hủy khi đun nhiệt cao kéo dài."
+            },
+            {
+              "q": "Nguyên tắc 'ăn chín, uống sôi' nhằm mục đích chính là:",
+              "options": [
+                "Làm thực phẩm khó tiêu hơn",
+                "Tăng lượng muối trong món ăn",
+                "Tiêu diệt vi sinh vật gây bệnh và bảo đảm an toàn vệ sinh thực phẩm",
+                "Chỉ dành cho người lớn tuổi"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Nhiệt độ cao loại bỏ nhiều loại vi khuẩn, ký sinh trùng có hại."
+            },
+            {
+              "q": "Khi sử dụng bếp điện từ, cần lưu ý dùng loại nồi nào?",
+              "options": [
+                "Nồi đất nung thường",
+                "Nồi thủy tinh",
+                "Nồi gốm sứ",
+                "Nồi có đáy nhiễm từ (inox 430, gang)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Bếp từ hoạt động dựa trên dòng điện cảm ứng sinh nhiệt ở đáy kim loại nhiễm từ."
+            },
+            {
+              "q": "Tác dụng của chất xơ trong rau củ và trái cây là:",
+              "options": [
+                "Hỗ trợ hệ tiêu hóa hoạt động tốt và phòng chống táo bón",
+                "Thay thế hoàn toàn chất đạm",
+                "Gây tích tụ mỡ thừa",
+                "Làm tăng đường huyết đột ngột"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Chất xơ giúp đường ruột khỏe mạnh và kiểm soát cân nặng."
+            },
+            {
+              "q": "Khi thấy thực phẩm đóng hộp bị phồng nắp hoặc có mùi lạ, em nên:",
+              "options": [
+                "Cố gắng nấu kỹ rồi ăn tiếp",
+                "Không sử dụng và bỏ vào thùng rác đúng quy định",
+                "Rửa sạch bằng nước rồi ăn sống",
+                "Chia cho bạn bè dùng thử"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Hộp phồng là dấu hiệu vi khuẩn sinh khí độc bên trong, rất nguy hiểm."
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Thành Phố Mạch Điện & Điện Tử",
+          "icon": "💡",
+          "questions": [
+            {
+              "q": "Trong mạch điện đơn giản, nguồn điện (pin, ổ điện) có nhiệm vụ:",
+              "options": [
+                "Chỉ dùng để trang trí",
+                "Tự ngắt mạch khi hết pin",
+                "Cung cấp năng lượng điện cho toàn mạch hoạt động",
+                "Chuyển điện thành gió"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Nguồn điện duy trì dòng điện chạy qua các thiết bị tiêu thụ."
+            },
+            {
+              "q": "Điện áp định mức của mạng điện sinh hoạt phổ biến ở Việt Nam là:",
+              "options": [
+                "110 V",
+                "12 V",
+                "380 V",
+                "220 V"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Các thiết bị gia dụng bán tại Việt Nam đều thiết kế cho điện áp 220 V – 50 Hz."
+            },
+            {
+              "q": "Linh kiện điện tử nào cho dòng điện đi qua theo một chiều nhất định?",
+              "options": [
+                "Điôt (Diode)",
+                "Điện trở",
+                "Tụ điện",
+                "Công tắc cơ"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Điôt thường dùng trong mạch chỉnh lưu biến đổi dòng xoay chiều thành một chiều."
+            },
+            {
+              "q": "Thiết bị đóng cắt dùng để bật/tắt một bóng đèn từ hai vị trí khác nhau là:",
+              "options": [
+                "Cầu chì ống",
+                "Công tắc ba cực (công tắc cầu thang)",
+                "Ổ cắm hai chấu",
+                "Điện trở nhiệt"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Rất tiện lợi khi bật đèn ở tầng dưới và tắt ở tầng trên."
+            },
+            {
+              "q": "Đại lượng đo cường độ dòng điện có đơn vị là:",
+              "options": [
+                "Vôn (V)",
+                "Ôm (Ω)",
+                "Ampe (A)",
+                "Oát (W)"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Đo cường độ dòng điện bằng Ampe kế mắc nối tiếp trong mạch."
+            },
+            {
+              "q": "Công suất tiêu thụ điện năng được đo bằng đơn vị nào?",
+              "options": [
+                "Vôn (V)",
+                "Ampe (A)",
+                "Mét (m)",
+                "Oát (W) hoặc Kilôoát (kW)"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Bóng đèn ghi 9W tiêu thụ ít điện hơn nhiều so với đèn 40W."
+            },
+            {
+              "q": "Trong sơ đồ mạch điện, bóng đèn sợi đốt/LED đóng vai trò là:",
+              "options": [
+                "Đồ dùng điện (phụ tải tiêu thụ điện năng)",
+                "Nguồn điện",
+                "Dây dẫn",
+                "Thiết bị bảo vệ"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Đồ dùng điện chuyển hóa điện năng thành quang năng, nhiệt năng hoặc cơ năng."
+            },
+            {
+              "q": "Khi lắp ráp mạch điện đơn giản dùng pin, bước kiểm tra cuối cùng trước khi đóng điện là:",
+              "options": [
+                "Nhúng cả mạch điện vào nước",
+                "Soát kỹ các mối nối chắc chắn, đúng sơ đồ và không chạm chập",
+                "Gắn trực tiếp pin ngược cực rồi bỏ đi",
+                "Cắt đứt dây dẫn giữa chừng"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Kiểm tra trước khi đóng mạch giúp tránh chập cháy thiết bị."
+            },
+            {
+              "q": "1 kWh (1 'số điện' trên công tơ điện) tương đương công suất 1000 W hoạt động trong:",
+              "options": [
+                "1 phút",
+                "10 phút",
+                "1 giờ",
+                "24 giờ"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Công thức điện năng tiêu thụ: A = P × t (kWh = kW × h)."
+            },
+            {
+              "q": "Mạch điện mắc song song trong gia đình có ưu điểm lớn nhất là:",
+              "options": [
+                "Một bóng hỏng toàn bộ nhà mất điện",
+                "Tiết kiệm tối đa dây dẫn",
+                "Điện áp bị chia nhỏ cho từng đèn",
+                "Các thiết bị hoạt động độc lập, một bóng hỏng các bóng khác vẫn sáng"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tất cả đèn, quạt trong nhà đều nhận đủ điện áp định mức 220 V."
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Đài Quan Sát Thiết Kế & Nghề Nghiệp",
+          "icon": "🛠️",
+          "questions": [
+            {
+              "q": "Bước đầu tiên của quy trình thiết kế kỹ thuật là:",
+              "options": [
+                "Xác định vấn đề và nhu cầu thực tế cần giải quyết",
+                "Quảng cáo bán hàng",
+                "Bỏ qua bản vẽ và lắp đại",
+                "Tháo dỡ sản phẩm cũ"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Hiểu đúng vấn đề giúp sản phẩm thiết kế ra hữu ích và sát thực tế."
+            },
+            {
+              "q": "Tố chất quan trọng hàng đầu của kỹ sư điện và kỹ thuật viên là:",
+              "options": [
+                "Làm việc vội vàng cho nhanh",
+                "Cẩn thận, tỉ mỉ và tuân thủ nghiêm ngặt quy tắc an toàn",
+                "Ngại đọc bản vẽ kỹ thuật",
+                "Bỏ qua trang bị bảo hộ"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Sai sót nhỏ trong kỹ thuật điện có thể dẫn đến mất an toàn lớn."
+            },
+            {
+              "q": "Vì sao cần làm mô hình thử nghiệm (prototype) trước khi sản xuất hàng loạt?",
+              "options": [
+                "Chỉ để tốn thêm chi phí",
+                "Để bỏ qua bước lên ý tưởng",
+                "Để kiểm tra lỗi, đánh giá hiệu quả và cải tiến sản phẩm",
+                "Để không cần bản vẽ nữa"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Thử nghiệm sớm giúp tiết kiệm nguyên vật liệu và hoàn thiện thiết kế."
+            },
+            {
+              "q": "Người thiết kế thời trang cần kết hợp tốt những kỹ năng nào?",
+              "options": [
+                "Chỉ cần biết sửa chữa ô tô",
+                "Không cần quan tâm vóc dáng người mặc",
+                "Chỉ dùng mỗi máy tính bảng",
+                "Thẩm mỹ sáng tạo, hiểu chất liệu vải và kỹ thuật cắt may"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Thời trang là sự giao thoa giữa nghệ thuật tạo hình và kỹ thuật may mặc."
+            },
+            {
+              "q": "Khi đánh giá một sản phẩm kỹ thuật do nhóm tự làm, tiêu chí quan trọng là:",
+              "options": [
+                "Đúng chức năng, an toàn, bền đẹp và tiết kiệm vật liệu",
+                "Chỉ cần nặng nhất",
+                "Chỉ cần đắt tiền nhất",
+                "Không cần hoạt động được"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Tiêu chí đánh giá giúp học sinh biết cách nâng cấp sản phẩm tốt hơn."
+            },
+            {
+              "q": "Ngành nghề nào liên quan trực tiếp đến lắp đặt và bảo trì pin mặt trời?",
+              "options": [
+                "Đầu bếp nhà hàng",
+                "Kỹ thuật viên năng lượng tái tạo",
+                "Hướng dẫn viên du lịch",
+                "Biên tập viên văn học"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Năng lượng sạch đang mở ra rất nhiều cơ hội nghề nghiệp xanh."
+            },
+            {
+              "q": "Định hướng nghề nghiệp phù hợp nhất cho học sinh nên dựa trên:",
+              "options": [
+                "Chỉ chọn theo trào lưu bạn bè",
+                "Chọn ngẫu nhiên không tìm hiểu",
+                "Sở thích, năng lực bản thân và nhu cầu xã hội",
+                "Chỉ nghe tin quảng cáo trên mạng"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Hiểu mình và hiểu nghề giúp lựa chọn tương lai bền vững."
+            },
+            {
+              "q": "Hoạt động STEM giúp học sinh rèn luyện năng lực cốt lõi nào?",
+              "options": [
+                "Chỉ học thuộc lòng lý thuyết",
+                "Tách rời hoàn toàn lý thuyết và thực hành",
+                "Chỉ tập trung vẽ tranh tự do",
+                "Tư duy giải quyết vấn đề thực tiễn bằng Khoa học – Công nghệ – Kỹ thuật – Toán"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "STEM gắn tri thức bài học với sản phẩm ứng dụng đời sống."
+            },
+            {
+              "q": "Bước nào giúp cải tiến sản phẩm sau khi kiểm thử phát hiện nhược điểm?",
+              "options": [
+                "Điều chỉnh thiết kế và thử nghiệm lại cho hoàn thiện",
+                "Giữ nguyên lỗi rồi đem sử dụng",
+                "Bỏ luôn ý tưởng ngay lập tức",
+                "Giấu lỗi không cho ai biết"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Thiết kế kỹ thuật là một vòng lặp cải tiến liên tục."
+            },
+            {
+              "q": "Kỹ năng giao tiếp và làm việc nhóm trong dự án kỹ thuật giúp:",
+              "options": [
+                "Tăng tranh cãi không cần thiết",
+                "Phối hợp ý tưởng, phân công hợp lý và hoàn thành sản phẩm đúng tiến độ",
+                "Chỉ để một bạn làm hết",
+                "Giảm chất lượng sản phẩm"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Mọi công trình kỹ thuật lớn đều cần sự hợp tác đồng đội."
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Đỉnh Kỹ Thuật Vinh Danh",
+          "icon": "🏆",
+          "questions": [
+            {
+              "q": "Hành động nào góp phần phát triển công nghệ bền vững và bảo vệ môi trường?",
+              "options": [
+                "Vứt pin cũ lẫn vào rác thải sinh hoạt",
+                "Thay mới thiết bị dù vẫn dùng rất tốt",
+                "Phân loại, tái chế rác điện tử và ưu tiên thiết bị tiết kiệm năng lượng",
+                "Đốt dây nhựa điện tử ngoài trời"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Pin và linh kiện chứa kim loại nặng cần thu gom xử lý đúng quy trình."
+            },
+            {
+              "q": "Ứng dụng nổi bật của trí tuệ nhân tạo (AI) và tự động hóa trong sản xuất là:",
+              "options": [
+                "Làm giảm hoàn toàn chất lượng sản phẩm",
+                "Tăng tai nạn lao động",
+                "Không thể kết nối cảm biến",
+                "Tối ưu hóa quy trình, nâng cao độ chính xác và giảm công việc nguy hiểm"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "AI hỗ trợ con người làm việc an toàn và hiệu quả hơn."
+            },
+            {
+              "q": "In 3D (chế tạo bồi đắp) hoạt động theo nguyên lý nào?",
+              "options": [
+                "Đắp từng lớp vật liệu mỏng dựa trên mô hình thiết kế 3D trên máy tính",
+                "Cắt bỏ toàn bộ khối đá lớn",
+                "Nấu chảy sắt bằng than củi thủ công",
+                "In mực lên giấy thường"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Công nghệ in 3D giúp tạo mẫu nhanh các chi tiết phức tạp."
+            },
+            {
+              "q": "Chuyển đổi số trong nông nghiệp giúp người nông dân:",
+              "options": [
+                "Ngừng chăm sóc ruộng vườn",
+                "Theo dõi độ ẩm, dinh dưỡng và dịch bệnh qua điện thoại để tưới bón chính xác",
+                "Tăng lượng thuốc hóa học",
+                "Không cần dự báo thời tiết"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Nông nghiệp số giúp tiết kiệm chi phí và nâng cao giá trị nông sản."
+            },
+            {
+              "q": "Pin nhiên liệu và xe điện giúp giảm thiểu vấn đề môi trường nào ở đô thị?",
+              "options": [
+                "Tăng khói bụi mịn",
+                "Làm cạn kiệt nhanh hơn dầu mỏ",
+                "Giảm phát thải khí nhà kính và giảm tiếng ồn giao thông",
+                "Gây nóng lên toàn cầu mạnh hơn"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Giao thông xanh là xu thế phát triển tất yếu của thế giới."
+            },
+            {
+              "q": "Hệ thống điện năng lượng mặt trời áp mái ở hộ gia đình giúp:",
+              "options": [
+                "Gây rò rỉ khói độc trong phòng",
+                "Không dùng được khi trời nắng",
+                "Tốn diện tích đất nông nghiệp lớn",
+                "Tự chủ một phần điện sạch, giảm hóa đơn tiền điện và làm mát mái nhà"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Tấm pin hấp thụ bức xạ mặt trời chuyển trực tiếp thành điện năng."
+            },
+            {
+              "q": "Khi lựa chọn mua thiết bị điện gia dụng mới, nhãn năng lượng có nhiều ngôi sao nghĩa là:",
+              "options": [
+                "Thiết bị tiết kiệm điện năng hơn và hiệu suất cao hơn",
+                "Thiết bị tiêu tốn rất nhiều điện",
+                "Thiết bị không có bảo hành",
+                "Thiết bị chỉ dùng được ở nước ngoài"
+              ],
+              "answer": 0,
+              "level": "CHUNG",
+              "exp": "Nhãn 5 sao giúp người tiêu dùng chọn đúng sản phẩm tiết kiệm điện."
+            },
+            {
+              "q": "Tự động hóa trong dây chuyền lắp ráp ô tô sử dụng nhiều:",
+              "options": [
+                "Máy đánh chữ cơ",
+                "Cánh tay robot công nghiệp chính xác cao",
+                "Xe kéo tay",
+                "Bàn tính gỗ"
+              ],
+              "answer": 1,
+              "level": "CHUNG",
+              "exp": "Robot làm tốt các khâu hàn, sơn, lắp ghép nặng nhọc lặp lại."
+            },
+            {
+              "q": "Vì sao kỹ năng học tập suốt đời rất quan trọng trong kỷ nguyên công nghệ?",
+              "options": [
+                "Vì kiến thức cũ không bao giờ thay đổi",
+                "Chỉ để sưu tầm bằng cấp",
+                "Vì công nghệ thay đổi nhanh, cần liên tục cập nhật để thích nghi và làm chủ",
+                "Không cần học hỏi khi đã đi làm"
+              ],
+              "answer": 2,
+              "level": "CHUNG",
+              "exp": "Tinh thần chủ động học hỏi giúp bắt kịp tiến bộ khoa học kỹ thuật."
+            },
+            {
+              "q": "Ý nghĩa lớn nhất của môn Công nghệ đối với học sinh là:",
+              "options": [
+                "Chỉ để thuộc lòng tên các loại ốc vít",
+                "Chỉ để sửa tivi tại nhà",
+                "Không liên quan đến đời sống hằng ngày",
+                "Biết vận dụng tri thức kỹ thuật để giải quyết vấn đề và sống an toàn, sáng tạo"
+              ],
+              "answer": 3,
+              "level": "CHUNG",
+              "exp": "Môn Công nghệ kết nối chặt chẽ giữa tri thức, thực hành và định hướng nghề nghiệp."
             }
           ]
         }

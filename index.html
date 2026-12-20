@@ -1879,6 +1879,7 @@
           <option value="nguvan">📜 Ngữ văn</option>
           <option value="lsdl">🏛️ LS &amp; ĐL</option>
           <option value="gdcd">⚖️ GDCD</option>
+          <option value="congnghe">⚙️ Công nghệ</option>
         </select>
         <div class="hud-pill" id="hud-stage">Chặng 1/10 · Làng Phần Cứng</div>
         <div class="hud-pill" id="hud-stage-timer" title="Thời gian còn lại của chặng" style="color:#7dd3fc; font-variant-numeric:tabular-nums;">⏳ 03:00</div>
@@ -1940,6 +1941,7 @@
           <option value="nguvan">📜 Ngữ văn</option>
           <option value="lsdl">🏛️ LS &amp; ĐL</option>
           <option value="gdcd">⚖️ GDCD</option>
+          <option value="congnghe">⚙️ Công nghệ</option>
         </select>
       </div>
 
@@ -2134,13 +2136,14 @@
               <label class="field-label" for="meta-subject-preset">Chọn nhanh bộ môn mẫu</label>
               <select id="meta-subject-preset" class="admin-select">
                 <option value="">-- Giữ nguyên hiện tại --</option>
-                <option value="tinhoc">Tin học &amp; Công nghệ</option>
+                <option value="tinhoc">Tin học</option>
                 <option value="toan">Toán học</option>
                 <option value="khtn">Khoa học tự nhiên</option>
                 <option value="tienganh">Tiếng Anh</option>
                 <option value="nguvan">Ngữ văn</option>
                 <option value="lsdl">Lịch sử &amp; Địa lý</option>
                 <option value="gdcd">Giáo dục công dân</option>
+                <option value="congnghe">Công nghệ</option>
               </select>
             </div>
             <div>
@@ -3745,6 +3748,48 @@
           const pL = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.18, 0.25, 10), accentMat); pL.position.set(-1.05, 2.0, 0);
           const pR = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.18, 0.25, 10), accentMat); pR.position.set(1.05, 2.0, 0);
           g.add(base, post, beam, pL, pR);
+        }
+        return g;
+      }
+      if (subKey === 'congnghe') {
+        if (v === 0) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.9, 10), darkMat); post.position.y = 0.95;
+          const gear = new THREE.Group(); gear.position.set(0, 2.35, 0);
+          const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.22, 8, 16), goldMat);
+          const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.35, 12), accentMat);
+          hub.rotation.x = Math.PI / 2;
+          gear.add(wheel, hub);
+          for (let t = 0; t < 8; t++) {
+            const ang = (t / 8) * Math.PI * 2;
+            const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.32, 0.3), goldMat);
+            tooth.position.set(Math.cos(ang) * 1.05, Math.sin(ang) * 1.05, 0);
+            tooth.rotation.z = ang;
+            gear.add(tooth);
+          }
+          g.add(post, gear);
+          decoSpinners.push({ mesh: gear, speed: 1.8 });
+        } else if (v === 1) {
+          const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.26, 3.6, 10), whiteMat); mast.position.y = 1.8; mast.castShadow = true;
+          const nacelle = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.72), darkMat); nacelle.position.set(0, 3.6, 0);
+          const rotor = new THREE.Group(); rotor.position.set(0, 3.6, 0.42);
+          for (let b = 0; b < 3; b++) {
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 0.06), accentMat);
+            const ang = (b / 3) * Math.PI * 2;
+            blade.position.set(Math.sin(ang) * 0.65, Math.cos(ang) * 0.65, 0);
+            blade.rotation.z = -ang;
+            rotor.add(blade);
+          }
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), goldMat);
+          rotor.add(cap);
+          g.add(mast, nacelle, rotor);
+          decoSpinners.push({ mesh: rotor, speed: 2.6 });
+        } else {
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, 1.7, 8), darkMat); stand.position.y = 0.85;
+          const panel = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 1.45), new THREE.MeshStandardMaterial({ color: 0x0369a1, emissive: 0x0284c7, emissiveIntensity: 0.3, metalness: 0.65, roughness: 0.25 }));
+          panel.position.y = 1.85; panel.rotation.set(0.48, rot, 0); panel.castShadow = true;
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.08, 1.56), goldMat);
+          frame.position.y = 1.82; frame.rotation.set(0.48, rot, 0);
+          g.add(stand, frame, panel);
         }
         return g;
       }
@@ -7730,7 +7775,8 @@
       tienganh: { sky: 0x6366f1, fog: 0xa5b4fc, road: 0x312e81, rail: 0xf472b6, accent: 0xec4899, label: 'Tím Quốc Tế London' },
       nguvan:   { sky: 0xf59e0b, fog: 0xfde68a, road: 0x451a03, rail: 0xfb923c, accent: 0xf97316, label: 'Hoàng Hôn Văn Chương' },
       lsdl:     { sky: 0xea580c, fog: 0xfdba74, road: 0x3f2a1d, rail: 0xfde047, accent: 0xdc2626, label: 'Non Sông Gấm Vóc' },
-      gdcd:     { sky: 0x0d9488, fog: 0x99f6e4, road: 0x134e4a, rail: 0xfde047, accent: 0x14b8a6, label: 'Xanh Ngọc Nhân Ái' }
+      gdcd:     { sky: 0x0d9488, fog: 0x99f6e4, road: 0x134e4a, rail: 0xfde047, accent: 0x14b8a6, label: 'Xanh Ngọc Nhân Ái' },
+      congnghe: { sky: 0x0284c7, fog: 0xbae6fd, road: 0x1e293b, rail: 0xf59e0b, accent: 0xfbbf24, label: 'Thép Xanh Kỹ Thuật' }
     };
     const SUBJECT_STAGE_THEMES = {
       toan: [
@@ -7804,6 +7850,18 @@
         { sky: 0x0f766e, fog: 0x99f6e4, road: 0x115e59, rail: 0xfacc15, accent: 0x5eead4 },
         { sky: 0x10b981, fog: 0xfef3c7, road: 0x065f46, rail: 0xf59e0b, accent: 0x2dd4bf },
         { sky: 0x047857, fog: 0xfef08a, road: 0x022c22, rail: 0xfde047, accent: 0x34d399 }
+      ],
+      congnghe: [
+        { sky: 0x0284c7, fog: 0xbae6fd, road: 0x1e293b, rail: 0xf59e0b, accent: 0xfbbf24 },
+        { sky: 0x0f766e, fog: 0x99f6e4, road: 0x164e63, rail: 0x22d3ee, accent: 0xf59e0b },
+        { sky: 0x475569, fog: 0xcbd5e1, road: 0x0f172a, rail: 0xf97316, accent: 0x38bdf8 },
+        { sky: 0x0369a1, fog: 0x7dd3fc, road: 0x1e293b, rail: 0x34d399, accent: 0xfacc15 },
+        { sky: 0x15803d, fog: 0xbbf7d0, road: 0x14532d, rail: 0xfbbf24, accent: 0x4ade80 },
+        { sky: 0x334155, fog: 0x94a3b8, road: 0x0f172a, rail: 0x38bdf8, accent: 0xf97316 },
+        { sky: 0x0e7490, fog: 0xa5f3fc, road: 0x083344, rail: 0xfacc15, accent: 0x22d3ee },
+        { sky: 0x1d4ed8, fog: 0x93c5fd, road: 0x1e1b4b, rail: 0xf59e0b, accent: 0x60a5fa },
+        { sky: 0xd97706, fog: 0xfde68a, road: 0x292524, rail: 0x38bdf8, accent: 0xf59e0b },
+        { sky: 0x0f172a, fog: 0xfef08a, road: 0x1e293b, rail: 0xfacc15, accent: 0x22d3ee }
       ]
     };
     const SUBJECT_QUESTION_BANKS = {
@@ -7811,6 +7869,7 @@
       "khtn": [{"stageId": 1, "question": "Đơn vị đo chiều dài trong hệ SI là:", "options": ["Mét (m)", "Kilôgam (kg)", "Giây (s)", "Lít (L)"], "answer": 0}, {"stageId": 1, "question": "Dụng cụ nào dùng để đo thể tích chất lỏng?", "options": ["Thước kẹp", "Ống đong", "Nhiệt kế", "Cân đồng hồ"], "answer": 1}, {"stageId": 2, "question": "Ký hiệu hóa học của nguyên tố Sắt là:", "options": ["S", "Si", "Fe", "Ag"], "answer": 2}, {"stageId": 2, "question": "Công thức hóa học của nước là:", "options": ["CO₂", "O₂", "NaCl", "H₂O"], "answer": 3}, {"stageId": 3, "question": "Quá trình nào sau đây là biến đổi hóa học?", "options": ["Sắt bị gỉ", "Nước đá tan", "Cắt giấy", "Uốn dây đồng"], "answer": 0}, {"stageId": 3, "question": "Chất nào làm quỳ tím hóa đỏ?", "options": ["Nước muối", "Axit (Acid)", "Nước cất", "Bazơ (Base)"], "answer": 1}, {"stageId": 4, "question": "Công thức tính tốc độ chuyển động đều là:", "options": ["v = s × t", "v = t / s", "v = s / t", "v = s + t"], "answer": 2}, {"stageId": 4, "question": "Lực nào kéo mọi vật rơi xuống Trái Đất?", "options": ["Lực ma sát", "Lực đàn hồi", "Lực đẩy", "Trọng lực"], "answer": 3}, {"stageId": 5, "question": "Đơn vị đo năng lượng là:", "options": ["Joule (J)", "Newton (N)", "Watt (W)", "Volt (V)"], "answer": 0}, {"stageId": 5, "question": "Truyền nhiệt chủ yếu trong chất rắn là:", "options": ["Đối lưu", "Dẫn nhiệt", "Bức xạ", "Bay hơi"], "answer": 1}, {"stageId": 6, "question": "Vật liệu nào sau đây dẫn điện tốt?", "options": ["Nhựa", "Thủy tinh", "Đồng", "Cao su"], "answer": 2}, {"stageId": 6, "question": "Hai cực cùng tên của nam châm khi gần nhau sẽ:", "options": ["Hút nhau", "Trung hòa", "Đứng yên", "Đẩy nhau"], "answer": 3}, {"stageId": 7, "question": "Âm thanh KHÔNG thể truyền được trong môi trường nào?", "options": ["Chân không", "Chất rắn", "Chất lỏng", "Chất khí"], "answer": 0}, {"stageId": 7, "question": "Góc tới và góc phản xạ tại gương phẳng luôn:", "options": ["Bù nhau", "Bằng nhau", "Phụ nhau", "Vuông góc"], "answer": 1}, {"stageId": 8, "question": "Cơ quan nào bơm máu đi nuôi khắp cơ thể người?", "options": ["Phổi", "Gan", "Tim", "Dạ dày"], "answer": 2}, {"stageId": 8, "question": "Quá trình cây xanh tạo chất hữu cơ từ ánh sáng gọi là:", "options": ["Hô hấp", "Thoát hơi nước", "Sinh sản", "Quang hợp"], "answer": 3}, {"stageId": 9, "question": "Khí nào chiếm tỉ lệ lớn nhất trong khí quyển Trái Đất?", "options": ["Nitơ (N₂)", "Oxi (O₂)", "CO₂", "Argon"], "answer": 0}, {"stageId": 9, "question": "Sinh vật nào luôn đứng đầu chuỗi thức ăn trên cạn?", "options": ["Động vật ăn thịt", "Sinh vật sản xuất (cây xanh)", "Vi khuẩn", "Động vật ăn cỏ"], "answer": 1}, {"stageId": 10, "question": "Thể nào có hình dạng và thể tích xác định?", "options": ["Thể lỏng", "Thể khí", "Thể rắn", "Plasma"], "answer": 2}, {"stageId": 10, "question": "Thiết bị bảo vệ mắt khi làm thí nghiệm hóa học là:", "options": ["Găng tay", "Khẩu trang", "Áo blouse", "Kính bảo hộ"], "answer": 3}],
       "tienganh": [{"stageId": 1, "question": "What is the opposite of 'happy'?", "options": ["sad", "tall", "fast", "kind"], "answer": 0}, {"stageId": 1, "question": "A person who teaches students at school is a:", "options": ["doctor", "teacher", "driver", "chef"], "answer": 1}, {"stageId": 2, "question": "She ____ to school by bike every morning.", "options": ["go", "going", "goes", "gone"], "answer": 2}, {"stageId": 2, "question": "Yesterday, we ____ a great movie together.", "options": ["watch", "watches", "watching", "watched"], "answer": 3}, {"stageId": 3, "question": "My birthday is ____ October.", "options": ["in", "at", "on", "to"], "answer": 0}, {"stageId": 3, "question": "The cat is sleeping ____ the table.", "options": ["between", "under", "across", "along"], "answer": 1}, {"stageId": 4, "question": "'Library' is a place where you can:", "options": ["buy shoes", "cook meals", "borrow books", "swim"], "answer": 2}, {"stageId": 4, "question": "Which word means 'very big'?", "options": ["tiny", "small", "short", "huge"], "answer": 3}, {"stageId": 5, "question": "This book is ____ than that one.", "options": ["more interesting", "interestinger", "most interesting", "interesting"], "answer": 0}, {"stageId": 5, "question": "If it rains tomorrow, we ____ at home.", "options": ["stayed", "will stay", "staying", "stays"], "answer": 1}, {"stageId": 6, "question": "Which word has a different 's' sound?", "options": ["cats", "books", "dogs", "maps"], "answer": 2}, {"stageId": 6, "question": "Which word is a vowel sound at the start?", "options": ["book", "pen", "desk", "apple"], "answer": 3}, {"stageId": 7, "question": "'How are you today?' — '____'", "options": ["I'm fine, thank you!", "I am twelve.", "At 7 o'clock.", "It's red."], "answer": 0}, {"stageId": 7, "question": "'Thank you very much!' — '____'", "options": ["Sorry.", "You're welcome!", "Goodbye.", "See you."], "answer": 1}, {"stageId": 8, "question": "'Piece of cake' means something is:", "options": ["very expensive", "very sweet", "very easy", "very hard"], "answer": 2}, {"stageId": 8, "question": "'Once in a blue moon' means:", "options": ["every day", "always", "never", "very rarely"], "answer": 3}, {"stageId": 9, "question": "Big Ben is a famous landmark in:", "options": ["London", "Paris", "Tokyo", "New York"], "answer": 0}, {"stageId": 9, "question": "Thanksgiving is a traditional holiday mainly in:", "options": ["Japan", "the USA", "Vietnam", "Thailand"], "answer": 1}, {"stageId": 10, "question": "There ____ three apples on the desk.", "options": ["is", "was", "are", "be"], "answer": 2}, {"stageId": 10, "question": "Please ____ the door. It's cold outside.", "options": ["open", "turn", "put", "close"], "answer": 3}],
       "nguvan": [{"stageId": 1, "question": "Truyền thuyết 'Sơn Tinh, Thủy Tinh' giải thích hiện tượng gì?", "options": ["Lũ lụt hằng năm", "Nhật thực", "Động đất", "Gió mùa"], "answer": 0}, {"stageId": 1, "question": "Nhân vật nào gắn liền với cây tre trăm đốt?", "options": ["Thạch Sanh", "Anh Khoai", "Tấm", "Sọ Dừa"], "answer": 1}, {"stageId": 2, "question": "Thể thơ lục bát gồm cặp câu có số tiếng là:", "options": ["5 – 7", "7 – 7", "6 – 8", "4 – 5"], "answer": 2}, {"stageId": 2, "question": "Bài thơ 'Lượm' là sáng tác của nhà thơ nào?", "options": ["Xuân Diệu", "Chế Lan Viên", "Huy Cận", "Tố Hữu"], "answer": 3}, {"stageId": 3, "question": "Từ nào sau đây là từ láy?", "options": ["long lanh", "bàn ghế", "sách vở", "nhà cửa"], "answer": 0}, {"stageId": 3, "question": "Từ trái nghĩa với 'dũng cảm' là:", "options": ["siêng năng", "hèn nhát", "khiêm tốn", "thật thà"], "answer": 1}, {"stageId": 4, "question": "Câu 'Mặt trời cười với bé' dùng biện pháp tu từ nào?", "options": ["So sánh", "Điệp ngữ", "Nhân hóa", "Nói quá"], "answer": 2}, {"stageId": 4, "question": "Câu 'Đen như mực' dùng biện pháp tu từ nào?", "options": ["Ẩn dụ", "Hoán dụ", "Đảo ngữ", "So sánh"], "answer": 3}, {"stageId": 5, "question": "Tác giả của 'Truyện Kiều' là:", "options": ["Nguyễn Du", "Nguyễn Trãi", "Hồ Xuân Hương", "Nguyễn Khuyến"], "answer": 0}, {"stageId": 5, "question": "Bài 'Nam quốc sơn hà' gắn với tên tuổi vị tướng nào?", "options": ["Trần Hưng Đạo", "Lý Thường Kiệt", "Quang Trung", "Ngô Quyền"], "answer": 1}, {"stageId": 6, "question": "Truyện 'Dế Mèn phiêu lưu ký' do ai sáng tác?", "options": ["Nam Cao", "Thạch Lam", "Tô Hoài", "Nguyên Hồng"], "answer": 2}, {"stageId": 6, "question": "Tác giả truyện ngắn 'Lão Hạc' là:", "options": ["Ngô Tất Tố", "Vũ Trọng Phụng", "Kim Lân", "Nam Cao"], "answer": 3}, {"stageId": 7, "question": "Dấu câu nào dùng để kết thúc câu hỏi?", "options": ["Dấu chấm hỏi (?)", "Dấu chấm (.)", "Dấu phẩy (,)", "Dấu hai chấm (:)"], "answer": 0}, {"stageId": 7, "question": "Trong câu 'Em đọc sách', từ 'đọc' là thành phần nào?", "options": ["Chủ ngữ", "Vị ngữ", "Trạng ngữ", "Bổ ngữ"], "answer": 1}, {"stageId": 8, "question": "Yếu tố cốt lõi của bài văn nghị luận là:", "options": ["Tả cảnh", "Kể chuyện", "Luận điểm, lý lẽ, dẫn chứng", "Đối thoại"], "answer": 2}, {"stageId": 8, "question": "Đề tài 'Bảo vệ môi trường' thường thuộc kiểu văn nào?", "options": ["Tự sự", "Biểu cảm", "Miêu tả", "Nghị luận xã hội"], "answer": 3}, {"stageId": 9, "question": "Phần nào giới thiệu vấn đề trong bài văn?", "options": ["Mở bài", "Thân bài", "Kết bài", "Chú thích"], "answer": 0}, {"stageId": 9, "question": "Mục đích của văn miêu tả là:", "options": ["Giải thích công thức", "Tái hiện hình ảnh sinh động", "Chứng minh định lý", "Báo tin ngắn"], "answer": 1}, {"stageId": 10, "question": "Thành ngữ 'Có công mài sắt, có ngày nên kim' khuyên ta điều gì?", "options": ["Tiết kiệm", "Trung thực", "Kiên trì", "Khiêm tốn"], "answer": 2}, {"stageId": 10, "question": "Câu 'Học, học nữa, học mãi' dùng biện pháp tu từ nào?", "options": ["So sánh", "Ẩn dụ", "Hoán dụ", "Điệp ngữ"], "answer": 3}],
+      "congnghe": [{"stageId": 1, "question": "Nguồn năng lượng nào sau đây là năng lượng tái tạo sạch?", "options": ["Năng lượng mặt trời", "Than đá", "Dầu mỏ", "Khí đốt tự nhiên"], "answer": 0}, {"stageId": 1, "question": "Bóng đèn nào tiết kiệm điện năng nhất trong gia đình?", "options": ["Đèn sợi đốt", "Đèn LED", "Đèn halogen", "Đèn dầu"], "answer": 1}, {"stageId": 2, "question": "Vật liệu nào thường dùng để cách điện?", "options": ["Đồng", "Nhôm", "Nhựa PVC", "Thép"], "answer": 2}, {"stageId": 2, "question": "Thiết bị nào tự động ngắt điện khi quá tải hoặc chập mạch?", "options": ["Công tắc", "Ổ cắm", "Phích cắm", "Aptomat (CB)"], "answer": 3}, {"stageId": 3, "question": "Bản vẽ kỹ thuật giúp người thợ điều gì?", "options": ["Chế tạo sản phẩm đúng kích thước", "Trang trí phòng học", "Thay thế máy tính", "Đo nhiệt độ phòng"], "answer": 0}, {"stageId": 3, "question": "Đơn vị ghi kích thước chuẩn trên bản vẽ kỹ thuật cơ khí là:", "options": ["cm", "mm", "m", "km"], "answer": 1}, {"stageId": 4, "question": "Cơ cấu truyền chuyển động bằng xích thường thấy ở:", "options": ["Quạt bàn", "Đồng hồ treo tường", "Xe đạp", "Tivi"], "answer": 2}, {"stageId": 4, "question": "Thước cặp dùng để đo:", "options": ["Khối lượng vật", "Cường độ dòng điện", "Nhiệt độ chất lỏng", "Kích thước chi tiết cơ khí chính xác"], "answer": 3}, {"stageId": 5, "question": "Đất trồng có vai trò chính gì đối với cây?", "options": ["Cung cấp nước, dinh dưỡng và giữ cây đứng vững", "Thay thế hoàn toàn ánh sáng mặt trời", "Ngăn cản rễ cây phát triển", "Chỉ để làm đẹp"], "answer": 0}, {"stageId": 5, "question": "Biện pháp tưới nước nào tiết kiệm nhất trong nông nghiệp?", "options": ["Tưới ngập tràn", "Tưới nhỏ giọt", "Tưới tay bằng xô lớn", "Phun nước tự do cả ngày"], "answer": 1}, {"stageId": 6, "question": "Phát biểu nào đúng về ngôi nhà thông minh?", "options": ["Không cần sử dụng điện", "Luôn đắt gấp 100 lần", "Có thiết bị tự động hóa và tiết kiệm năng lượng", "Không thể kết nối mạng"], "answer": 2}, {"stageId": 6, "question": "Thiết bị nào cảm nhận nhiệt độ trong nhà để điều khiển điều hòa?", "options": ["Công tắc thường", "Bóng đèn", "Quạt thông gió", "Cảm biến nhiệt độ"], "answer": 3}, {"stageId": 7, "question": "Để bảo quản thực phẩm tươi lâu, ta thường dùng phương pháp:", "options": ["Làm lạnh hoặc cấp đông", "Để trực tiếp dưới nắng", "Ủ kín nơi ẩm nóng", "Trộn lẫn thực phẩm sống và chín"], "answer": 0}, {"stageId": 7, "question": "Nấu ăn bằng nồi áp suất giúp:", "options": ["Tốn nhiều nhiên liệu hơn", "Thực phẩm chín nhanh và tiết kiệm năng lượng", "Không làm chín được xương", "Giảm độ an toàn khi dùng"], "answer": 1}, {"stageId": 8, "question": "Trong mạch điện đơn giản, nguồn điện có nhiệm vụ:", "options": ["Tiêu thụ điện năng", "Ngắt mạch tự động", "Cung cấp năng lượng điện cho mạch", "Nối các thiết bị"], "answer": 2}, {"stageId": 8, "question": "Điện áp định mức của mạng điện sinh hoạt ở Việt Nam là:", "options": ["12 V", "110 V", "380 V", "220 V"], "answer": 3}, {"stageId": 9, "question": "Người làm nghề kỹ sư điện cần tố chất nào?", "options": ["Cẩn thận, tuân thủ quy tắc an toàn điện", "Làm việc vội vàng, bỏ qua bảo hộ", "Không cần đọc bản vẽ", "Ngại kiểm tra mạch"], "answer": 0}, {"stageId": 9, "question": "Quy trình thiết kế kỹ thuật bắt đầu từ bước nào?", "options": ["Bán sản phẩm", "Xác định vấn đề và nhu cầu", "Tháo rời sản phẩm", "Quảng cáo"], "answer": 1}, {"stageId": 10, "question": "Hành động nào góp phần phát triển công nghệ bền vững?", "options": ["Xả rác điện tử ra sông", "Dùng thiết bị kém hiệu suất liên tục", "Tái chế rác điện tử và tiết kiệm năng lượng", "Thay điện thoại mới mỗi tháng"], "answer": 2}, {"stageId": 10, "question": "Trí tuệ nhân tạo (AI) trong công nghệ hiện đại giúp:", "options": ["Thay thế hoàn toàn con người", "Không thể xử lý dữ liệu", "Tăng tiêu thụ năng lượng vô ích", "Hỗ trợ tự động hóa và tối ưu sản xuất"], "answer": 3}],
       "gdcd": [{"stageId": 1, "question": "Hành vi nào thể hiện lòng tự hào về truyền thống gia đình, dòng họ?", "options": ["Giữ gìn và phát huy nề nếp tốt", "Chê bai nghề nghiệp của ông bà", "Bỏ bê việc học tập", "Không tôn trọng người lớn tuổi"], "answer": 0}, {"stageId": 1, "question": "Biểu hiện của người biết yêu thương con người là:", "options": ["Thờ ơ khi bạn gặp khó khăn", "Sẵn sàng sẻ chia, giúp đỡ mọi người", "Chỉ nghĩ đến lợi ích cá nhân", "Nói xấu người khác"], "answer": 1}, {"stageId": 2, "question": "Tính siêng năng, kiên trì giúp chúng ta:", "options": ["Bỏ cuộc sớm khi gặp khó", "Trông chờ người khác làm giúp", "Vượt qua thử thách và đạt kết quả tốt", "Không cần lập kế hoạch"], "answer": 2}, {"stageId": 2, "question": "Tôn trọng sự thật là:", "options": ["Nói dối để được khen", "Che giấu lỗi lầm của mình", "Bịa đặt thông tin trên mạng", "Nhận thức và nói đúng với thực tế"], "answer": 3}, {"stageId": 3, "question": "Người biết tự lập sẽ:", "options": ["Tự giác hoàn thành nhiệm vụ của mình", "Luôn nhờ bố mẹ làm bài tập hộ", "Đợi nhắc nhở mới dọn dẹp", "Không dám tự quyết định điều đúng"], "answer": 0}, {"stageId": 3, "question": "Khi gặp tình huống nguy hiểm, học sinh cần:", "options": ["Giữ kín không báo ai", "Giữ bình tĩnh và tìm sự trợ giúp an toàn", "Tò mò đi theo người lạ", "Tự ý xử lý một mình"], "answer": 1}, {"stageId": 4, "question": "Giữ gìn truyền thống quê hương bằng cách:", "options": ["Quên đi các lễ hội địa phương", "Xả rác nơi di tích lịch sử", "Tích cực tìm hiểu và bảo vệ di sản", "Chê bai phong tục tốt đẹp"], "answer": 2}, {"stageId": 4, "question": "Khi phát hiện hành vi bạo lực học đường, em nên:", "options": ["Quay clip đăng mạng câu tương tác", "Cổ vũ hai bên đánh nhau", "Làm ngơ bỏ đi", "Báo ngay cho thầy cô hoặc người lớn"], "answer": 3}, {"stageId": 5, "question": "Quản lí tiền hiệu quả nghĩa là:", "options": ["Chi tiêu hợp lý và biết tiết kiệm", "Mua mọi thứ mình thích ngay lập tức", "Vay mượn để chơi game", "Không cần ghi chép thu chi"], "answer": 0}, {"stageId": 5, "question": "Lao động tự giác và sáng tạo giúp ích gì?", "options": ["Làm tốn thời gian vô ích", "Tạo ra sản phẩm tốt và rèn năng lực bản thân", "Chỉ dành cho người lớn", "Giảm hứng thú học tập"], "answer": 1}, {"stageId": 6, "question": "Bảo vệ lẽ phải là:", "options": ["Ủng hộ điều sai vì nể bạn", "Im lặng trước bất công", "Dũng cảm ủng hộ điều đúng đắn", "Chấp nhận gian lận thi cử"], "answer": 2}, {"stageId": 6, "question": "Bảo vệ môi trường và tài nguyên thiên nhiên là trách nhiệm của:", "options": ["Chỉ cơ quan môi trường", "Chỉ người lớn tuổi", "Chỉ khách du lịch", "Mọi công dân và học sinh"], "answer": 3}, {"stageId": 7, "question": "Hiến pháp là văn bản pháp luật có hiệu lực như thế nào?", "options": ["Hiệu lực pháp lý cao nhất", "Chỉ áp dụng cho học sinh", "Chỉ có giá trị khuyến nghị", "Thấp hơn nội quy lớp học"], "answer": 0}, {"stageId": 7, "question": "Quyền và nghĩa vụ cơ bản của công dân gắn với nhau:", "options": ["Chỉ hưởng quyền, không làm nghĩa vụ", "Song hành và không tách rời", "Tùy ý lựa chọn một trong hai", "Không cần tuân thủ pháp luật"], "answer": 1}, {"stageId": 8, "question": "Tham gia giao thông an toàn khi đi xe đạp là:", "options": ["Đi hàng ba trên đường", "Vượt đèn đỏ khi vắng xe", "Đi đúng làn đường và đội mũ bảo hiểm", "Bám vào xe máy đang chạy"], "answer": 2}, {"stageId": 8, "question": "Hành vi nào vi phạm an toàn trên không gian mạng?", "options": ["Tôn trọng quyền riêng tư của bạn", "Kiểm chứng tin tức trước khi chia sẻ", "Giữ bí mật mật khẩu tài khoản", "Xúc phạm, bôi nhọ người khác"], "answer": 3}, {"stageId": 9, "question": "Lí tưởng sống cao đẹp của thanh thiếu niên Việt Nam là:", "options": ["Phấn đấu học tập, rèn luyện vì đất nước", "Sống ích kỷ, hưởng thụ cá nhân", "Ngại khó, ngại khổ", "Tránh né trách nhiệm cộng đồng"], "answer": 0}, {"stageId": 9, "question": "Khoan dung với người khác giúp xã hội trở nên:", "options": ["Căng thẳng hơn", "Gắn kết, hòa bình và nhân ái hơn", "Xa cách hơn", "Thiếu tôn trọng hơn"], "answer": 1}, {"stageId": 10, "question": "Khách quan và công bằng trong đánh giá là:", "options": ["Thiên vị bạn thân", "Đánh giá theo cảm tính", "Tôn trọng sự thật và không thiên vị", "Chỉ nghe từ một phía"], "answer": 2}, {"stageId": 10, "question": "Học tập tích cực, sống có trách nhiệm giúp em:", "options": ["Phụ thuộc hoàn toàn vào gia đình", "Không cần mục tiêu rõ ràng", "Lo lắng trước mọi thay đổi", "Trưởng thành và cống hiến cho cộng đồng"], "answer": 3}],
       "lsdl": [{"stageId": 1, "question": "Nhà nước đầu tiên của Việt Nam là:", "options": ["Văn Lang", "Đại Việt", "Âu Lạc", "Đại Cồ Việt"], "answer": 0}, {"stageId": 1, "question": "Kim tự tháp nổi tiếng thuộc nền văn minh nào?", "options": ["Lưỡng Hà", "Ai Cập cổ đại", "Hy Lạp", "Ấn Độ"], "answer": 1}, {"stageId": 2, "question": "Ai lãnh đạo chiến thắng Bạch Đằng năm 938?", "options": ["Lê Hoàn", "Trần Quốc Tuấn", "Ngô Quyền", "Lý Công Uẩn"], "answer": 2}, {"stageId": 2, "question": "Lý Công Uẩn dời đô về Thăng Long vào năm nào?", "options": ["968", "1075", "1288", "1010"], "answer": 3}, {"stageId": 3, "question": "Ngày Quốc khánh nước Việt Nam là:", "options": ["2/9/1945", "30/4/1975", "19/5/1890", "7/5/1954"], "answer": 0}, {"stageId": 3, "question": "Chiến thắng Điện Biên Phủ diễn ra vào năm:", "options": ["1945", "1954", "1968", "1975"], "answer": 1}, {"stageId": 4, "question": "Hướng ngược lại với hướng Bắc trên bản đồ là:", "options": ["Đông", "Tây", "Nam", "Đông Nam"], "answer": 2}, {"stageId": 4, "question": "Đường chia Trái Đất thành Bắc bán cầu và Nam bán cầu là:", "options": ["Kinh tuyến gốc", "Chí tuyến Bắc", "Vòng cực", "Xích đạo"], "answer": 3}, {"stageId": 5, "question": "Đỉnh núi cao nhất Việt Nam là:", "options": ["Phan-xi-păng", "Bạch Mã", "Ba Vì", "Tà Xùa"], "answer": 0}, {"stageId": 5, "question": "Đồng bằng lớn nhất nước ta là:", "options": ["Đồng bằng sông Hồng", "Đồng bằng sông Cửu Long", "Đồng bằng Thanh Hóa", "Đồng bằng Nghệ An"], "answer": 1}, {"stageId": 6, "question": "Việt Nam nằm trong kiểu khí hậu nào?", "options": ["Ôn đới lạnh", "Hoang mạc", "Nhiệt đới ẩm gió mùa", "Cực đới"], "answer": 2}, {"stageId": 6, "question": "Dụng cụ đo lượng mưa là:", "options": ["Nhiệt kế", "Khí áp kế", "Phong vũ biểu", "Vũ kế"], "answer": 3}, {"stageId": 7, "question": "Hai quần đảo lớn của Việt Nam ở Biển Đông là:", "options": ["Hoàng Sa & Trường Sa", "Cát Bà & Cô Tô", "Phú Quốc & Côn Đảo", "Lý Sơn & Phú Quý"], "answer": 0}, {"stageId": 7, "question": "Đảo có diện tích lớn nhất Việt Nam là:", "options": ["Côn Đảo", "Phú Quốc", "Cát Bà", "Lý Sơn"], "answer": 1}, {"stageId": 8, "question": "Thủ đô của Việt Nam là:", "options": ["TP. Hồ Chí Minh", "Đà Nẵng", "Hà Nội", "Hải Phòng"], "answer": 2}, {"stageId": 8, "question": "Ngành kinh tế gắn với trồng trọt và chăn nuôi là:", "options": ["Công nghiệp", "Dịch vụ", "Thương mại", "Nông nghiệp"], "answer": 3}, {"stageId": 9, "question": "Châu lục có diện tích lớn nhất thế giới là:", "options": ["Châu Á", "Châu Âu", "Châu Phi", "Châu Mỹ"], "answer": 0}, {"stageId": 9, "question": "Sa mạc Sahara rộng lớn nằm ở châu lục nào?", "options": ["Châu Úc", "Châu Phi", "Châu Nam Cực", "Châu Á"], "answer": 1}, {"stageId": 10, "question": "Đại dương lớn nhất trên Trái Đất là:", "options": ["Đại Tây Dương", "Ấn Độ Dương", "Thái Bình Dương", "Bắc Băng Dương"], "answer": 2}, {"stageId": 10, "question": "Di sản thiên nhiên thế giới nổi tiếng ở Quảng Ninh là:", "options": ["Phố cổ Hội An", "Cố đô Huế", "Phong Nha – Kẻ Bàng", "Vịnh Hạ Long"], "answer": 3}]
     };
@@ -7916,7 +7975,7 @@
 
     const SUBJECT_PRESETS = {
       tinhoc: {
-        subjectName: 'Tin học & Công nghệ',
+        subjectName: 'Tin học',
         stages: DEFAULT_STAGE_META_BACKUP.map(s => ({ ...s }))
       },
       toan: {
@@ -8007,6 +8066,21 @@
           { name: 'Thành Phố Giao Thông & Văn Hóa Số', icon: '🚦', topic: 'An toàn giao thông và ứng xử văn minh trên không gian mạng.' },
           { name: 'Đài Quan Sát Lí Tưởng & Khoan Dung', icon: '🕊️', topic: 'Lí tưởng sống cao đẹp, lòng khoan dung và hợp tác cộng đồng.' },
           { name: 'Đỉnh Công Dân Vinh Danh', icon: '🏆', topic: 'Tổng hợp công bằng, trách nhiệm và đạo đức công dân.' }
+        ]
+      },
+      congnghe: {
+        subjectName: 'Công nghệ',
+        stages: [
+          { name: 'Làng Năng Lượng & Gia Đình', icon: '⚡', topic: 'Ngôi nhà thông minh, năng lượng tái tạo và tiết kiệm điện.' },
+          { name: 'Thung Lũng Vật Liệu & An Toàn Điện', icon: '🔌', topic: 'Vật liệu kỹ thuật, thiết bị đóng cắt và an toàn điện.' },
+          { name: 'Cầu Bản Vẽ Kỹ Thuật', icon: '📐', topic: 'Hình chiếu, mặt cắt, tỉ lệ và quy ước bản vẽ kỹ thuật.' },
+          { name: 'Xưởng Cơ Khí & Truyền Động', icon: '⚙️', topic: 'Dụng cụ cơ khí, mối ghép và cơ cấu truyền chuyển động.' },
+          { name: 'Đồi Trồng Trọt & Nông Nghiệp Xanh', icon: '🌾', topic: 'Đất trồng, phân bón, tưới tiêu và nông nghiệp công nghệ cao.' },
+          { name: 'Hẻm Núi Nhà Thông Minh & IoT', icon: '🏠', topic: 'Cảm biến, tự động hóa và điều khiển thiết bị thông minh.' },
+          { name: 'Mê Cung Chế Biến & Bảo Quản', icon: '🍲', topic: 'Bảo quản thực phẩm, dinh dưỡng và thiết bị bếp hiện đại.' },
+          { name: 'Thành Phố Mạch Điện & Điện Tử', icon: '💡', topic: 'Cấu tạo mạch điện, linh kiện điện tử và lắp đặt an toàn.' },
+          { name: 'Đài Quan Sát Thiết Kế & Nghề Nghiệp', icon: '🛠️', topic: 'Quy trình thiết kế kỹ thuật và định hướng nghề công nghệ.' },
+          { name: 'Đỉnh Kỹ Thuật Vinh Danh', icon: '🏆', topic: 'Tổng hợp công nghệ bền vững, tự động hóa và đời sống.' }
         ]
       }
     };
